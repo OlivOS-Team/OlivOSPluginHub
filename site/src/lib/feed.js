@@ -69,6 +69,35 @@ export function formatTagLabel(tag) {
   return Object.prototype.hasOwnProperty.call(TAG_LABELS, tag) ? TAG_LABELS[tag] : tag;
 }
 
+export function resolveLatestStableDownload(plugin) {
+  const versions = Array.isArray(plugin && plugin.versions) ? plugin.versions : [];
+  const stableVersions = versions.filter(
+    (version) => version && version.channel === "stable" && version.asset
+  );
+  if (!stableVersions.length && plugin && plugin.latest && plugin.latest.channel === "stable") {
+    stableVersions.push(plugin.latest);
+  }
+  if (!stableVersions.length) return null;
+  const release = stableVersions.reduce((best, current) => {
+    const bestTime = String(best.published_at || "");
+    const currentTime = String(current.published_at || "");
+    if (currentTime && (!bestTime || currentTime > bestTime)) return current;
+    return best;
+  });
+  const asset = release.asset || {};
+  const direct = Array.isArray(asset.direct_urls)
+    ? asset.direct_urls.map(safeUrl).filter(Boolean)
+    : [];
+  const url = direct[0] || safeUrl(asset.origin_url);
+  if (!url) return null;
+  return {
+    url,
+    filename: str(asset.filename),
+    version: str(release.version),
+    svn: num(release.svn, null),
+  };
+}
+
 export const TRUST_TIERS = [
   { id: "official", label: "官方" },
   { id: "verified", label: "认证" },

@@ -859,6 +859,19 @@ input[type="search"]:focus-visible, input[type="text"]:focus-visible, select:foc
   border: 1px solid var(--line);
   font-size: 12px;
 }
+.tag-link {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.tag-link:hover {
+  background: var(--panel-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.plugin-card.is-clickable { cursor: pointer; }
 
 .flag {
   display: inline-flex;
@@ -886,6 +899,12 @@ input[type="search"]:focus-visible, input[type="text"]:focus-visible, select:foc
   font-size: 13px;
   font-weight: 600;
 }
+.plugin-card a.card-download-btn {
+  margin-left: auto;
+  color: var(--on-accent);
+  white-space: nowrap;
+}
+.plugin-card a.card-download-btn:hover { color: var(--on-accent); }
 
 /* ---------- Browse page ---------- */
 

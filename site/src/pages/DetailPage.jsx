@@ -372,12 +372,13 @@ export default function DetailPage({ index, namespace, backHash }) {
                 return (
                   <li className="version-item" key={`${version.version || version.tag}-${version.svn}`}>
                     <div className="version-head">
-                      <strong>v{version.version || version.tag || "?"}</strong>
+                      <strong>
+                        {`v${version.version || version.tag || "?"}(${
+                          version.svn !== undefined && version.svn !== null ? version.svn : "?"
+                        })`}
+                      </strong>
                       <span className="flag">
                         {version.channel === "beta" ? "beta" : "stable"}
-                      </span>
-                      <span className="muted">
-                        SVN {version.svn !== undefined && version.svn !== null ? version.svn : "?"}
                       </span>
                       {version.published_at ? (
                         <span className="muted">{formatDate(version.published_at)}</span>

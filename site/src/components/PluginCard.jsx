@@ -1,8 +1,30 @@
-import { CATEGORY_LABELS, STATUS_LABELS, formatTagLabel, isCategoryTag } from "../lib/feed.js";
+import {
+  CATEGORY_LABELS,
+  STATUS_LABELS,
+  formatTagLabel,
+  isCategoryTag,
+  resolveLatestStableDownload,
+} from "../lib/feed.js";
+import { hashForFilters, navigate } from "../lib/router.js";
 import { ExternalLink, TrustBadge } from "./Common.jsx";
+
+function filterHref(overrides) {
+  return hashForFilters({
+    q: "",
+    categories: [],
+    tiers: [],
+    statuses: ["active"],
+    tags: [],
+    sort: "default",
+    page: 1,
+    ...overrides,
+  });
+}
 
 export default function PluginCard({ plugin }) {
   const latest = plugin.latest;
+  const detailHref = `#/plugin/${encodeURIComponent(plugin.namespace)}`;
+  const download = resolveLatestStableDownload(plugin);
   const flags = [];
   if (plugin.status !== "active") {
     flags.push(
@@ -29,11 +51,19 @@ export default function PluginCard({ plugin }) {
     );
   }
 
+  const openDetail = (event) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.target.closest("a, button, input, select, textarea")) return;
+    const selection = window.getSelection ? String(window.getSelection()).trim() : "";
+    if (selection) return;
+    navigate(detailHref);
+  };
+
   return (
-    <article className="plugin-card" data-spotlight>
+    <article className="plugin-card is-clickable" data-spotlight onClick={openDetail}>
       <div className="card-head">
         <h3 className="card-title">
-          <a href={`#/plugin/${encodeURIComponent(plugin.namespace)}`}>{plugin.name}</a>
+          <a href={detailHref}>{plugin.name}</a>
         </h3>
         <TrustBadge trustTier={plugin.trust_tier} />
       </div>
@@ -43,16 +73,26 @@ export default function PluginCard({ plugin }) {
       <p className="card-summary">{plugin.summary || "暂无简介"}</p>
       <div className="tags-row">
         {(plugin.categories || [plugin.category]).map((category) => (
-          <span key={`category-${category}`} className="tag">
+          <a
+            key={`category-${category}`}
+            className="tag tag-link"
+            href={filterHref({ categories: [category] })}
+            title={`查看「${CATEGORY_LABELS[category] || category}」分类的插件`}
+          >
             {CATEGORY_LABELS[category] || category}
-          </span>
+          </a>
         ))}
         {plugin.tags
           .filter((tag) => !isCategoryTag(tag))
           .map((tag) => (
-            <span key={`tag-${tag}`} className="tag">
+            <a
+              key={`tag-${tag}`}
+              className="tag tag-link"
+              href={filterHref({ tags: [tag] })}
+              title={`查看「${formatTagLabel(tag)}」标签的插件`}
+            >
               {formatTagLabel(tag)}
-            </span>
+            </a>
           ))}
       </div>
       {flags.length ? <div className="flag-row">{flags}</div> : null}
@@ -63,8 +103,34 @@ export default function PluginCard({ plugin }) {
         <p className="card-version">{plugin.status_reason}</p>
       ) : null}
       <div className="card-actions">
-        <a href={`#/plugin/${encodeURIComponent(plugin.namespace)}`}>查看详情</a>
+        <a href={detailHref}>查看详情</a>
         <ExternalLink href={plugin.links.repository}>源码仓库</ExternalLink>
+        {download ? (
+          <a
+            className="btn btn-sm btn-primary card-download-btn"
+            href={download.url}
+            download={download.filename || undefined}
+            title={`下载稳定版 v${download.version || "?"}${download.svn !== null ? `(${download.svn})` : ""}`}
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            下载
+          </a>
+        ) : null}
       </div>
     </article>
   );
