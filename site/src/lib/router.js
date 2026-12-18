@@ -1,4 +1,10 @@
-import { CATEGORY_LABELS, SORT_OPTIONS, STATUS_LABELS, TRUST_LABELS } from "./feed.js";
+import {
+  CATEGORY_LABELS,
+  SORT_OPTIONS,
+  STATUS_LABELS,
+  TRUST_LABELS,
+  normalizeCategory,
+} from "./feed.js";
 
 const VALID_SORTS = new Set(SORT_OPTIONS.map((item) => item.id));
 
@@ -58,9 +64,11 @@ function splitCsv(value) {
 }
 
 export function parseListFilters(params) {
-  const categories = splitCsv(params.get("category")).filter((value) =>
-    Object.prototype.hasOwnProperty.call(CATEGORY_LABELS, value)
-  );
+  const categories = [...new Set(
+    splitCsv(params.get("category"))
+      .map(normalizeCategory)
+      .filter((value) => Object.prototype.hasOwnProperty.call(CATEGORY_LABELS, value))
+  )];
   const tiers = splitCsv(params.get("tier")).filter((value) =>
     Object.prototype.hasOwnProperty.call(TRUST_LABELS, value)
   );

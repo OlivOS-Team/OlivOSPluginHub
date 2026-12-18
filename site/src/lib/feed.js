@@ -12,20 +12,33 @@ export const CATEGORIES = [
   { id: "utility", label: "实用工具" },
   { id: "entertainment", label: "娱乐互动" },
   { id: "admin", label: "群管与运维" },
-  { id: "adapter", label: "平台扩展" },
-  { id: "protocol", label: "协议供应" },
+  { id: "adapter", label: "平台与桥接" },
   { id: "webui", label: "界面增强" },
   { id: "other", label: "其他" },
 ];
 
 export const CATEGORY_LABELS = Object.fromEntries(CATEGORIES.map((item) => [item.id, item.label]));
 
-const CATEGORY_TAG_VALUES = new Map(
-  CATEGORIES.flatMap((item) => [
+const CATEGORY_ALIASES = new Map([
+  ["platform", "adapter"],
+  ["protocol", "adapter"],
+  ["平台扩展", "adapter"],
+  ["协议供应", "adapter"],
+  ["平台与桥接", "adapter"],
+]);
+
+const CATEGORY_TAG_VALUES = new Map([
+  ...CATEGORIES.flatMap((item) => [
     [item.id, item.id],
     [item.label, item.id],
-  ])
-);
+  ]),
+  ...CATEGORY_ALIASES,
+]);
+
+export function normalizeCategory(value) {
+  const raw = str(value) || "other";
+  return CATEGORY_TAG_VALUES.get(raw) || raw;
+}
 
 export function isCategoryTag(tag) {
   return CATEGORY_TAG_VALUES.has(tag);
@@ -36,7 +49,7 @@ export function resolvePluginCategories(category, tags = []) {
   const add = (id) => {
     if (id && !result.includes(id)) result.push(id);
   };
-  add(category);
+  add(normalizeCategory(category));
   for (const tag of tags) {
     const id = CATEGORY_TAG_VALUES.get(tag);
     if (id) add(id);
@@ -206,7 +219,7 @@ export function normalizePlugin(raw) {
   const source = raw && typeof raw === "object" ? raw : {};
   const linksRaw = source.links && typeof source.links === "object" ? source.links : {};
   const namespace = str(source.namespace);
-  const category = str(source.category) || "other";
+  const category = normalizeCategory(str(source.category) || "other");
   const tags = Array.isArray(source.tags) ? source.tags.filter((tag) => typeof tag === "string") : [];
   return {
     namespace,
@@ -407,7 +420,9 @@ export function buildSearchText(plugin) {
 
 export function filterPlugins(plugins, filters = {}) {
   const keyword = (filters.q || "").trim().toLowerCase();
-  const categories = Array.isArray(filters.categories) ? filters.categories : [];
+  const categories = Array.isArray(filters.categories)
+    ? [...new Set(filters.categories.map(normalizeCategory))]
+    : [];
   const tiers = Array.isArray(filters.tiers) ? filters.tiers : [];
   const statuses =
     Array.isArray(filters.statuses) && filters.statuses.length ? filters.statuses : ["active"];
@@ -415,10 +430,11 @@ export function filterPlugins(plugins, filters = {}) {
 
   return plugins.filter((plugin) => {
     if (!statuses.includes(plugin.status)) return false;
-    const pluginCategories =
+    const pluginCategories = (
       Array.isArray(plugin.categories) && plugin.categories.length
         ? plugin.categories
-        : [plugin.category];
+        : [plugin.category]
+    ).map(normalizeCategory);
     if (categories.length && !pluginCategories.some((category) => categories.includes(category))) {
       return false;
     }
