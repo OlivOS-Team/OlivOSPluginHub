@@ -8,13 +8,24 @@ const LINKS = [
   { label: "开源许可证", href: "https://github.com/OlivOS-Team/OlivOSPluginHub/blob/main/LICENSE" },
 ];
 
-export default function AboutPage({ index }) {
+export default function AboutPage({ index, cursorGlowEnabled, onToggleCursorGlow }) {
+  const toggleLabel = cursorGlowEnabled ? "关闭鼠标光晕特效" : "开启鼠标光晕特效";
   return (
     <div className="about-page">
       <section className="detail-card about-hero">
-        <img className="about-logo" src={logoUrl} alt="OlivOS" width="56" height="56" />
+        <button
+          type="button"
+          className={`about-logo-button${cursorGlowEnabled ? " is-active" : ""}`}
+          onClick={onToggleCursorGlow}
+          aria-pressed={cursorGlowEnabled}
+          aria-label={toggleLabel}
+          title={toggleLabel}
+        >
+          <img className="about-logo" src={logoUrl} alt="OlivOS" width="56" height="56" />
+        </button>
         <div>
           <h1>关于 OlivOS 插件市场</h1>
+          <p className="about-desc">加入我们，见证联合</p>
         </div>
       </section>
 

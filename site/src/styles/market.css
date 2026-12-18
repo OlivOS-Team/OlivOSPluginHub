@@ -1361,13 +1361,36 @@ input[type="search"]:focus-visible, input[type="text"]:focus-visible, select:foc
   gap: 18px;
   padding: 28px 24px;
 }
+.about-logo-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  line-height: 0;
+  border-radius: var(--radius);
+}
+.about-logo-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 .about-logo {
+  display: block;
   width: 56px;
   height: 56px;
   flex: 0 0 auto;
   object-fit: contain;
   border: 1px solid var(--panel-border);
   box-shadow: var(--brand-mark-shadow);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.about-logo-button:hover .about-logo,
+.about-logo-button.is-active .about-logo {
+  border-color: var(--accent);
+}
+.about-logo-button.is-active .about-logo {
+  box-shadow: 0 0 18px rgba(34, 211, 255, 0.55), var(--brand-mark-shadow);
 }
 .about-hero h1 {
   margin: 0 0 8px;

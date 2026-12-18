@@ -236,11 +236,30 @@ export function PageScrollbar() {
   );
 }
 
-export function CursorGlow() {
+const CURSOR_GLOW_STORAGE_KEY = "olivos-market-cursor-glow";
+
+export function readCursorGlowPreference() {
+  try {
+    return window.localStorage.getItem(CURSOR_GLOW_STORAGE_KEY) === "on";
+  } catch {
+    return false;
+  }
+}
+
+export function saveCursorGlowPreference(enabled) {
+  try {
+    window.localStorage.setItem(CURSOR_GLOW_STORAGE_KEY, enabled ? "on" : "off");
+  } catch {
+    // 存储不可用时仅本次会话生效
+  }
+}
+
+export function CursorGlow({ enabled = false }) {
   const glowRef = useRef(null);
   const dotRef = useRef(null);
 
   useEffect(() => {
+    if (!enabled) return undefined;
     if (prefersReducedMotion()) return undefined;
     if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) return undefined;
     const glow = glowRef.current;
@@ -287,7 +306,9 @@ export function CursorGlow() {
       document.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
     };
-  }, []);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <>

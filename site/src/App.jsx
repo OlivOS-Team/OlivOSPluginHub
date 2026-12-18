@@ -9,6 +9,8 @@ import {
   CursorGlow,
   PageScrollbar,
   ScrollProgress,
+  readCursorGlowPreference,
+  saveCursorGlowPreference,
   useInteractionEffects,
 } from "./components/Effects.jsx";
 import HomePage from "./pages/HomePage.jsx";
@@ -21,8 +23,17 @@ import AboutPage from "./pages/AboutPage.jsx";
 export default function App() {
   const [catalog, setCatalog] = useState({ status: "loading", index: null, error: "" });
   const [route, setRoute] = useState(() => parseRouteFromHash(currentHash()));
+  const [cursorGlowEnabled, setCursorGlowEnabled] = useState(readCursorGlowPreference);
   const lastPluginsHashRef = useRef("#/plugins");
   useInteractionEffects();
+
+  const toggleCursorGlow = useCallback(() => {
+    setCursorGlowEnabled((enabled) => {
+      const next = !enabled;
+      saveCursorGlowPreference(next);
+      return next;
+    });
+  }, []);
 
   const loadCatalog = useCallback(() => {
     let cancelled = false;
@@ -124,7 +135,13 @@ export default function App() {
   } else if (route.name === "bundle") {
     content = <BundleDetailPage index={index} bundleId={route.bundleId} />;
   } else if (route.name === "about") {
-    content = <AboutPage index={index} />;
+    content = (
+      <AboutPage
+        index={index}
+        cursorGlowEnabled={cursorGlowEnabled}
+        onToggleCursorGlow={toggleCursorGlow}
+      />
+    );
   } else {
     content = (
       <StateBox
@@ -144,7 +161,7 @@ export default function App() {
       <AmbientBackground />
       <ScrollProgress />
       <PageScrollbar />
-      <CursorGlow />
+      <CursorGlow enabled={cursorGlowEnabled} />
       <a className="skip-link" href="#main">
         跳到主要内容
       </a>
