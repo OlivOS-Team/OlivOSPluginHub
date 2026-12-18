@@ -743,6 +743,50 @@ class BuildIndexTests(unittest.TestCase):
         self.assertEqual(api_v1_raw, raw_feed)
         self.assertEqual(json.loads(api_v1_raw)["source_id"], "olivos-official")
 
+    def test_build_index_public_base_url_keeps_fallback_tree_self_consistent(self) -> None:
+        self.repo.add_plugin("ExamplePlugin")
+        self.repo.add_plugin("ExampleOther")
+        self.repo.add_bundle(bundle_id="demo-bundle", plugins=["ExamplePlugin", "ExampleOther"])
+        bases = {
+            "raw": "https://raw.githubusercontent.com/OlivOS-Team/OlivOSPluginHub/market-index/api/v1/feed",
+            "jsdelivr": (
+                "https://cdn.jsdelivr.net/gh/OlivOS-Team/"
+                "OlivOSPluginHub@market-index-jsdelivr/api/v1/feed"
+            ),
+        }
+        for name, base_url in bases.items():
+            with self.subTest(name=name):
+                dist_dir = self.repo.root / f"dist-{name}"
+                build_index.build_index(
+                    root=self.repo.root,
+                    dist_dir=dist_dir,
+                    offline=True,
+                    manifest_dir=str(self.repo.manifests),
+                    asset_fixture_dir=str(self.repo.assets),
+                    public_base_url=base_url,
+                    now_iso="2026-12-18T00:00:00Z",
+                )
+                feed_dir = dist_dir / "api" / "v1" / "feed"
+                index = load_json_file(feed_dir / "index.html")
+                self.assertEqual(index["mirrors_url"], f"{base_url}/mirrors.json")
+                plugins_by_ns = {item["namespace"]: item for item in index["plugins"]}
+                self.assertEqual(
+                    plugins_by_ns["ExamplePlugin"]["detail_url"],
+                    f"{base_url}/plugins/ExamplePlugin.json",
+                )
+                self.assertEqual(
+                    index["bundles"][0]["detail_url"],
+                    f"{base_url}/bundles/demo-bundle.json",
+                )
+                self.assertTrue((feed_dir / "plugins" / "ExamplePlugin.json").is_file())
+                self.assertTrue((feed_dir / "bundles" / "demo-bundle.json").is_file())
+                self.assertTrue((feed_dir / "mirrors.json").is_file())
+                self.assertTrue((feed_dir / "schemas" / "market-index.schema.json").is_file())
+                self.assertEqual(
+                    (dist_dir / "api" / "v1" / "index.html").read_text(encoding="utf-8"),
+                    (feed_dir / "index.html").read_text(encoding="utf-8"),
+                )
+
     def test_build_index_direct_mirror_render(self) -> None:
         record = self.repo.add_plugin()
         record["entry"]["override"]["direct_mirrors"] = [

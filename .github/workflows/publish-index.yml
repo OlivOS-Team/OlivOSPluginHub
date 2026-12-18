@@ -71,6 +71,42 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/build_index.py --dist-dir dist
+      - name: Build raw fallback market index
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python scripts/build_index.py \
+            --dist-dir "$RUNNER_TEMP/dist-raw" \
+            --public-base-url "https://raw.githubusercontent.com/OlivOS-Team/OlivOSPluginHub/market-index/api/v1/feed"
+          mkdir -p "$RUNNER_TEMP/publish-raw/api/v1"
+          cp -R "$RUNNER_TEMP/dist-raw/api/v1/feed" "$RUNNER_TEMP/publish-raw/api/v1/feed"
+          cp "$RUNNER_TEMP/dist-raw/api/v1/index.html" "$RUNNER_TEMP/publish-raw/api/v1/index.html"
+          tar -czf "$RUNNER_TEMP/market-index-raw.tar.gz" -C "$RUNNER_TEMP/publish-raw" .
+      - name: Build jsDelivr fallback market index
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python scripts/build_index.py \
+            --dist-dir "$RUNNER_TEMP/dist-jsdelivr" \
+            --public-base-url "https://cdn.jsdelivr.net/gh/OlivOS-Team/OlivOSPluginHub@market-index-jsdelivr/api/v1/feed"
+          mkdir -p "$RUNNER_TEMP/publish-jsdelivr/api/v1"
+          cp -R "$RUNNER_TEMP/dist-jsdelivr/api/v1/feed" "$RUNNER_TEMP/publish-jsdelivr/api/v1/feed"
+          cp "$RUNNER_TEMP/dist-jsdelivr/api/v1/index.html" "$RUNNER_TEMP/publish-jsdelivr/api/v1/index.html"
+          tar -czf "$RUNNER_TEMP/market-index-jsdelivr.tar.gz" -C "$RUNNER_TEMP/publish-jsdelivr" .
+      - name: Upload raw fallback index artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-index-raw
+          path: ${{ runner.temp }}/market-index-raw.tar.gz
+          retention-days: 1
+      - name: Upload jsDelivr fallback index artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-index-jsdelivr
+          path: ${{ runner.temp }}/market-index-jsdelivr.tar.gz
+          retention-days: 1
       - name: Sync dist to COS (optional)
         # 仓库 Variable COS_SYNC_ENABLED 设为 true 且四个 COS Secrets 齐全时才上传；未设置时默认关闭
         if: ${{ vars.COS_SYNC_ENABLED == 'true' }}
@@ -105,3 +141,45 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  publish-fallback-branches:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Download raw fallback index artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: market-index-raw
+          path: ${{ runner.temp }}/artifact-raw
+      - name: Download jsDelivr fallback index artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: market-index-jsdelivr
+          path: ${{ runner.temp }}/artifact-jsdelivr
+      - name: Publish market-index and market-index-jsdelivr branches
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p "$RUNNER_TEMP/extract-raw" "$RUNNER_TEMP/extract-jsdelivr"
+          tar -xzf "$RUNNER_TEMP/artifact-raw/market-index-raw.tar.gz" -C "$RUNNER_TEMP/extract-raw"
+          tar -xzf "$RUNNER_TEMP/artifact-jsdelivr/market-index-jsdelivr.tar.gz" -C "$RUNNER_TEMP/extract-jsdelivr"
+          publish_branch() {
+            local branch="$1"
+            local source_dir="$2"
+            git checkout --orphan "publish-${branch}"
+            git rm -rf --cached . >/dev/null
+            find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+            cp -R "${source_dir}/." .
+            git add -A
+            git commit -m "chore(market-index): publish ${branch} ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+            git push --force origin "HEAD:refs/heads/${branch}"
+          }
+          publish_branch market-index "$RUNNER_TEMP/extract-raw"
+          publish_branch market-index-jsdelivr "$RUNNER_TEMP/extract-jsdelivr"
