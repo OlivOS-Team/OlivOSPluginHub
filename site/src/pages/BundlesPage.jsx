@@ -35,7 +35,7 @@ export default function BundlesPage({ index, route }) {
       <div className="page-head">
         <div>
           <h1>组合包</h1>
-          <p>共收录 {bundles.length} 个组合包，整理了可以搭配使用的插件集合。</p>
+          <p>共收录 {bundles.length} 个组合包</p>
         </div>
       </div>
 
