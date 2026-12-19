@@ -391,9 +391,13 @@ def inspect_opk(
         total_uncompressed = 0
         file_infos: dict[str, zipfile.ZipInfo] = {}
         all_names: list[str] = []
+        ignored_macos = 0
 
         for info in infos:
             name = info.filename
+            if compat_mode and "__MACOSX" in re.split(r"[\\/]", name):
+                ignored_macos += 1
+                continue
             all_names.append(name)
             valid, is_dir = _parse_zip_member_name(name, errors, warnings)
             if not valid:
@@ -442,6 +446,8 @@ def inspect_opk(
                 continue
             file_infos[name] = info
 
+        if ignored_macos:
+            warnings.append(f"已忽略 macOS 元数据目录 __MACOSX/（{ignored_macos} 个成员）")
         report["files"] = sorted(file_infos.keys())
 
         if "app.json" not in file_infos:
