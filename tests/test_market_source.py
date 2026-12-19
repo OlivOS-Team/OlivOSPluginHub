@@ -434,6 +434,37 @@ class ValidateEntryTests(unittest.TestCase):
         self.assertFalse(report["ok"])
         self.assertTrue(any("非法路径片段" in e for e in report["errors"]))
 
+    def test_compat_mode_normalizes_backslash_member_names(self) -> None:
+        normalized, changed = opk_scan._normalize_zip_member_name("assets\\logo.png", True)
+        self.assertEqual(normalized, "assets/logo.png")
+        self.assertTrue(changed)
+        unchanged, changed = opk_scan._normalize_zip_member_name("assets\\logo.png", False)
+        self.assertEqual(unchanged, "assets\\logo.png")
+        self.assertFalse(changed)
+        raw = make_opk_bytes(extra_files={"assets/logo.png": b"png"}).replace(
+            b"assets/logo.png", b"assets\\logo.png"
+        )
+        strict = opk_scan.inspect_opk(
+            raw,
+            filename="ExamplePlugin.opk",
+            expected_namespace="ExamplePlugin",
+            require_exact_filename=True,
+        )
+        compat = opk_scan.inspect_opk(
+            raw,
+            filename="ExamplePlugin.opk",
+            expected_namespace="ExamplePlugin",
+            require_exact_filename=True,
+            compat_mode=True,
+        )
+        self.assertTrue(compat["ok"], compat)
+        if os.sep == "/":
+            self.assertFalse(strict["ok"])
+            self.assertTrue(any("反斜杠" in e for e in strict["errors"]))
+        else:
+            # Windows 下 Python zipfile 会自动把 \ 规范为 /，无法在此复现 Linux 严格模式报错。
+            self.assertTrue(strict["ok"], strict)
+
     def test_nested_opk_rejected(self) -> None:
         data = make_opk_bytes(extra_files={"inner.opk": b"PK\x03\x04dummy"})
         report = opk_scan.inspect_opk(

@@ -133,6 +133,13 @@ def validate_namespace(namespace: Any, *, compat_mode: bool = False) -> list[str
     return errors
 
 
+def _normalize_zip_member_name(name: str, compat_mode: bool) -> tuple[str, bool]:
+    """兼容模式下将 ZIP 成员名中的反斜杠视为路径分隔符。"""
+    if compat_mode and "\\" in name:
+        return name.replace("\\", "/"), True
+    return name, False
+
+
 def _parse_zip_member_name(name: str, errors: list[str], warnings: list[str]) -> tuple[bool, bool]:
     """校验成员路径是否安全。返回 (是否合法, 是否目录)。"""
     if "\x00" in name:
@@ -392,9 +399,12 @@ def inspect_opk(
         file_infos: dict[str, zipfile.ZipInfo] = {}
         all_names: list[str] = []
         ignored_macos = 0
+        normalized_backslashes = 0
 
         for info in infos:
-            name = info.filename
+            name, backslash_normalized = _normalize_zip_member_name(info.filename, compat_mode)
+            if backslash_normalized:
+                normalized_backslashes += 1
             if compat_mode and "__MACOSX" in re.split(r"[\\/]", name):
                 ignored_macos += 1
                 continue
@@ -448,6 +458,10 @@ def inspect_opk(
 
         if ignored_macos:
             warnings.append(f"已忽略 macOS 元数据目录 __MACOSX/（{ignored_macos} 个成员）")
+        if normalized_backslashes:
+            warnings.append(
+                f"兼容模式：已将 {normalized_backslashes} 个 ZIP 成员名的反斜杠视为路径分隔符"
+            )
         report["files"] = sorted(file_infos.keys())
 
         if "app.json" not in file_infos:

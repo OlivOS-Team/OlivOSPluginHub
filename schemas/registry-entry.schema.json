@@ -48,7 +48,7 @@
     },
     "compat_mode": {
       "type": "boolean",
-      "description": "是否启用旧版插件兼容模式（缺省 false）：允许缺失 version/svn/author/compatible_svn 时按 OlivOS 默认值处理、svn 小数/数字字符串取整数部分、Unicode namespace、忽略 __MACOSX 元数据目录。"
+      "description": "是否启用旧版插件兼容模式（缺省 false）：允许缺失 version/svn/author/compatible_svn 时按 OlivOS 默认值处理、svn 小数/数字字符串取整数部分、Unicode namespace、忽略 __MACOSX 元数据目录、将 ZIP 成员名中的反斜杠视为路径分隔符。"
     },
     "status": {
       "enum": ["active", "deprecated", "unlisted", "blocked"]
