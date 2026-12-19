@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "namespace": "CallOfJuDaPenLiu",
+  "name": "叠放召唤巨大喷流",
+  "author": "MetaLeo",
+  "summary": "可以叠放召唤巨大喷流",
+  "description": "可以叠放召唤巨大喷流",
+  "category": "entertainment",
+  "tags": [
+    "entertainment",
+    "ygo"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/MetaLe0/CallOfJuDaPenLiu",
+    "repository": "https://github.com/MetaLe0/CallOfJuDaPenLiu",
+    "docs": "https://github.com/MetaLe0/CallOfJuDaPenLiu#readme",
+    "issues": "https://github.com/MetaLe0/CallOfJuDaPenLiu/issues",
+    "forum": ""
+  },
+  "maintainers": [
+    {
+      "name": "MetaLe0",
+      "github": "MetaLe0",
+      "url": "https://github.com/MetaLe0"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.0",
+    "svn": 1,
+    "tag": "1.0.0",
+    "min_olivos_svn": 95,
+    "asset": {
+      "filename": "CallOfJuDaPenLiu.opk",
+      "size": 1409,
+      "sha256": "152643cf6bc8948440d3e1e5316fccaffc1bd64f6fe5356c782fbc3e49a16c7e",
+      "origin_url": "https://github.com/MetaLe0/CallOfJuDaPenLiu/releases/download/1.0.0/CallOfJuDaPenLiu.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:01Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 40000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-17T09:19:44Z",
+    "compatible_svn": 95
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.0",
+      "svn": 1,
+      "tag": "1.0.0",
+      "min_olivos_svn": 95,
+      "asset": {
+        "filename": "CallOfJuDaPenLiu.opk",
+        "size": 1409,
+        "sha256": "152643cf6bc8948440d3e1e5316fccaffc1bd64f6fe5356c782fbc3e49a16c7e",
+        "origin_url": "https://github.com/MetaLe0/CallOfJuDaPenLiu/releases/download/1.0.0/CallOfJuDaPenLiu.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-17T09:19:44Z",
+      "compatible_svn": 95,
+      "changelog": "初始版本"
+    }
+  ]
+}

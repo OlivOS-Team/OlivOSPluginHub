@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "usual_deck",
+  "name": "不放回牌堆",
+  "author": "nullkun",
+  "summary": "简单的不放回deck",
+  "description": "简单的不放回deck\n\n原论坛发布帖：https://forum.olivos.run/d/390（作者：NULL）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "trpg",
+  "tags": [
+    "牌堆",
+    "抽牌",
+    "跑团"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/390",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/390"
+  },
+  "maintainers": [
+    {
+      "name": "NULL"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 0,
+    "tag": "usual_deck-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "usual_deck.opk",
+      "size": 5049,
+      "sha256": "3373f85e861a4fe2831a6e4d201f995d3239ac5ef80f0849755ba11d15d69dff",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/usual_deck-v0/usual_deck.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:47Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:37:42Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 0,
+      "tag": "usual_deck-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "usual_deck.opk",
+        "size": 5049,
+        "sha256": "3373f85e861a4fe2831a6e4d201f995d3239ac5ef80f0849755ba11d15d69dff",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/usual_deck-v0/usual_deck.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:37:42Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #390）"
+    }
+  ]
+}

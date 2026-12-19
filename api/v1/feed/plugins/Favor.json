@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "namespace": "Favor",
+  "name": "DW好感度系统",
+  "author": "Dr.Amber",
+  "summary": "【DreamWorld】Favor好感度系统",
+  "description": "【DreamWorld】Favor好感度系统\n\n原论坛发布帖：https://forum.olivos.run/d/67（作者：AmberKeter）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "好感度",
+    "dreamworld",
+    "互动"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/67",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/67"
+  },
+  "maintainers": [
+    {
+      "name": "AmberKeter"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 3,
+    "tag": "Favor-v0",
+    "min_olivos_svn": 95,
+    "asset": {
+      "filename": "Favor.opk",
+      "size": 5059,
+      "sha256": "83d81f0e6852b6de1b413b9a2580d3266527135c30205ace0ef40f44782c0506",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/Favor-v0/Favor.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:07Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:21:52Z",
+    "compatible_svn": 95
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 3,
+      "tag": "Favor-v0",
+      "min_olivos_svn": 95,
+      "asset": {
+        "filename": "Favor.opk",
+        "size": 5059,
+        "sha256": "83d81f0e6852b6de1b413b9a2580d3266527135c30205ace0ef40f44782c0506",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/Favor-v0/Favor.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:21:52Z",
+      "compatible_svn": 95,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #67）"
+    }
+  ]
+}

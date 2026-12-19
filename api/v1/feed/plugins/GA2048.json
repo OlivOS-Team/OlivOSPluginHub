@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "namespace": "GA2048",
+  "name": "2048游戏插件",
+  "author": "Poothser 妙法莲华白兰菩萨",
+  "summary": "2048小游戏（OlivOS 插件）",
+  "description": "2048小游戏（OlivOS 插件）\n\n原论坛发布帖：https://forum.olivos.run/d/894（作者：妙法莲华白兰菩萨）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "2048",
+    "小游戏"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/894",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/894"
+  },
+  "maintainers": [
+    {
+      "name": "Poothser"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "GA2048-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "GA2048.opk",
+      "size": 5162,
+      "sha256": "5d969af5bf4d678c49ff4095485b54edd83ae351519e2a3f10b6b4a608f9b340",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GA2048-v0/GA2048.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:08Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 10000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "default"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:22:39Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "GA2048-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "GA2048.opk",
+        "size": 5162,
+        "sha256": "5d969af5bf4d678c49ff4095485b54edd83ae351519e2a3f10b6b4a608f9b340",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GA2048-v0/GA2048.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:22:39Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #894）"
+    }
+  ]
+}

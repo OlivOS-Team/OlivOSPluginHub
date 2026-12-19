@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "namespace": "QRCode_Delete",
+  "name": "二维码撤回",
+  "author": "lacimoc",
+  "summary": "识别并撤回二维码（OlivOS 插件）",
+  "description": "识别并撤回二维码（OlivOS 插件）\n\n原论坛发布帖：https://forum.olivos.run/d/582（作者：lacimoc）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "admin",
+  "tags": [
+    "二维码",
+    "撤回",
+    "群管"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/582",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/582"
+  },
+  "maintainers": [
+    {
+      "name": "lacimoc"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.0",
+    "svn": 1,
+    "tag": "QRCode_Delete-v1.0.0",
+    "min_olivos_svn": 101,
+    "asset": {
+      "filename": "QRCode_Delete.opk",
+      "size": 829876,
+      "sha256": "be671f8dbe4ad8d79a0bce04760a30d422e46bfb44ca627707afab80d976140b",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/QRCode_Delete-v1.0.0/QRCode_Delete.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": true,
+      "binary_files": [
+        "pyzbar/libiconv.dll",
+        "pyzbar/libzbar-64.dll"
+      ],
+      "checked_at": "2026-12-19T18:31:41Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:31:30Z",
+    "compatible_svn": 101
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.0",
+      "svn": 1,
+      "tag": "QRCode_Delete-v1.0.0",
+      "min_olivos_svn": 101,
+      "asset": {
+        "filename": "QRCode_Delete.opk",
+        "size": 829876,
+        "sha256": "be671f8dbe4ad8d79a0bce04760a30d422e46bfb44ca627707afab80d976140b",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/QRCode_Delete-v1.0.0/QRCode_Delete.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:31:30Z",
+      "compatible_svn": 101,
+      "changelog": "原论坛版本 v1.0.0 归档（论坛帖 #582）"
+    }
+  ]
+}

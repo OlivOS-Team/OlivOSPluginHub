@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "coc_expansion",
+  "name": "coc_expansion",
+  "author": "Coffee",
+  "summary": "coc与dg扩展，并可能修正了青果部分错误",
+  "description": "coc与dg扩展，并可能修正了青果部分错误\n\n原论坛发布帖：https://forum.olivos.run/d/318（作者：Coffee）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "trpg",
+  "tags": [
+    "coc",
+    "dg",
+    "规则",
+    "跑团"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/318",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/318"
+  },
+  "maintainers": [
+    {
+      "name": "Coffee"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 2,
+    "tag": "coc_expansion-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "coc_expansion.opk",
+      "size": 20321,
+      "sha256": "d5ee242151d83a5fd99476cdbabca434ef4b6977be4f10ba4c07545f78c404b5",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/coc_expansion-v0/coc_expansion.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:03Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 500,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:19:58Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 2,
+      "tag": "coc_expansion-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "coc_expansion.opk",
+        "size": 20321,
+        "sha256": "d5ee242151d83a5fd99476cdbabca434ef4b6977be4f10ba4c07545f78c404b5",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/coc_expansion-v0/coc_expansion.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:19:58Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #318）"
+    }
+  ]
+}

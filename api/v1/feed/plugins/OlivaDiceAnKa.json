@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaDiceAnKa",
+  "name": "安价插件",
+  "author": "Desom-fu",
+  "summary": "基于 OlivaDice 的安价插件，支持分群安价管理。",
+  "description": "详情请查看论坛发布链接：https://forum.olivos.run/d/898-olivadiceanka",
+  "category": "utility",
+  "tags": [
+    "olivadice",
+    "安价",
+    "跑团",
+    "实用工具"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "docs": "https://forum.olivos.run/d/898-olivadiceanka",
+    "issues": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/issues",
+    "forum": "https://forum.olivos.run/d/898-olivadiceanka"
+  },
+  "maintainers": [
+    {
+      "name": "Desom-fu",
+      "github": "Desom-fu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.4",
+    "svn": 5,
+    "tag": "OlivaDiceAnKa-v1.0.4-svn5",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "OlivaDiceAnKa.opk",
+      "size": 25169,
+      "sha256": "59f77ac108741766b0ff7255b6e9582122459e3f6b706fb1e6b512cb2e7fb8cc",
+      "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/OlivaDiceAnKa-v1.0.4-svn5/OlivaDiceAnKa.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "optional_plugins": [
+        {
+          "namespace": "OlivaDiceNativeGUI"
+        }
+      ],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:21Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 19990,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-17T02:55:28Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.4",
+      "svn": 5,
+      "tag": "OlivaDiceAnKa-v1.0.4-svn5",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceAnKa.opk",
+        "size": 25169,
+        "sha256": "59f77ac108741766b0ff7255b6e9582122459e3f6b706fb1e6b512cb2e7fb8cc",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/OlivaDiceAnKa-v1.0.4-svn5/OlivaDiceAnKa.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-17T02:55:28Z",
+      "compatible_svn": 190,
+      "changelog": "## 安价插件 v1.0.4（svn 5）\n\n基于 OlivaDice 的安价插件，支持分群安价管理。\n\n- 详细介绍：详情请查看论坛发布链接：https://forum.olivos.run/d/898-olivadiceanka\n- 标签：olivadice、安价、跑团、实用工具\n- Namespace：`OlivaDiceAnKa`\n- 插件目录：`实用/OlivaDiceAnKa`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/898-olivadiceanka\n"
+    }
+  ]
+}

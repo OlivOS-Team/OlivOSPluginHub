@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "zhaiWeibo",
+  "name": "宅爷_微博",
+  "author": "宅爷",
+  "summary": "获取新浪微博内容（OlivOS 插件）",
+  "description": "获取新浪微博内容（OlivOS 插件）\n\n原论坛发布帖：https://forum.olivos.run/d/387（作者：zhaijifu67）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "微博",
+    "查询",
+    "社交媒体"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/387",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/387"
+  },
+  "maintainers": [
+    {
+      "name": "zhaijifu67"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.1",
+    "svn": 2,
+    "tag": "zhaiWeibo-v1.0.1",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "zhaiWeibo.opk",
+      "size": 1574,
+      "sha256": "e0c39e55bcee80e6eb1421a18956fe38f986d63cdd8333e32d3280afa25011d8",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/zhaiWeibo-v1.0.1/zhaiWeibo.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:49Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:39:54Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.1",
+      "svn": 2,
+      "tag": "zhaiWeibo-v1.0.1",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "zhaiWeibo.opk",
+        "size": 1574,
+        "sha256": "e0c39e55bcee80e6eb1421a18956fe38f986d63cdd8333e32d3280afa25011d8",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/zhaiWeibo-v1.0.1/zhaiWeibo.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:39:54Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v1.0.1 归档（论坛帖 #387）"
+    }
+  ]
+}

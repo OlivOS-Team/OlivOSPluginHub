@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "namespace": "newbingAIOlivOSPlugin",
+  "name": "NewBing人工智能",
+  "author": "lunzhiPenxil",
+  "summary": "NewBing人工智能",
+  "description": "NewBing人工智能\n\n原论坛发布帖：https://forum.olivos.run/d/386（作者：仑质）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "ai",
+    "聊天",
+    "newbing",
+    "实用工具"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/386",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/386"
+  },
+  "maintainers": [
+    {
+      "name": "BenzenPenxil"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.2",
+    "svn": 3,
+    "tag": "newbingAIOlivOSPlugin-v1.0.2",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "newbingAIOlivOSPlugin.opk",
+      "size": 8388,
+      "sha256": "68b3dc6a30f1abee0676bf65601d6febbbedb78aa1c92b6f3383093da6558b00",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/newbingAIOlivOSPlugin-v1.0.2/newbingAIOlivOSPlugin.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:19Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:29:06Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.2",
+      "svn": 3,
+      "tag": "newbingAIOlivOSPlugin-v1.0.2",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "newbingAIOlivOSPlugin.opk",
+        "size": 8388,
+        "sha256": "68b3dc6a30f1abee0676bf65601d6febbbedb78aa1c92b6f3383093da6558b00",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/newbingAIOlivOSPlugin-v1.0.2/newbingAIOlivOSPlugin.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:29:06Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v1.0.2 归档（论坛帖 #386）"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "rerereply",
+  "name": "打断复读",
+  "author": "lacimoc",
+  "summary": "打断复读（OlivOS 插件）",
+  "description": "打断复读（OlivOS 插件）\n\n原论坛发布帖：https://forum.olivos.run/d/583（作者：lacimoc）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "admin",
+  "tags": [
+    "复读",
+    "打断",
+    "群管"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/583",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/583"
+  },
+  "maintainers": [
+    {
+      "name": "lacimoc"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.0",
+    "svn": 1,
+    "tag": "rerereply-v1.0.0",
+    "min_olivos_svn": 101,
+    "asset": {
+      "filename": "rerereply.opk",
+      "size": 1060,
+      "sha256": "59554eb721e6672507f7a235745d665657f0312ff7f0b326be8e84ae329917ee",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/rerereply-v1.0.0/rerereply.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:41Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:32:06Z",
+    "compatible_svn": 101
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.0",
+      "svn": 1,
+      "tag": "rerereply-v1.0.0",
+      "min_olivos_svn": 101,
+      "asset": {
+        "filename": "rerereply.opk",
+        "size": 1060,
+        "sha256": "59554eb721e6672507f7a235745d665657f0312ff7f0b326be8e84ae329917ee",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/rerereply-v1.0.0/rerereply.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:32:06Z",
+      "compatible_svn": 101,
+      "changelog": "原论坛版本 v1.0.0 归档（论坛帖 #583）"
+    }
+  ]
+}

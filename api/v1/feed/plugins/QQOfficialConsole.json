@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "namespace": "QQOfficialConsole",
+  "name": "QQ 官方机器人控制台",
+  "author": "Desom-fu",
+  "summary": "QQ 官方机器人多账号收发与会话管理控制台",
+  "description": "详情请查看论坛发布链接：https://forum.olivos.run/d/944-qq-qq",
+  "category": "utility",
+  "tags": [
+    "qq官方机器人",
+    "控制台",
+    "消息管理",
+    "实用工具"
+  ],
+  "license": "MIT",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "docs": "https://forum.olivos.run/d/944-qq-qq",
+    "issues": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/issues",
+    "forum": "https://forum.olivos.run/d/944-qq-qq"
+  },
+  "maintainers": [
+    {
+      "name": "Desom-fu",
+      "github": "Desom-fu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.18",
+    "svn": 19,
+    "tag": "QQOfficialConsole-v1.0.18-svn19",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "QQOfficialConsole.opk",
+      "size": 120762,
+      "sha256": "f5041215432398b6dd41d697dc6f619228b83a2835fb1f8f5c6394cbcc8a336c",
+      "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/QQOfficialConsole-v1.0.18-svn19/QQOfficialConsole.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": [
+        {
+          "package": "Pillow",
+          "import_name": "PIL",
+          "specifier": "",
+          "optional": true,
+          "builtin_expected": true,
+          "reason": ""
+        }
+      ]
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:40Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_para",
+    "support": [
+      {
+        "sdk": "qqGuildv2_link",
+        "platform": "qqGuild",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": true,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-17T02:55:23Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.18",
+      "svn": 19,
+      "tag": "QQOfficialConsole-v1.0.18-svn19",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "QQOfficialConsole.opk",
+        "size": 120762,
+        "sha256": "f5041215432398b6dd41d697dc6f619228b83a2835fb1f8f5c6394cbcc8a336c",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/QQOfficialConsole-v1.0.18-svn19/QQOfficialConsole.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-17T02:55:23Z",
+      "compatible_svn": 190,
+      "changelog": "## QQ 官方机器人控制台 v1.0.18（svn 19）\n\nQQ 官方机器人多账号收发与会话管理控制台\n\n- 详细介绍：详情请查看论坛发布链接：https://forum.olivos.run/d/944-qq-qq\n- 标签：qq官方机器人、控制台、消息管理、实用工具\n- Namespace：`QQOfficialConsole`\n- 插件目录：`实用/QQOfficialConsole/QQOfficialConsole`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/944-qq-qq\n"
+    }
+  ]
+}

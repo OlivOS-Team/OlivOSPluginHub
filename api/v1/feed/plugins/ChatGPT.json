@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "namespace": "ChatGPT",
+  "name": "ChatGPT",
+  "author": "Mance",
+  "summary": "ChatGPT（OlivOS 插件）",
+  "description": "ChatGPT（OlivOS 插件）\n\n原论坛发布帖：https://forum.olivos.run/d/620（作者：Mance）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "ai",
+    "聊天",
+    "多模型",
+    "实用工具"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/620",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/620"
+  },
+  "maintainers": [
+    {
+      "name": "Mance"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "2.0.0",
+    "svn": 1,
+    "tag": "ChatGPT-v2.0.0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "ChatGPT.opk",
+      "size": 2398,
+      "sha256": "3e54205f9901b9a26a4cd9124e4d043ab698e034d8003c2089d7352ae189e55a",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/ChatGPT-v2.0.0/ChatGPT.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:02Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:19:12Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "2.0.0",
+      "svn": 1,
+      "tag": "ChatGPT-v2.0.0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "ChatGPT.opk",
+        "size": 2398,
+        "sha256": "3e54205f9901b9a26a4cd9124e4d043ab698e034d8003c2089d7352ae189e55a",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/ChatGPT-v2.0.0/ChatGPT.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:19:12Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v2.0.0 归档（论坛帖 #620）"
+    }
+  ]
+}

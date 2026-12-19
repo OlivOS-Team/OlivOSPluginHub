@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaDraw",
+  "name": "OlivaDraw抽卡",
+  "author": "Fitz161",
+  "summary": "OlivaDraw图片抽卡",
+  "description": "OlivaDraw图片抽卡\n\n原论坛发布帖：https://forum.olivos.run/d/64（作者：Fitz161）。本条目为 OlivOS 论坛插件市场版块的延伸归档；已修正打包时的 namespace 命名错误，其余 OPK 内容保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "抽卡",
+    "图片",
+    "娱乐"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/64",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/64"
+  },
+  "maintainers": [
+    {
+      "name": "Fitz161"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "OlivaDraw-v0",
+    "min_olivos_svn": 94,
+    "asset": {
+      "filename": "OlivaDraw.opk",
+      "size": 2973,
+      "sha256": "e8323d66b0a350a41b0001fd455a7846208652c362e89dafc21807fdc16facf2",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/OlivaDraw-v0/OlivaDraw.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:34Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 10000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "qq",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T12:28:43Z",
+    "compatible_svn": 94
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "OlivaDraw-v0",
+      "min_olivos_svn": 94,
+      "asset": {
+        "filename": "OlivaDraw.opk",
+        "size": 2973,
+        "sha256": "e8323d66b0a350a41b0001fd455a7846208652c362e89dafc21807fdc16facf2",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/OlivaDraw-v0/OlivaDraw.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T12:28:43Z",
+      "compatible_svn": 94,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #64，已修正 namespace 命名）"
+    }
+  ]
+}

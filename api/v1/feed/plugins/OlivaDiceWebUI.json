@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaDiceWebUI",
+  "name": "OlivaDice WebUI（官方接入版）",
+  "author": "希亚(ShiaNyaa)",
+  "summary": "接入 OlivOS WebUI 的青果骰管理页面，提供可视化配置与管理功能。",
+  "description": "接入 OlivOS WebUI 的青果骰管理页面。",
+  "category": "webui",
+  "tags": [
+    "olivadice",
+    "webui",
+    "trpg",
+    "official"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "official",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/OlivOS-Team/OlivaDiceWebUI",
+    "repository": "https://github.com/OlivOS-Team/OlivaDiceWebUI",
+    "docs": "https://github.com/OlivOS-Team/OlivaDiceWebUI#readme",
+    "issues": "https://github.com/OlivOS-Team/OlivaDiceWebUI/issues",
+    "forum": ""
+  },
+  "maintainers": [
+    {
+      "name": "OlivOS-Team",
+      "github": "OlivOS-Team",
+      "url": "https://github.com/OlivOS-Team"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "26.1220.01",
+    "svn": 2026122001,
+    "tag": "v26.1220.01",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "OlivaDiceWebUI.opk",
+      "size": 245167,
+      "sha256": "6fcce90aa76b3bed48677d743b7075c433f5d0cc6f7287f2a7252b8784fe6498",
+      "origin_url": "https://github.com/OlivOS-Team/OlivaDiceWebUI/releases/download/v26.1220.01/OlivaDiceWebUI.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore",
+          "reason": "依赖青果核心的数据与服务接口"
+        },
+        {
+          "namespace": "OlivaDiceMaster",
+          "reason": "提供骰主管理与模块管理页面"
+        },
+        {
+          "namespace": "OlivaDiceOdyssey",
+          "reason": "提供高阶功能配套页面"
+        }
+      ],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": [
+        {
+          "package": "requests",
+          "import_name": "requests",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": "牌堆管理与网络请求"
+        }
+      ]
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:34Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 20060,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": true,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T16:15:31Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "26.1220.01",
+      "svn": 2026122001,
+      "tag": "v26.1220.01",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceWebUI.opk",
+        "size": 245167,
+        "sha256": "6fcce90aa76b3bed48677d743b7075c433f5d0cc6f7287f2a7252b8784fe6498",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceWebUI/releases/download/v26.1220.01/OlivaDiceWebUI.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T16:15:31Z",
+      "compatible_svn": 190,
+      "changelog": "## What's Changed\n* fix(webui): 修复侧边导航模式触屏无法滚动 by @Desom-fu in https://github.com/OlivOS-Team/OlivaDiceWebUI/pull/17\n\n\n**Full Changelog**: https://github.com/OlivOS-Team/OlivaDiceWebUI/compare/v26.1219.01...v26.1220.01"
+    },
+    {
+      "channel": "stable",
+      "version": "26.1219.01",
+      "svn": 2026121901,
+      "tag": "v26.1219.01",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceWebUI.opk",
+        "size": 245158,
+        "sha256": "35102b6db82f2b70c18047676b7a45b97bd0098c2dd6d5b482baf69b84d8dae2",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceWebUI/releases/download/v26.1219.01/OlivaDiceWebUI.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T09:33:44Z",
+      "compatible_svn": 190,
+      "changelog": "## What's Changed\n* feat(webui): 补齐轻量动效并修复顶部导航底线样式冲突 by @Desom-fu in https://github.com/OlivOS-Team/OlivaDiceWebUI/pull/16\n\n\n**Full Changelog**: https://github.com/OlivOS-Team/OlivaDiceWebUI/compare/v26.1217.04...v26.1219.01"
+    },
+    {
+      "channel": "stable",
+      "version": "26.1217.04",
+      "svn": 2026121704,
+      "tag": "v26.1217.04",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceWebUI.opk",
+        "size": 243203,
+        "sha256": "e11ee87138e461d9c788f4a4440837ef90b08586841b27101bdd83c37893c2c9",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceWebUI/releases/download/v26.1217.04/OlivaDiceWebUI.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-16T23:14:53Z",
+      "compatible_svn": 190,
+      "changelog": "## What's Changed\n* feat(webui): 精简品牌图标、补齐横竖导航与切页简约过渡并优化标题栏层次 by @Desom-fu in https://github.com/OlivOS-Team/OlivaDiceWebUI/pull/14\n\n\n**Full Changelog**: https://github.com/OlivOS-Team/OlivaDiceWebUI/compare/v26.1217.03...v26.1217.04"
+    }
+  ]
+}

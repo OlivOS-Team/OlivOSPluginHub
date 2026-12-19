@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "namespace": "IWannaSearch",
+  "name": "I Wanna Search 查询插件",
+  "author": "Desom-fu",
+  "summary": "I Wanna fangame archive 查询插件",
+  "description": "详情请查看论坛发布链接：https://forum.olivos.run/d/918-i-wanna-fangame-archive",
+  "category": "entertainment",
+  "tags": [
+    "i-wanna",
+    "查询",
+    "游戏资料",
+    "娱乐"
+  ],
+  "license": "MIT",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "docs": "https://forum.olivos.run/d/918-i-wanna-fangame-archive",
+    "issues": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/issues",
+    "forum": "https://forum.olivos.run/d/918-i-wanna-fangame-archive"
+  },
+  "maintainers": [
+    {
+      "name": "Desom-fu",
+      "github": "Desom-fu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.5.6",
+    "svn": 31,
+    "tag": "IWannaSearch-v1.5.6-svn31",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "IWannaSearch.opk",
+      "size": 79466,
+      "sha256": "7ab6e34e8e8a66f1e92fd5539b790eb73ed3eedfcc460ab6ba034a9a98d7ffd4",
+      "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/IWannaSearch-v1.5.6-svn31/IWannaSearch.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:14Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": true,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-17T02:56:23Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.5.6",
+      "svn": 31,
+      "tag": "IWannaSearch-v1.5.6-svn31",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "IWannaSearch.opk",
+        "size": 79466,
+        "sha256": "7ab6e34e8e8a66f1e92fd5539b790eb73ed3eedfcc460ab6ba034a9a98d7ffd4",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/IWannaSearch-v1.5.6-svn31/IWannaSearch.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-17T02:56:23Z",
+      "compatible_svn": 190,
+      "changelog": "## I Wanna Search 查询插件 v1.5.6（svn 31）\n\nI Wanna fangame archive 查询插件\n\n- 详细介绍：详情请查看论坛发布链接：https://forum.olivos.run/d/918-i-wanna-fangame-archive\n- 标签：i-wanna、查询、游戏资料、娱乐\n- Namespace：`IWannaSearch`\n- 插件目录：`娱乐/IWannaSearch`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/918-i-wanna-fangame-archive\n"
+    }
+  ]
+}

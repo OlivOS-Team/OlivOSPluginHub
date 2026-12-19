@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "HFweather",
+  "name": "HFweather",
+  "author": "昨夜惊梦",
+  "summary": "和风天气（OlivOS 插件）",
+  "description": "和风天气（OlivOS 插件）\n\n原论坛发布帖：https://forum.olivos.run/d/402（作者：zyjm）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "天气",
+    "查询",
+    "和风天气"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/402",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/402"
+  },
+  "maintainers": [
+    {
+      "name": "zyjm"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "HFweather-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "HFweather.opk",
+      "size": 2498,
+      "sha256": "2f49ab26b322602b6345e3b138ba2c0ff3fd3dfd9edd7b509c5280c2fc819c85",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/HFweather-v0/HFweather.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:13Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:26:50Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "HFweather-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "HFweather.opk",
+        "size": 2498,
+        "sha256": "2f49ab26b322602b6345e3b138ba2c0ff3fd3dfd9edd7b509c5280c2fc819c85",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/HFweather-v0/HFweather.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:26:50Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #402）"
+    }
+  ]
+}

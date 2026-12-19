@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "DailyRandom",
+  "name": "每日随机插件",
+  "author": "夏里白雪(XiaLiBaiXue@outlook.com)",
+  "summary": "支持自定义牌堆、分群开关与 WebUI 配置的每日随机抽取插件。",
+  "description": "支持自定义牌堆、分群开关与 WebUI 配置的每日随机抽取插件。\n\n原论坛发布帖：https://forum.olivos.run/d/905（作者：xiali_baixue）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "每日随机",
+    "抽卡",
+    "娱乐"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/905",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/905"
+  },
+  "maintainers": [
+    {
+      "name": "xiali_baixue"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0.6.1",
+    "svn": 23,
+    "tag": "DailyRandom-v0.6.1",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "DailyRandom.opk",
+      "size": 45540,
+      "sha256": "454aa5363d6f36a9ba49d2c5d5d94499971f53e9a5c9d57e22e20c05ce00f15a",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/DailyRandom-v0.6.1/DailyRandom.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:06Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 10000,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": true,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:20:23Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0.6.1",
+      "svn": 23,
+      "tag": "DailyRandom-v0.6.1",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "DailyRandom.opk",
+        "size": 45540,
+        "sha256": "454aa5363d6f36a9ba49d2c5d5d94499971f53e9a5c9d57e22e20c05ce00f15a",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/DailyRandom-v0.6.1/DailyRandom.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:20:23Z",
+      "compatible_svn": 190,
+      "changelog": "原论坛版本 v0.6.1 归档（论坛帖 #905）"
+    }
+  ]
+}

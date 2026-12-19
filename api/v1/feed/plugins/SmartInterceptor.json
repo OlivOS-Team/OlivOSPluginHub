@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "namespace": "SmartInterceptor",
+  "name": "OlivOS拦截词插件",
+  "author": "Desom-fu",
+  "summary": "OlivOS拦截词插件，能够阻断对应的拦截词防止匹配命令和其他bot冲突（前置：OlivaDiceCore）",
+  "description": "详情请查看论坛发布链接：https://forum.olivos.run/d/707-smartinterceptor",
+  "category": "utility",
+  "tags": [
+    "olivos",
+    "拦截词",
+    "实用工具",
+    "olivadice"
+  ],
+  "license": "MIT",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "docs": "https://forum.olivos.run/d/707-smartinterceptor",
+    "issues": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/issues",
+    "forum": "https://forum.olivos.run/d/707-smartinterceptor"
+  },
+  "maintainers": [
+    {
+      "name": "Desom-fu",
+      "github": "Desom-fu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.1",
+    "svn": 1,
+    "tag": "SmartInterceptor-v1.0.1-svn1",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "SmartInterceptor.opk",
+      "size": 6140,
+      "sha256": "4fc31f192b6f1dd3d90440bb346480cf98ba545d9adb860540ce5a22ecdb4624",
+      "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/SmartInterceptor-v1.0.1-svn1/SmartInterceptor.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:43Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 1000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-17T02:54:40Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.1",
+      "svn": 1,
+      "tag": "SmartInterceptor-v1.0.1-svn1",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "SmartInterceptor.opk",
+        "size": 6140,
+        "sha256": "4fc31f192b6f1dd3d90440bb346480cf98ba545d9adb860540ce5a22ecdb4624",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/SmartInterceptor-v1.0.1-svn1/SmartInterceptor.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-17T02:54:40Z",
+      "compatible_svn": 190,
+      "changelog": "## 拦截词插件 v1.0.1（svn 1）\n\nOlivOS拦截词插件，能够阻断对应的拦截词防止匹配命令和其他bot冲突（前置：OlivaDiceCore）\n\n- 详细介绍：详情请查看论坛发布链接：https://forum.olivos.run/d/707-smartinterceptor\n- 标签：olivos、拦截词、实用工具、olivadice\n- Namespace：`SmartInterceptor`\n- 插件目录：`实用/SmartInterceptor`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/707-smartinterceptor\n"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "nbnhhsh",
+  "name": "能不能好好说话",
+  "author": "昨夜惊梦",
+  "summary": "能不能好好说话-网络拼音首字母缩写查询",
+  "description": "能不能好好说话-网络拼音首字母缩写查询\n\n原论坛发布帖：https://forum.olivos.run/d/146（作者：昨夜惊梦）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "缩写",
+    "查询",
+    "文本"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/146",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/146"
+  },
+  "maintainers": [
+    {
+      "name": "zyjm"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:30:59Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "nbnhhsh-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "nbnhhsh.opk",
+      "size": 1467,
+      "sha256": "799b2a7c0154154a4d1b80fe5ede0025f262423ec51f19af0cd6bd31504b8a78",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/nbnhhsh-v0/nbnhhsh.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:19Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:28:59Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "nbnhhsh-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "nbnhhsh.opk",
+        "size": 1467,
+        "sha256": "799b2a7c0154154a4d1b80fe5ede0025f262423ec51f19af0cd6bd31504b8a78",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/nbnhhsh-v0/nbnhhsh.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:28:59Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #146）"
+    }
+  ]
+}
