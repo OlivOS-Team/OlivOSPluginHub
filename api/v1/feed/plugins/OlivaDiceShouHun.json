@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaDiceShouHun",
+  "name": "OlivaDice狩魂者模块",
+  "author": "Desom-fu",
+  "summary": "本模块为OlivaDice的狩魂者模块，提供了狩魂者相关指令。",
+  "description": "详情请查看论坛发布链接：https://forum.olivos.run/d/827",
+  "category": "trpg",
+  "tags": [
+    "olivadice",
+    "trpg",
+    "规则插件",
+    "狩魂者"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "docs": "https://forum.olivos.run/d/827",
+    "issues": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/issues",
+    "forum": "https://forum.olivos.run/d/827"
+  },
+  "maintainers": [
+    {
+      "name": "Desom-fu",
+      "github": "Desom-fu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "2.0.6",
+    "svn": 45,
+    "tag": "OlivaDiceShouHun-v2.0.6-svn45",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "OlivaDiceShouHun.opk",
+      "size": 33034,
+      "sha256": "8a7b95c3d6ddff95ed32aa9555c3ed47b10ba1e48ace19cb5b6dfc4eed8573b4",
+      "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/OlivaDiceShouHun-v2.0.6-svn45/OlivaDiceShouHun.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "optional_plugins": [
+        {
+          "namespace": "OlivaDiceNativeGUI"
+        }
+      ],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:32:19Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 20020,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-17T02:54:06Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "2.0.6",
+      "svn": 45,
+      "tag": "OlivaDiceShouHun-v2.0.6-svn45",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceShouHun.opk",
+        "size": 33034,
+        "sha256": "8a7b95c3d6ddff95ed32aa9555c3ed47b10ba1e48ace19cb5b6dfc4eed8573b4",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/OlivaDiceShouHun-v2.0.6-svn45/OlivaDiceShouHun.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-17T02:54:06Z",
+      "compatible_svn": 190,
+      "changelog": "## 狩魂者模块 v2.0.6（svn 45）\n\n本模块为OlivaDice的狩魂者模块，提供了狩魂者相关指令。\n\n- 详细介绍：详情请查看论坛发布链接：https://forum.olivos.run/d/827\n- 标签：olivadice、trpg、规则插件、狩魂者\n- Namespace：`OlivaDiceShouHun`\n- 插件目录：`实用/OlivaDiceShouHun`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/827\n"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "namespace": "CyberGladiator",
+  "name": "赛博角斗场",
+  "author": "Desom-fu",
+  "summary": "基于轻量模板实现的赛博斗蛐蛐插件",
+  "description": "详情请查看论坛发布链接：https://forum.olivos.run/d/908-ai",
+  "category": "entertainment",
+  "tags": [
+    "olivos",
+    "ai",
+    "竞技",
+    "娱乐"
+  ],
+  "license": "MIT",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "docs": "https://forum.olivos.run/d/908-ai",
+    "issues": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/issues",
+    "forum": "https://forum.olivos.run/d/908-ai"
+  },
+  "maintainers": [
+    {
+      "name": "Desom-fu",
+      "github": "Desom-fu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.4.5",
+    "svn": 8,
+    "tag": "CyberGladiator-v1.4.5-svn8",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "CyberGladiator.opk",
+      "size": 78080,
+      "sha256": "2d62a97391e119257706884c1cb9691dc687f4027d56c288ea2347bed35c0e08",
+      "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/CyberGladiator-v1.4.5-svn8/CyberGladiator.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:55Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": true,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-17T02:56:18Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.4.5",
+      "svn": 8,
+      "tag": "CyberGladiator-v1.4.5-svn8",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "CyberGladiator.opk",
+        "size": 78080,
+        "sha256": "2d62a97391e119257706884c1cb9691dc687f4027d56c288ea2347bed35c0e08",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/CyberGladiator-v1.4.5-svn8/CyberGladiator.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-17T02:56:18Z",
+      "compatible_svn": 190,
+      "changelog": "## 赛博角斗场 v1.4.5（svn 8）\n\n基于轻量模板实现的赛博斗蛐蛐插件\n\n- 详细介绍：详情请查看论坛发布链接：https://forum.olivos.run/d/908-ai\n- 标签：olivos、ai、竞技、娱乐\n- Namespace：`CyberGladiator`\n- 插件目录：`娱乐/CyberGladiator`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/908-ai\n"
+    }
+  ]
+}

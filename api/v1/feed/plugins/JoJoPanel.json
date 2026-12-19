@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "JoJoPanel",
+  "name": "JOJO替身面板",
+  "author": "Anonymous",
+  "summary": "生成 JOJO 替身面板 GIF 的 OlivOS 娱乐插件。",
+  "description": "生成 JOJO 替身面板 GIF 的 OlivOS 娱乐插件。\n\n原论坛发布帖：https://forum.olivos.run/d/951（作者：buguilu）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "表情包",
+    "图片生成",
+    "jojo"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/951",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/951"
+  },
+  "maintainers": [
+    {
+      "name": "buguilu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.5.1",
+    "svn": 1,
+    "tag": "JoJoPanel-v1.5.1",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "JoJoPanel.opk",
+      "size": 1043200,
+      "sha256": "e56ea974b0ae83e429d8eec60b560bd870d16ff060dcd89fb6ef84d8fc2b0a4e",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/JoJoPanel-v1.5.1/JoJoPanel.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:32:03Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:27:37Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.5.1",
+      "svn": 1,
+      "tag": "JoJoPanel-v1.5.1",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "JoJoPanel.opk",
+        "size": 1043200,
+        "sha256": "e56ea974b0ae83e429d8eec60b560bd870d16ff060dcd89fb6ef84d8fc2b0a4e",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/JoJoPanel-v1.5.1/JoJoPanel.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:27:37Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v1.5.1 归档（论坛帖 #951）"
+    }
+  ]
+}

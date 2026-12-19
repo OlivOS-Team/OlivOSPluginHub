@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivOS_Cirno_BiliLive",
+  "name": "BiliBili直播推送插件",
+  "author": "Cirno_Null",
+  "summary": "BiliBili直播推送插件 纯OlivOS可用",
+  "description": "BiliBili直播推送插件 纯OlivOS可用\n\n原论坛发布帖：https://forum.olivos.run/d/673（作者：NULL）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "bilibili",
+    "直播",
+    "推送"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/673",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/673"
+  },
+  "maintainers": [
+    {
+      "name": "NULL"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "OlivOS_Cirno_BiliLive-v0",
+    "min_olivos_svn": 94,
+    "asset": {
+      "filename": "OlivOS_Cirno_BiliLive.opk",
+      "size": 7914,
+      "sha256": "c10b8dc221140d512bb8dc8509cd07a6847b19e9cbb519950724427e92d5a688",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/OlivOS_Cirno_BiliLive-v0/OlivOS_Cirno_BiliLive.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:32:23Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "telegram_poll",
+        "platform": "telegram",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:30:18Z",
+    "compatible_svn": 94
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "OlivOS_Cirno_BiliLive-v0",
+      "min_olivos_svn": 94,
+      "asset": {
+        "filename": "OlivOS_Cirno_BiliLive.opk",
+        "size": 7914,
+        "sha256": "c10b8dc221140d512bb8dc8509cd07a6847b19e9cbb519950724427e92d5a688",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/OlivOS_Cirno_BiliLive-v0/OlivOS_Cirno_BiliLive.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:30:18Z",
+      "compatible_svn": 94,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #673）"
+    }
+  ]
+}

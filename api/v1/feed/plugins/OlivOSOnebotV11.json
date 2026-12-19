@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivOSOnebotV11",
+  "name": "OlivOSOnebotV11协议端",
+  "author": "lunzhiPenxil",
+  "summary": "基于 OlivOS 的 OneBot V11 协议端，支持多后端对多账号、多平台的连接。",
+  "description": "基于 OlivOS 的 OneBot V11 协议端，采用分端口与无扩展实现方式，支持多账号、多后端、多平台接入，并提供 ID 映射与群组映射能力。",
+  "category": "protocol",
+  "tags": [
+    "olivos",
+    "onebot",
+    "protocol",
+    "official"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "official",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/lunzhiPenxil/OlivOSOnebotV11",
+    "repository": "https://github.com/lunzhiPenxil/OlivOSOnebotV11",
+    "docs": "https://github.com/lunzhiPenxil/OlivOSOnebotV11#readme",
+    "issues": "https://github.com/lunzhiPenxil/OlivOSOnebotV11/issues",
+    "forum": ""
+  },
+  "maintainers": [
+    {
+      "name": "lunzhiPenxil",
+      "github": "lunzhiPenxil",
+      "url": "https://github.com/lunzhiPenxil"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0.9.6",
+    "svn": 20,
+    "tag": "0.9.6",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "OlivOSOnebotV11.opk",
+      "size": 29120,
+      "sha256": "3cbdd746260b2c7e9e7aa7004b224d5856f4611129fd355f13124b720f056b27",
+      "origin_url": "https://github.com/lunzhiPenxil/OlivOSOnebotV11/releases/download/0.9.6/OlivOSOnebotV11.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": [
+        {
+          "package": "websocket-client",
+          "import_name": "websocket",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": "OneBot WebSocket 连接"
+        },
+        {
+          "package": "websockets",
+          "import_name": "websockets",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": "新版本正向 WebSocket 服务端"
+        }
+      ]
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:32:24Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 50000,
+    "message_mode": "olivos_para",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2023-12-05T11:27:32Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0.9.6",
+      "svn": 20,
+      "tag": "0.9.6",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "OlivOSOnebotV11.opk",
+        "size": 29120,
+        "sha256": "3cbdd746260b2c7e9e7aa7004b224d5856f4611129fd355f13124b720f056b27",
+        "origin_url": "https://github.com/lunzhiPenxil/OlivOSOnebotV11/releases/download/0.9.6/OlivOSOnebotV11.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2023-12-05T11:27:32Z",
+      "compatible_svn": 100,
+      "changelog": "+ 新增当host_id为None时的兼容\r\n+ 新增get_msg中的message_id"
+    },
+    {
+      "channel": "stable",
+      "version": "0.9.4",
+      "svn": 18,
+      "tag": "0.9.4",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "OlivOSOnebotV11.opk",
+        "size": 26915,
+        "sha256": "1527360ab3077d3f8d2c31c1910d7edf13dde2d232b20665a1a6880451879657",
+        "origin_url": "https://github.com/lunzhiPenxil/OlivOSOnebotV11/releases/download/0.9.4/OlivOSOnebotV11.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2023-11-24T16:17:06Z",
+      "compatible_svn": 100,
+      "changelog": "+ group_message事件的sender任何时候都有role\r\n+ 支持微信\r\n+ 解决对于频道的兼容性问题"
+    },
+    {
+      "channel": "stable",
+      "version": "0.9.1",
+      "svn": 15,
+      "tag": "0.9.1",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "OlivOSOnebotV11.opk",
+        "size": 26426,
+        "sha256": "29c14778b3b42416833c864292e021afc58f0a10f70e5561cec8606fe2a795a4",
+        "origin_url": "https://github.com/lunzhiPenxil/OlivOSOnebotV11/releases/download/0.9.1/OlivOSOnebotV11.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2022-07-19T08:03:46Z",
+      "compatible_svn": 100,
+      "changelog": "+ 项目初始化\r\n+ GUI查询与编辑"
+    }
+  ]
+}

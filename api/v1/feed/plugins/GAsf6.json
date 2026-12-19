@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "namespace": "GAsf6",
+  "name": "街头霸王6查询插件",
+  "author": "妙法莲华白兰菩萨",
+  "summary": "街头霸王6战绩查询插件",
+  "description": "街头霸王6战绩查询插件\n\n原论坛发布帖：https://forum.olivos.run/d/854（作者：妙法莲华白兰菩萨）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "街霸6",
+    "游戏查询"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/854",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/854"
+  },
+  "maintainers": [
+    {
+      "name": "Poothser"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "GAsf6-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "GAsf6.opk",
+      "size": 3936,
+      "sha256": "95b188ab9fc504d6657a63b70a3efb6a1515f626e01f721ab4055d07e2e2c8a7",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GAsf6-v0/GAsf6.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:32:00Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 10000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "default"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:25:31Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "GAsf6-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "GAsf6.opk",
+        "size": 3936,
+        "sha256": "95b188ab9fc504d6657a63b70a3efb6a1515f626e01f721ab4055d07e2e2c8a7",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GAsf6-v0/GAsf6.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:25:31Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #854）"
+    }
+  ]
+}

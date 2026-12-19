@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "GApb",
+  "name": "群计划板插件",
+  "author": "妙法莲华白兰菩萨",
+  "summary": "群记事板插件（OlivOS 插件）",
+  "description": "群记事板插件（OlivOS 插件）\n\n原论坛发布帖：https://forum.olivos.run/d/861（作者：妙法莲华白兰菩萨）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "记事板",
+    "群聊",
+    "任务"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/861",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/861"
+  },
+  "maintainers": [
+    {
+      "name": "Poothser"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "GApb-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "GApb.opk",
+      "size": 2653,
+      "sha256": "dfaf3fca927c5024675deb50667862a1dd5c8280d45ccf53419cb2621b65d6a7",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GApb-v0/GApb.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:59Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 10000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "default"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:24:47Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "GApb-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "GApb.opk",
+        "size": 2653,
+        "sha256": "dfaf3fca927c5024675deb50667862a1dd5c8280d45ccf53419cb2621b65d6a7",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GApb-v0/GApb.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:24:47Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #861）"
+    }
+  ]
+}

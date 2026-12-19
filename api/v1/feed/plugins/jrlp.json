@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "namespace": "jrlp",
+  "name": "今日老婆",
+  "author": "Desom-fu",
+  "summary": "今日老婆抽签插件，每天抽一次今日老婆",
+  "description": "详情请查看论坛发布链接：https://forum.olivos.run/d/856",
+  "category": "entertainment",
+  "tags": [
+    "olivos",
+    "今日老婆",
+    "抽签",
+    "娱乐"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "docs": "https://forum.olivos.run/d/856",
+    "issues": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/issues",
+    "forum": "https://forum.olivos.run/d/856"
+  },
+  "maintainers": [
+    {
+      "name": "Desom-fu",
+      "github": "Desom-fu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.1.5",
+    "svn": 6,
+    "tag": "jrlp-v1.1.5-svn6",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "jrlp.opk",
+      "size": 20933,
+      "sha256": "148864a07bb0cce865ca1392716b94ef5ba676daa0df4112cd4ae8dd207eff52",
+      "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/jrlp-v1.1.5-svn6/jrlp.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "optional_plugins": [
+        {
+          "namespace": "OlivaDiceNativeGUI"
+        }
+      ],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:32:03Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 19990,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-17T02:56:08Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.1.5",
+      "svn": 6,
+      "tag": "jrlp-v1.1.5-svn6",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "jrlp.opk",
+        "size": 20933,
+        "sha256": "148864a07bb0cce865ca1392716b94ef5ba676daa0df4112cd4ae8dd207eff52",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/jrlp-v1.1.5-svn6/jrlp.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-17T02:56:08Z",
+      "compatible_svn": 190,
+      "changelog": "## 今日老婆 v1.1.5（svn 6）\n\n今日老婆抽签插件，每天抽一次今日老婆\n\n- 详细介绍：详情请查看论坛发布链接：https://forum.olivos.run/d/856\n- 标签：olivos、今日老婆、抽签、娱乐\n- Namespace：`jrlp`\n- 插件目录：`娱乐/jrlp`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/856\n"
+    },
+    {
+      "channel": "stable",
+      "version": "1.1.4",
+      "svn": 5,
+      "tag": "jrlp-v1.1.4-svn5",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "jrlp.opk",
+        "size": 20905,
+        "sha256": "dd5fa33e876f58fd500bb2be6969dad432d3d03f519e67300578186d6e8e5f9a",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/jrlp-v1.1.4-svn5/jrlp.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-16T13:04:16Z",
+      "compatible_svn": 190,
+      "changelog": "## 今日老婆 v1.1.4（svn 5）\n\n今日老婆插件\n\n- 详细介绍：详情请查看论坛发布链接：https://forum.olivos.run/d/856\n- 标签：olivos、今日老婆、抽签、娱乐\n- Namespace：`jrlp`\n- 插件目录：`娱乐/jrlp`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/856\n"
+    }
+  ]
+}

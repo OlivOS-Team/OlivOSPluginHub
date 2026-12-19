@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "namespace": "GAgyfm",
+  "name": "光遇每日免费魔法插件",
+  "author": "妙法莲华白兰菩萨",
+  "summary": "光遇查询插件三合一（OlivOS 插件）",
+  "description": "光遇查询插件三合一（OlivOS 插件）\n\n原论坛发布帖：https://forum.olivos.run/d/843（作者：妙法莲华白兰菩萨）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "光遇",
+    "游戏查询"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/843",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/843"
+  },
+  "maintainers": [
+    {
+      "name": "Poothser"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "GAgyfm-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "GAgyfm.opk",
+      "size": 1562,
+      "sha256": "a8f9bd92d6412f3fa7cfeb832434bcedcbc99e70a88f1fd2009c5fe297b27c3c",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GAgyfm-v0/GAgyfm.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:58Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 10000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "default"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:24:00Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "GAgyfm-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "GAgyfm.opk",
+        "size": 1562,
+        "sha256": "a8f9bd92d6412f3fa7cfeb832434bcedcbc99e70a88f1fd2009c5fe297b27c3c",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GAgyfm-v0/GAgyfm.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:24:00Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #843）"
+    }
+  ]
+}

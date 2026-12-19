@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaDiceLogger",
+  "name": "OlivaDice日志模块",
+  "author": "lunzhiPenxil",
+  "summary": "OlivaDice 日志模块，记录跑团过程并生成日志，支持在线日志渲染器联动。",
+  "description": "本模块为OlivaDice的日志模块，提供了跑团日志记录器，它可以在跑团过程中对日志进行记录，并由结果生成跑团日志，与在线的跑团日志渲染器进行联动、或发送日志邮件。日志上传失败最多尝试三次，仍失败时记录错误。",
+  "category": "utility",
+  "tags": [
+    "olivadice",
+    "trpg",
+    "log",
+    "official"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "official",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/OlivOS-Team/OlivaDiceLogger",
+    "repository": "https://github.com/OlivOS-Team/OlivaDiceLogger",
+    "docs": "https://github.com/OlivOS-Team/OlivaDiceLogger#readme",
+    "issues": "https://github.com/OlivOS-Team/OlivaDiceLogger/issues",
+    "forum": ""
+  },
+  "maintainers": [
+    {
+      "name": "OlivOS-Team",
+      "github": "OlivOS-Team",
+      "url": "https://github.com/OlivOS-Team"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "3.0.47",
+    "svn": 55,
+    "tag": "3.0.47",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "OlivaDiceLogger.opk",
+      "size": 46282,
+      "sha256": "9fbb10813064160d71f98eff100f70ec12c607f098922bbbe6d6162c75c79ae1",
+      "origin_url": "https://github.com/OlivOS-Team/OlivaDiceLogger/releases/download/3.0.47/OlivaDiceLogger.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore",
+          "reason": "依赖青果核心的消息钩子与配置能力"
+        }
+      ],
+      "optional_plugins": [
+        {
+          "namespace": "OlivOSOnebotV11",
+          "reason": "检测到 OneBot V11 适配器时记录相关信息"
+        }
+      ],
+      "conflicts": [],
+      "python": [
+        {
+          "package": "requests",
+          "import_name": "requests",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": "日志上传与网络请求"
+        }
+      ]
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:32:14Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 20030,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-10-08T06:43:59Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "3.0.47",
+      "svn": 55,
+      "tag": "3.0.47",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceLogger.opk",
+        "size": 46282,
+        "sha256": "9fbb10813064160d71f98eff100f70ec12c607f098922bbbe6d6162c75c79ae1",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceLogger/releases/download/3.0.47/OlivaDiceLogger.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-10-08T06:43:59Z",
+      "compatible_svn": 190,
+      "changelog": "* **新增**\r\n  * 多日志与切换记录\r\n  * 引入 log stop\\upload\\temp\\rename 指令，实现日志上传和下载细化\r\n  * 新增上传超时检测\r\n  * 新增日志显示人物卡名（可选开关）\r\n  * 新增 defaultLogQuote 配置项\r\n  * 新增 log build 相关功能\r\n  * 新增 log stat 功能\r\n  * 新增 log quote 功能\r\n  * 新增 log status 查看当前日志状态\r\n  * 新增 log active 功能\r\n\r\n* **优化**\r\n  * 细节优化\r\n  * 日志计时功能\r\n  * 日志条目数量查询\r\n  * 引用功能优化\r\n  * 帮助文档统一格式\r\n  * 日志自定义顺序调整\r\n  * 多日志兼容性处理\r\n  * 日志撤回不导出\r\n  * 同群多 log 支持\r\n  * 优化 log 函数的时间记录，修复记录时长为 0 的 bug\r\n  * 优化 log active 为 log set\r\n  * 优化 help，统一格式\r\n  * 优化 temp 和 rename 函数，修复 bug\r\n  * 优化 logger 的 user 配置迁移，支持旧版直升新版\r\n  * 优化 log_temp 的文案\r\n  * 优化代码，删除冗余代码，回调 uuid 显示\r\n  * 增加多个 alias，便于使用\r\n  * 优化兼容性处理，通过创建文件的方式使得只处理一次\r\n  * 优化 readme\r\n  * 优化单 log 状态下 log 回复\r\n  * 将时长改成英文缩写\r\n\r\n* **修复**\r\n  * 修复合并转发转写条目标识缺失导致的日志引用失效\r\n  * 修复 log off 后无法进入 strLoggerLogAlreadyOff 回复的 bug\r\n  * 修复日志列表为空时无法正确记录日志\r\n  * 修复重定向机制里面的 bug\r\n  * 修复当传入 logger 的 recv 事件缺少 message_id 时导致的报错\r\n  * 修复模糊搜索显示问题\r\n  * 修复大小写错误\r\n  * 修复 rename 的 bug\r\n  * 修复多字问题\r\n  * 增加了不合规的符号检测"
+    },
+    {
+      "channel": "stable",
+      "version": "3.0.28",
+      "svn": 36,
+      "tag": "3.0.28",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceLogger.opk",
+        "size": 38424,
+        "sha256": "d7b185c83fe46a2f77cf2ca0a726ed7defa98671bbc9f1e6e07bbf62faf0bf4b",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceLogger/releases/download/3.0.28/OlivaDiceLogger.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2025-12-28T17:11:08Z",
+      "compatible_svn": 190,
+      "changelog": "* **新增**\r\n  * 多日志与切换记录\r\n  * 引入 log stop\\\\upload\\\\temp\\\\rename 指令，实现日志上传和下载细化\r\n  * 新增上传超时检测\r\n  * 新增日志显示人物卡名（可选开关）\r\n  * 新增 defaultLogQuote 配置项\r\n  * 新增 log build 相关功能\r\n  * 新增 log stat 功能\r\n  * 新增 log quote 功能\r\n  * 新增 log status 查看当前日志状态\r\n  * 新增 log active 功能\r\n\r\n* **优化**\r\n  * 细节优化\r\n  * 日志计时功能\r\n  * 日志条目数量查询\r\n  * 引用功能优化\r\n  * 帮助文档统一格式\r\n  * 日志自定义顺序调整\r\n  * 多日志兼容性处理\r\n  * 日志撤回不导出\r\n  * 同群多 log 支持\r\n  * 优化 log 函数的时间记录，修复记录时长为 0 的 bug\r\n  * 优化 log active 为 log set\r\n  * 优化 help，统一格式\r\n  * 优化 temp 和 rename 函数，修复 bug\r\n  * 优化 logger 的 user 配置迁移，支持旧版直升新版\r\n  * 优化 log_temp 的文案\r\n  * 优化代码，删除冗余代码，回调 uuid 显示\r\n  * 增加多个 alias，便于使用\r\n  * 优化兼容性处理，通过创建文件的方式使得只处理一次\r\n  * 优化 readme\r\n  * 优化兼容性处理所处位置\r\n  * 优化单 log 状态下 log 回复\r\n  * 优化 help\r\n  * 优化文本\r\n  * 优化文本\r\n  * 优化代码，删除冗余代码\r\n  * 优化 log 函数的时间记录\r\n  * 进行代码的格式化规范\r\n  * 优化 log 函数的时间记录，修复记录时长为 0 的 bug\r\n  * 优化 help，统一格式\r\n  * 将时长改成英文缩写\r\n  * 小优化\r\n  * 小优化\r\n\r\n* **修复**\r\n  * 修复 log off 后无法进入 strLoggerLogAlreadyOff 回复的 bug\r\n  * 修复日志列表为空时无法正确记录日志\r\n  * 修复重定向机制里面的 bug\r\n  * 修复当传入 logger 的 recv 事件缺少 message_id 时导致的报错\r\n  * 修复模糊搜索显示问题\r\n  * 修复大小写错误\r\n  * 修复 rename 的 bug\r\n  * 修复多字问题\r\n  * 增加了不合规的符号检测"
+    },
+    {
+      "channel": "stable",
+      "version": "3.0.12",
+      "svn": 20,
+      "tag": "3.0.12",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceLogger.opk",
+        "size": 26188,
+        "sha256": "4601f89b84c3d213f3e0cd69a135649224b4a54714c26e8b64ef6d293d964421",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceLogger/releases/download/3.0.12/OlivaDiceLogger.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2025-06-19T02:52:06Z",
+      "compatible_svn": 101,
+      "changelog": "+ 多日志与切换记录 by [Desom-fu](https://github.com/Desom-fu)\r\n+ 引入 log stop\\upload\\temp\\rename 指令，实现日志上传和下载细化 by [Desom-fu](https://github.com/Desom-fu)\r\n\r\n相关依赖：\r\n[OlivOS](https://github.com/OlivOS-Team/OlivOS)\r\n[OlivaDiceCore](https://github.com/OlivOS-Team/OlivaDiceCore)"
+    }
+  ]
+}

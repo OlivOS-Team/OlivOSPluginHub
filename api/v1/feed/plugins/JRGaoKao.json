@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "JRGaoKao",
+  "name": "JRGaoKao",
+  "author": "Lirvis",
+  "summary": "JRGaoKao - 当高考成为每日打卡",
+  "description": "JRGaoKao - 当高考成为每日打卡\n\n原论坛发布帖：https://forum.olivos.run/d/426（作者：Lirvis）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "高考",
+    "打卡",
+    "每日"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/426",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/426"
+  },
+  "maintainers": [
+    {
+      "name": "Lirvis"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.2",
+    "svn": 3,
+    "tag": "JRGaoKao-v1.0.2",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "JRGaoKao.opk",
+      "size": 5514,
+      "sha256": "669926b8190bcb148cf9f6f2673c67a377085e17fadb9c7b8baa93d516ecebf5",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/JRGaoKao-v1.0.2/JRGaoKao.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:32:03Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:27:46Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.2",
+      "svn": 3,
+      "tag": "JRGaoKao-v1.0.2",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "JRGaoKao.opk",
+        "size": 5514,
+        "sha256": "669926b8190bcb148cf9f6f2673c67a377085e17fadb9c7b8baa93d516ecebf5",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/JRGaoKao-v1.0.2/JRGaoKao.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:27:46Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v1.0.2 归档（论坛帖 #426）"
+    }
+  ]
+}

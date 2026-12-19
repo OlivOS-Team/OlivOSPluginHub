@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "namespace": "zhaiBlackList",
+  "name": "宅爷_黑名单",
+  "author": "宅爷",
+  "summary": "黑名单（禁言/踢出自动黑名单，手动增加删除黑名单）",
+  "description": "黑名单（禁言/踢出自动黑名单，手动增加删除黑名单）\n\n原论坛发布帖：https://forum.olivos.run/d/391（作者：宅爷）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "admin",
+  "tags": [
+    "黑名单",
+    "禁言",
+    "群管"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/391",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/391"
+  },
+  "maintainers": [
+    {
+      "name": "zhaijifu67"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.2.0",
+    "svn": 6,
+    "tag": "zhaiBlackList-v1.2.0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "zhaiBlackList.opk",
+      "size": 4319,
+      "sha256": "99a0751f9f2588dc10fdaa476f820e7687dacf1be67f8a042e92dca76ad95b24",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/zhaiBlackList-v1.2.0/zhaiBlackList.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:32:34Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 1000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:38:42Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.2.0",
+      "svn": 6,
+      "tag": "zhaiBlackList-v1.2.0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "zhaiBlackList.opk",
+        "size": 4319,
+        "sha256": "99a0751f9f2588dc10fdaa476f820e7687dacf1be67f8a042e92dca76ad95b24",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/zhaiBlackList-v1.2.0/zhaiBlackList.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:38:42Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v1.2.0 归档（论坛帖 #391）"
+    }
+  ]
+}

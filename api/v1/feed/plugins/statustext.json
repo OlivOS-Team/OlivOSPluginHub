@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "statustext",
+  "name": "statustext",
+  "author": "昨夜惊梦",
+  "summary": "服务器运行状态查看(文字版）",
+  "description": "服务器运行状态查看(文字版）\n\n原论坛发布帖：https://forum.olivos.run/d/397（作者：昨夜惊梦）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "admin",
+  "tags": [
+    "服务器",
+    "状态",
+    "监控"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/397",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/397"
+  },
+  "maintainers": [
+    {
+      "name": "zyjm"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "statustext-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "statustext.opk",
+      "size": 1642,
+      "sha256": "9d6d17f04cf8f43f58fc91a7069eb3df3139d21fa1fcd1f0651eb1898734a8a9",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/statustext-v0/statustext.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:32:32Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:36:40Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "statustext-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "statustext.opk",
+        "size": 1642,
+        "sha256": "9d6d17f04cf8f43f58fc91a7069eb3df3139d21fa1fcd1f0651eb1898734a8a9",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/statustext-v0/statustext.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:36:40Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #397）"
+    }
+  ]
+}

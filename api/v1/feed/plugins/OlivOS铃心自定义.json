@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivOS铃心自定义",
+  "name": "OlivOS铃心自定义",
+  "author": "Mance",
+  "summary": "OlivOS-铃心自定义本地",
+  "description": "OlivOS-铃心自定义本地\n\n原论坛发布帖：https://forum.olivos.run/d/608（作者：Mance）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "自定义回复",
+    "铃心",
+    "miraicq",
+    "实用工具"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/608",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/608"
+  },
+  "maintainers": [
+    {
+      "name": "Mance"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "3.4.1",
+    "svn": 7,
+    "tag": "OlivOS铃心自定义-v3.4.1",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "OlivOS铃心自定义.opk",
+      "size": 4606487,
+      "sha256": "127c7ce51fcc71b0728a4e87767988d7e4a736ba7abd0a52ca3310b4978bd453",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/OlivOS%E9%93%83%E5%BF%83%E8%87%AA%E5%AE%9A%E4%B9%89-v3.4.1/OlivOS.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": true,
+      "binary_files": [
+        "IPCTool/IPCTool.dll",
+        "IPCTool/IPCTool64.dll",
+        "MiraiCQ/MiraiCQ.exe",
+        "MiraiCQ/app/club.myepk.customReply.dll"
+      ],
+      "checked_at": "2026-12-19T18:32:24Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 40000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:30:53Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "3.4.1",
+      "svn": 7,
+      "tag": "OlivOS铃心自定义-v3.4.1",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "OlivOS铃心自定义.opk",
+        "size": 4606487,
+        "sha256": "127c7ce51fcc71b0728a4e87767988d7e4a736ba7abd0a52ca3310b4978bd453",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/OlivOS%E9%93%83%E5%BF%83%E8%87%AA%E5%AE%9A%E4%B9%89-v3.4.1/OlivOS.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:30:53Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v3.4.1 归档（论坛帖 #608）"
+    }
+  ]
+}

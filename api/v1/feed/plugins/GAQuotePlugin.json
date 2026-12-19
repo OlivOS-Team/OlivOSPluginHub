@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "GAQuotePlugin",
+  "name": "QuotePlugin名言插件",
+  "author": "Poothser_妙法莲华白兰菩萨",
+  "summary": "记录群U逆天言论的名言插件",
+  "description": "记录群U逆天言论的名言插件\n\n原论坛发布帖：https://forum.olivos.run/d/839（作者：妙法莲华白兰菩萨）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "名言",
+    "群聊",
+    "记录"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/839",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/839"
+  },
+  "maintainers": [
+    {
+      "name": "Poothser"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "GAQuotePlugin-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "GAQuotePlugin.opk",
+      "size": 1785,
+      "sha256": "ae3304aac529b26e9853b2fbe775d2204eee277b1332d7687359bef9ee71084d",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GAQuotePlugin-v0/GAQuotePlugin.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:31:59Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:25:24Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "GAQuotePlugin-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "GAQuotePlugin.opk",
+        "size": 1785,
+        "sha256": "ae3304aac529b26e9853b2fbe775d2204eee277b1332d7687359bef9ee71084d",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GAQuotePlugin-v0/GAQuotePlugin.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:25:24Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #839）"
+    }
+  ]
+}

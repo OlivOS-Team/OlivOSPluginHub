@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "QqOfficialKit",
+  "name": "QQ官方帮助适配",
+  "author": "koishi",
+  "summary": "将 OlivaDice 帮助改为 Markdown 面板与按钮的 QQ 官方机器人适配插件。",
+  "description": "将 OlivaDice 帮助改为 Markdown 面板与按钮的 QQ 官方机器人适配插件。\n\n原论坛发布帖：https://forum.olivos.run/d/942（作者：koishi）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "webui",
+  "tags": [
+    "qq官方",
+    "帮助面板",
+    "界面"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/942",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/942"
+  },
+  "maintainers": [
+    {
+      "name": "koishi"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-19T18:31:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.2.0",
+    "svn": 2,
+    "tag": "QqOfficialKit-v1.2.0",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "QqOfficialKit.opk",
+      "size": 133081,
+      "sha256": "20cbe4c8bcb05b7f62dd4db29b5eaa8d68c821244a3e88908a0573fdad38416d",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/QqOfficialKit-v1.2.0/QqOfficialKit.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-19T18:32:28Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 19000,
+    "message_mode": "olivos_para",
+    "support": [
+      {
+        "sdk": "qqGuildv2_link",
+        "platform": "qqGuild",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": true,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:31:21Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.2.0",
+      "svn": 2,
+      "tag": "QqOfficialKit-v1.2.0",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "QqOfficialKit.opk",
+        "size": 133081,
+        "sha256": "20cbe4c8bcb05b7f62dd4db29b5eaa8d68c821244a3e88908a0573fdad38416d",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/QqOfficialKit-v1.2.0/QqOfficialKit.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:31:21Z",
+      "compatible_svn": 190,
+      "changelog": "原论坛版本 v1.2.0 归档（论坛帖 #942）"
+    }
+  ]
+}
