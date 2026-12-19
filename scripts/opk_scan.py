@@ -18,6 +18,7 @@ import hashlib
 import io
 import json
 import keyword
+import math
 import re
 import stat
 import sys
@@ -36,7 +37,13 @@ MAX_COMPRESSION_RATIO = 100
 MAX_APP_JSON_BYTES = 1024 * 1024
 MAX_SANE_PY_FILE_REPORT = 2000
 
+# 严格模式保留原始必填字段；兼容模式（compat_mode=True）按 OlivOS 运行时默认值处理缺失字段
 APP_REQUIRED_FIELDS = ("namespace", "name", "author", "version", "svn", "compatible_svn")
+APP_REQUIRED_FIELDS_COMPAT = ("namespace", "name")
+APP_DEFAULT_VERSION = "0"
+APP_DEFAULT_SVN = 0
+APP_DEFAULT_COMPATIBLE_SVN = 0
+APP_DEFAULT_AUTHOR = "N/A"
 
 BINARY_SUFFIXES = {
     ".exe",
@@ -109,7 +116,7 @@ def _utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def validate_namespace(namespace: Any) -> list[str]:
+def validate_namespace(namespace: Any, *, compat_mode: bool = False) -> list[str]:
     errors: list[str] = []
     if not isinstance(namespace, str) or not namespace:
         return ["namespace 必须是非空字符串"]
@@ -121,6 +128,8 @@ def validate_namespace(namespace: Any) -> list[str]:
         errors.append(f"namespace {namespace!r} 是 Python 关键字")
     if namespace.upper() in WIN_RESERVED_NAMES:
         errors.append(f"namespace {namespace!r} 是 Windows 保留设备名")
+    if not compat_mode and not namespace.isascii():
+        errors.append(f"namespace {namespace!r} 含非 ASCII 字符（仅兼容模式允许）")
     return errors
 
 
@@ -294,6 +303,7 @@ def inspect_opk(
     expected_namespace: str | None = None,
     require_exact_filename: bool = False,
     dependency_namespaces: set[str] | None = None,
+    compat_mode: bool = False,
 ) -> dict[str, Any]:
     """扫描一个 OPK 文件并返回结构化检查结果。"""
     errors: list[str] = []
@@ -472,19 +482,70 @@ def inspect_opk(
             errors.append("app.json 顶层必须是 JSON 对象")
             return finalize()
 
-        for field in APP_REQUIRED_FIELDS:
+        app_required = APP_REQUIRED_FIELDS if not compat_mode else APP_REQUIRED_FIELDS_COMPAT
+        for field in app_required:
             if field not in app:
                 errors.append(f"app.json 缺少必填字段 '{field}'")
         namespace = app.get("namespace")
-        errors.extend(validate_namespace(namespace))
-        for field in ("name", "author", "version"):
-            value = app.get(field)
-            if not isinstance(value, str) or not value.strip():
-                errors.append(f"app.json 字段 '{field}' 必须是非空字符串")
-        for field in ("svn", "compatible_svn"):
-            value = app.get(field)
-            if not isinstance(value, int) or isinstance(value, bool) or value < 0:
-                errors.append(f"app.json 字段 '{field}' 必须是非负整数")
+        errors.extend(validate_namespace(namespace, compat_mode=compat_mode))
+        name_value = app.get("name")
+        if not isinstance(name_value, str) or not name_value.strip():
+            errors.append("app.json 字段 'name' 必须是非空字符串")
+        author_value = app.get("author", APP_DEFAULT_AUTHOR) if compat_mode else app.get("author")
+        if (not compat_mode or "author" in app) and (
+            not isinstance(author_value, str) or not author_value.strip()
+        ):
+            errors.append("app.json 字段 'author' 必须是非空字符串")
+        version_value = app.get("version", APP_DEFAULT_VERSION) if compat_mode else app.get("version")
+        if (not compat_mode or "version" in app) and (
+            not isinstance(version_value, str) or not version_value.strip()
+        ):
+            errors.append("app.json 字段 'version' 必须是非空字符串")
+        svn_raw = app.get("svn", APP_DEFAULT_SVN) if compat_mode else app.get("svn")
+        if not compat_mode:
+            if isinstance(svn_raw, int) and not isinstance(svn_raw, bool) and svn_raw >= 0:
+                svn_value = svn_raw
+            else:
+                errors.append("app.json 字段 'svn' 必须是非负整数")
+                svn_value = APP_DEFAULT_SVN
+        elif "svn" not in app:
+            svn_value = APP_DEFAULT_SVN
+        elif isinstance(svn_raw, bool):
+            errors.append("app.json 字段 'svn' 必须是非负整数或数字")
+            svn_value = APP_DEFAULT_SVN
+        elif isinstance(svn_raw, (int, float)):
+            if not math.isfinite(float(svn_raw)) or svn_raw < 0:
+                errors.append("app.json 字段 'svn' 必须是非负整数或数字")
+                svn_value = APP_DEFAULT_SVN
+            else:
+                svn_value = int(svn_raw)
+                if isinstance(svn_raw, float) and svn_raw != svn_value:
+                    warnings.append(
+                        f"app.json svn ({svn_raw}) 不是整数，已按整数部分 {svn_value} 处理"
+                    )
+        elif isinstance(svn_raw, str):
+            match = re.match(r"^\s*(\d+)(?:\.\d+)*\s*$", svn_raw)
+            if match:
+                svn_value = int(match.group(1))
+                warnings.append(
+                    f"app.json svn ({svn_raw!r}) 不是整数，已按整数部分 {svn_value} 处理"
+                )
+            else:
+                errors.append("app.json 字段 'svn' 必须是非负整数、数字或数字字符串")
+                svn_value = APP_DEFAULT_SVN
+        else:
+            errors.append("app.json 字段 'svn' 必须是非负整数、数字或数字字符串")
+            svn_value = APP_DEFAULT_SVN
+        compatible_raw = (
+            app.get("compatible_svn", APP_DEFAULT_COMPATIBLE_SVN)
+            if compat_mode
+            else app.get("compatible_svn")
+        )
+        if isinstance(compatible_raw, int) and not isinstance(compatible_raw, bool) and compatible_raw >= 0:
+            compatible_value = compatible_raw
+        else:
+            errors.append("app.json 字段 'compatible_svn' 必须是非负整数")
+            compatible_value = APP_DEFAULT_COMPATIBLE_SVN
         if isinstance(namespace, str):
             report["namespace"] = namespace
             if expected_namespace and namespace != expected_namespace:
@@ -527,10 +588,10 @@ def inspect_opk(
         report["app"] = {
             "namespace": namespace,
             "name": app.get("name"),
-            "author": app.get("author"),
-            "version": app.get("version"),
-            "svn": app.get("svn"),
-            "compatible_svn": app.get("compatible_svn"),
+            "author": author_value,
+            "version": version_value,
+            "svn": svn_value,
+            "compatible_svn": compatible_value,
             "info": app.get("info") if isinstance(app.get("info"), str) else "",
             "priority": priority,
             "message_mode": message_mode,

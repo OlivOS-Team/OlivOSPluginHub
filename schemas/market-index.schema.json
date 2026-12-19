@@ -105,7 +105,7 @@
         "filename": {
           "type": "string",
           "maxLength": 132,
-          "pattern": "^[A-Za-z_][A-Za-z0-9_]*\\.opk$"
+          "pattern": "^[^\\W\\d]\\w*\\.opk$"
         },
         "size": {
           "type": "integer",
@@ -134,7 +134,7 @@
       "properties": {
         "namespace": {
           "type": "string",
-          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          "pattern": "^[^\\W\\d]\\w*$"
         },
         "min_svn": {"type": "integer", "minimum": 0},
         "min_version": {"type": "string"},
@@ -149,7 +149,7 @@
       "properties": {
         "namespace": {
           "type": "string",
-          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          "pattern": "^[^\\W\\d]\\w*$"
         },
         "reason": {"type": "string"}
       }
@@ -283,7 +283,7 @@
       "properties": {
         "namespace": {
           "type": "string",
-          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          "pattern": "^[^\\W\\d]\\w*$"
         },
         "name": {"type": "string", "minLength": 1, "maxLength": 120},
         "author": {"type": "string", "maxLength": 120},
@@ -329,7 +329,7 @@
       "properties": {
         "namespace": {
           "type": "string",
-          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "pattern": "^[^\\W\\d]\\w*$",
           "maxLength": 128
         },
         "note": {"type": "string", "maxLength": 120},

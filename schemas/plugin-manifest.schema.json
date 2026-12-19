@@ -23,7 +23,7 @@
     },
     "namespace": {
       "type": "string",
-      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+      "pattern": "^[^\\W\\d]\\w*$",
       "maxLength": 128
     },
     "summary": {
@@ -159,7 +159,7 @@
             "properties": {
               "namespace": {
                 "type": "string",
-                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                "pattern": "^[^\\W\\d]\\w*$"
               },
               "reason": {
                 "type": "string",
@@ -185,7 +185,7 @@
               },
               "import_name": {
                 "type": "string",
-                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                "pattern": "^[^\\W\\d]\\w*$"
               },
               "specifier": {
                 "type": "string",
@@ -214,7 +214,7 @@
         "asset_name": {
           "type": "string",
           "maxLength": 132,
-          "pattern": "^[A-Za-z_][A-Za-z0-9_]*\\.opk$"
+          "pattern": "^[^\\W\\d]\\w*\\.opk$"
         },
         "tag_pattern": {
           "type": "string",
@@ -247,7 +247,7 @@
       "properties": {
         "namespace": {
           "type": "string",
-          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          "pattern": "^[^\\W\\d]\\w*$"
         },
         "min_svn": {
           "type": "integer",

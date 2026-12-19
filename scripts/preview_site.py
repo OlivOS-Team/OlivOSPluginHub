@@ -256,7 +256,7 @@ def _write_live_feed(root: Path, dist_dir: Path, feed_base: str = LIVE_FEED_BASE
 
     def fetch_detail(plugin: dict[str, Any]) -> tuple[str, dict[str, Any]] | None:
         namespace = plugin.get("namespace")
-        if not isinstance(namespace, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", namespace):
+        if not isinstance(namespace, str) or not re.fullmatch(r"[^\W\d]\w*", namespace):
             return None
         detail_url = plugin.get("detail_url")
         if not isinstance(detail_url, str) or not detail_url.startswith("https://"):
@@ -275,7 +275,7 @@ def _write_live_feed(root: Path, dist_dir: Path, feed_base: str = LIVE_FEED_BASE
         plugin
         for plugin in plugins
         if isinstance(plugin.get("namespace"), str)
-        and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", plugin["namespace"])
+        and re.fullmatch(r"[^\W\d]\w*", plugin["namespace"])
     ]
     for plugin in valid_plugins:
         (details_dir / f"{plugin['namespace']}.json").write_text(

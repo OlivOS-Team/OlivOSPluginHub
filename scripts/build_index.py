@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -280,6 +281,7 @@ def _process_release(
     timeout: float,
     errors: list[str],
     warnings: list[str],
+    compat_mode: bool = False,
 ) -> dict[str, Any] | None:
     asset_name = rel.get("asset_name") or f"{ns}.opk"
     tag = str(rel.get("tag", "unknown"))
@@ -329,6 +331,7 @@ def _process_release(
         expected_namespace=ns,
         require_exact_filename=True,
         dependency_namespaces=dep_namespaces,
+        compat_mode=compat_mode,
     )
     for err in inspection["errors"]:
         errors.append(f"{ns}: OPK（{tag}）: {err}")
@@ -496,6 +499,11 @@ def _build_plugin(
     warnings: list[str],
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]] | None:
     ns = entry_record["dir_namespace"]
+    compat_mode = entry.get("compat_mode") is True
+    if not compat_mode and not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", ns):
+        errors.append(
+            f"{ns}: namespace 含非 ASCII 字符；如确需使用旧版兼容特性，请在 entry.json 设置 \"compat_mode\": true"
+        )
 
     sync_policy = entry.get("sync_policy")
     if sync_policy == "pinned":
@@ -538,6 +546,7 @@ def _build_plugin(
             timeout=timeout_asset,
             errors=errors,
             warnings=warnings,
+            compat_mode=compat_mode,
         )
         if processed is not None:
             processed_list.append(processed)
@@ -633,7 +642,19 @@ def _build_plugin(
         latest["compatible_svn"] = latest_app["compatible_svn"]
 
     summary = str(manifest.get("summary") or latest_app.get("info") or ns)
-    author = str(latest_app.get("author") or ns)
+    app_author = latest_app.get("author")
+    manifest_maintainers = manifest.get("maintainers")
+    maintainer_author = ""
+    if isinstance(manifest_maintainers, list) and manifest_maintainers:
+        first_maintainer = manifest_maintainers[0]
+        if isinstance(first_maintainer, dict) and isinstance(first_maintainer.get("name"), str):
+            maintainer_author = first_maintainer["name"].strip()
+    if isinstance(app_author, str) and app_author.strip() and app_author.strip() != "N/A":
+        author = app_author
+    elif compat_mode and maintainer_author:
+        author = maintainer_author
+    else:
+        author = str(app_author or ns)
     name = str(latest_app.get("name") or ns)
     description = str(manifest.get("description") or latest_app.get("info") or summary)
 

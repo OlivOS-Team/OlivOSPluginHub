@@ -104,7 +104,7 @@
     },
     "namespace": {
       "type": "string",
-      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+      "pattern": "^[^\\W\\d]\\w*$",
       "maxLength": 128
     },
     "pluginRef": {

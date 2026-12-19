@@ -169,6 +169,7 @@ def review_entry(
     data = record["data"]
     if not isinstance(data, dict):
         return result
+    compat_mode = data.get("compat_mode") is True
     for err in validate_schema(data, schema_entry):
         errors.append(f"entry schema: {err}")
 
@@ -242,6 +243,7 @@ def review_entry(
             expected_namespace=ns,
             require_exact_filename=True,
             dependency_namespaces=dep_namespaces,
+            compat_mode=compat_mode,
         )
         result["inspection"] = inspection
         errors.extend(f"OPK: {e}" for e in inspection["errors"])

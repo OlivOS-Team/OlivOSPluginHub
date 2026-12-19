@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -186,6 +187,11 @@ def validate_entry_record(
         errors.append(
             f"entry.json 的 namespace ({data.get('namespace')!r}) 与所在目录名 ({ns!r}) 不一致"
         )
+    compat_mode = data.get("compat_mode") is True
+    if not compat_mode and not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", ns):
+        errors.append(
+            f"namespace ({ns!r}) 含非 ASCII 字符；如确需使用旧版兼容特性，请在 entry.json 设置 \"compat_mode\": true"
+        )
 
     repository = data.get("repository")
     try:
@@ -333,6 +339,7 @@ def validate_entry_record(
                         expected_namespace=ns,
                         require_exact_filename=True,
                         dependency_namespaces=dep_namespaces,
+                        compat_mode=compat_mode,
                     )
                     for err in inspection["errors"]:
                         errors.append(f"OPK（{tag}）: {err}")

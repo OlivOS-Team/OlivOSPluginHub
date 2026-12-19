@@ -22,7 +22,7 @@
     },
     "namespace": {
       "type": "string",
-      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+      "pattern": "^[^\\W\\d]\\w*$",
       "maxLength": 128
     },
     "repository": {
@@ -45,6 +45,10 @@
     },
     "sync_policy": {
       "enum": ["pinned", "auto_release"]
+    },
+    "compat_mode": {
+      "type": "boolean",
+      "description": "是否启用旧版插件兼容模式（缺省 false）：允许缺失 version/svn/author/compatible_svn 时按 OlivOS 默认值处理、svn 小数/数字字符串取整数部分、Unicode namespace。"
     },
     "status": {
       "enum": ["active", "deprecated", "unlisted", "blocked"]
@@ -71,7 +75,7 @@
         "asset_name": {
           "type": "string",
           "maxLength": 132,
-          "pattern": "^[A-Za-z_][A-Za-z0-9_]*\\.opk$"
+          "pattern": "^[^\\W\\d]\\w*\\.opk$"
         },
         "include_prerelease": {
           "type": "boolean"
@@ -177,7 +181,7 @@
         "asset_name": {
           "type": "string",
           "maxLength": 132,
-          "pattern": "^[A-Za-z_][A-Za-z0-9_]*\\.opk$"
+          "pattern": "^[^\\W\\d]\\w*\\.opk$"
         },
         "size": {
           "type": "integer",
