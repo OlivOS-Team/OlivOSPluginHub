@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { fetchIndex } from "./lib/feed.js";
 import { currentHash, parseRouteFromHash } from "./lib/router.js";
 import Header from "./components/Header.jsx";
@@ -68,6 +68,17 @@ export default function App() {
       window.removeEventListener("app:hashchange", updateRoute);
     };
   }, []);
+
+  useLayoutEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previousScrollBehavior;
+  }, [route]);
 
   useEffect(() => {
     const cleanup = loadCatalog();
