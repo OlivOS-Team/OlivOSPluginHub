@@ -14,9 +14,9 @@
     }
   ],
   "links": {
-    "homepage": "https://github.com/OlivOS-Team/OlivOSPluginHub",
-    "repository": "https://github.com/OlivOS-Team/OlivOSPluginHub",
-    "docs": "https://plugin.olivos.run/"
+    "homepage": "https://dice.trpgwiki.com/",
+    "repository": "https://github.com/OlivOS-Team/OlivaDiceCore/",
+    "docs": "https://wiki.dice.center/"
   },
   "plugins": [
     {
