@@ -9,6 +9,8 @@ import {
   TAG_LABELS,
   buildSearchText,
   filterPlugins,
+  formatDate,
+  formatDateTime,
   formatTagLabel,
   isCategoryTag,
   normalizeCategory,
@@ -129,6 +131,21 @@ test("legacy protocol query parameter maps to adapter filter", () => {
   assert.deepEqual(filters.categories, ["adapter"]);
   const legacy = parseListFilters(new URLSearchParams("category=核心组件,平台与桥接,unknown"));
   assert.deepEqual(legacy.categories, ["core", "adapter"]);
+});
+
+test("formatDate and formatDateTime render in the user's local time zone", () => {
+  const iso = "2026-12-22T23:30:45Z";
+  assert.equal(formatDate(iso, "Asia/Shanghai"), "2026-12-23");
+  assert.equal(formatDateTime(iso, "Asia/Shanghai"), "2026-12-23 07:30");
+  assert.equal(formatDate(iso, "America/Los_Angeles"), "2026-12-22");
+  assert.equal(formatDateTime(iso, "America/Los_Angeles"), "2026-12-22 15:30");
+  const local = new Date(iso);
+  const p = (number) => String(number).padStart(2, "0");
+  const localDate = `${local.getFullYear()}-${p(local.getMonth() + 1)}-${p(local.getDate())}`;
+  assert.equal(formatDate(iso), localDate);
+  assert.equal(formatDateTime(iso), `${localDate} ${p(local.getHours())}:${p(local.getMinutes())}`);
+  assert.equal(formatDate(""), "未知");
+  assert.equal(formatDateTime("invalid-date"), "invalid-date");
 });
 
 test("sort options default to published_at and include namespace sort", () => {

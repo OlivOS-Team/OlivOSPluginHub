@@ -547,15 +547,60 @@ export function collectTagFacets(plugins, limit = 20) {
     .slice(0, limit);
 }
 
-export function formatDate(value) {
-  if (typeof value !== "string" || !value) return "未知";
-  const match = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  return match ? `${match[1]}-${match[2]}-${match[3]}` : value;
+function pad2(value) {
+  return String(value).padStart(2, "0");
 }
 
-export function formatDateTime(value) {
+function localDateParts(value, timeZone) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  if (!timeZone) {
+    return {
+      year: date.getFullYear(),
+      month: date.getMonth() + 1,
+      day: date.getDate(),
+      hour: date.getHours(),
+      minute: date.getMinutes(),
+    };
+  }
+  try {
+    const formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    });
+    const map = {};
+    for (const part of formatter.formatToParts(date)) {
+      if (part.type !== "literal") map[part.type] = part.value;
+    }
+    return {
+      year: Number(map.year),
+      month: Number(map.month),
+      day: Number(map.day),
+      hour: Number(map.hour),
+      minute: Number(map.minute),
+    };
+  } catch (_error) {
+    return null;
+  }
+}
+
+export function formatDate(value, timeZone) {
   if (typeof value !== "string" || !value) return "未知";
-  return value.replace("T", " ").replace(/\.\d+Z$/, "Z").slice(0, 16);
+  const parts = localDateParts(value, timeZone);
+  if (!parts) return value;
+  return `${parts.year}-${pad2(parts.month)}-${pad2(parts.day)}`;
+}
+
+export function formatDateTime(value, timeZone) {
+  if (typeof value !== "string" || !value) return "未知";
+  const parts = localDateParts(value, timeZone);
+  if (!parts) return value;
+  return `${parts.year}-${pad2(parts.month)}-${pad2(parts.day)} ${pad2(parts.hour)}:${pad2(parts.minute)}`;
 }
 
 export function formatBytes(bytes) {
