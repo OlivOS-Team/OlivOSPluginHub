@@ -59,7 +59,7 @@
 ## 技术约定
 
 - 根目录前端使用 **Vite + React**（Node.js 24，构建产物 `site/dist/` 已加入 `.gitignore`）；官方站默认同源 `api/v1/feed/`，第三方部署通过根目录 `market-config.json` 指定 `feed_base` 等运行时配置，不引入运行时外部 CDN。`site/vite.config.js` 在页面构建时读取 `config/mirrors.json` 与 `config/jsdelivr.json`，分别注入 `__OLIVOS_DEFAULT_MIRRORS__` 与 `__OLIVOS_DEFAULT_JSDELIVR__`，不在前端代码硬编码列表。
-- 前端模块：`site/src/lib/marketConfig.js`（运行时配置）、`feedSources.js`（官方/raw/jsDelivr 来源与自动回退）、`mirrors.js`（镜像/jsDelivr 归一化、URL 改写、探针测速、排序与下载候选解析）、`MarketNetworkContext.jsx`（状态与接口）、`components/MirrorPanel.jsx`（顶部「线路」模态面板）。前端测试：`cd site && npm test`。
+- 前端模块：`site/src/lib/marketConfig.js`（运行时配置）、`feedSources.js`（官方/raw/jsDelivr 来源测速排序与回退）、`mirrors.js`（镜像/jsDelivr 归一化、URL 改写、探针测速、排序与下载候选解析）、`MarketNetworkContext.jsx`（状态与接口）、`components/MirrorPanel.jsx`（顶部「线路」模态面板）。前端测试：`cd site && npm test`。
 - 脚本仅依赖 Python 3.10+ 标准库；唯一可选第三方依赖是 `sync_cos.py` 使用的 `cos-python-sdk-v5`（仅配置 COS 同步时由 CI 安装）。
 - 所有 JSON 文件强制 **UTF-8 无 BOM**、严格 JSON（拒绝 `NaN`/`Infinity`）；输出统一使用 `http_util.dumps_pretty`（2 空格缩进、UTF-8、`allow_nan=False`）。
 - 所有网络下载仅允许 `https://`，拒绝内嵌凭据，逐跳校验重定向（最多 5 跳），并流式执行字节上限。

@@ -17,6 +17,7 @@ import {
   fetchFeedResource,
   getSourceDescriptors,
   joinFeedUrl,
+  resolveAutoSourceOrder,
   resolveCanonicalSourceUrl,
   resolveOrderedSources,
   sourceOrderForPreference,
@@ -56,6 +57,16 @@ function jsdelivrDocKey(doc) {
   return `${doc.updated_at}|${doc.probe.expected_sha256}|${doc.mirrors
     .map((mirror) => `${mirror.id}:${mirror.host}:${mirror.enabled ? 1 : 0}`)
     .join(",")}`;
+}
+
+function autoSourceOrderFromState(state) {
+  return resolveAutoSourceOrder({
+    officialProbe: state.officialProbe,
+    mirrorsDoc: state.mirrorsDoc,
+    mirrorsProbes: state.mirrorsProbes,
+    jsdelivrDoc: state.jsdelivrDoc,
+    jsdelivrProbes: state.jsdelivrProbes,
+  });
 }
 
 function validMirrorSelection(state, selection) {
@@ -383,6 +394,7 @@ export function MarketNetworkProvider({ children }) {
           preference: usablePreference,
           activeSourceId: activeId,
           jsdelivrDoc: latest.jsdelivrDoc,
+          sourceOrder: usablePreference === "auto" ? autoSourceOrderFromState(latest) : null,
         });
         for (const source of sources) {
           const candidates = buildSourceTransportCandidates(source, {
@@ -517,20 +529,31 @@ export function MarketNetworkProvider({ children }) {
         return;
       }
 
-      const order = sourceOrderForPreference(preference);
+      const baseOrder = sourceOrderForPreference(preference);
+      let order = baseOrder;
       let result = null;
       let lastError = null;
-      void ensureOfficialProbed(false);
+      if (preference === "auto") {
+        setPartial({ resolutionStage: "正在测速接口线路…" });
+        await ensureOfficialProbed(false);
+        await ensureMirrorsProbed(false);
+        await ensureJsdelivrProbed(false);
+        order = autoSourceOrderFromState(stateRef.current);
+      } else {
+        void ensureOfficialProbed(false);
+      }
       for (const sourceId of order) {
         try {
           setPartial({ pendingSourceId: sourceId });
-          if (sourceId === "official") {
-            await ensureOfficialProbed(false);
-          } else if (sourceId === "raw") {
-            await ensureMirrorsProbed(false);
-          } else if (sourceId === "jsdelivr") {
-            await ensureJsdelivrProbed(false);
-            await ensureMirrorsProbed(false);
+          if (preference !== "auto") {
+            if (sourceId === "official") {
+              await ensureOfficialProbed(false);
+            } else if (sourceId === "raw") {
+              await ensureMirrorsProbed(false);
+            } else if (sourceId === "jsdelivr") {
+              await ensureJsdelivrProbed(false);
+              await ensureMirrorsProbed(false);
+            }
           }
           setPartial({
             resolutionStage: `正在连接 ${FEED_SOURCE_LABELS[sourceId] || sourceId}…`,
@@ -734,13 +757,15 @@ export function MarketNetworkProvider({ children }) {
   const fetchDetail = useCallback(async (namespace) => {
     const current = stateRef.current;
     const isMirrorMode = current.siteMode === "mirror";
-    const sourceId = isMirrorMode ? current.activeSource?.id || current.feedSourcePreference : "official";
+    const preference = isMirrorMode ? current.feedSourcePreference : "official";
+    const sourceId = isMirrorMode ? current.activeSource?.id || preference : "official";
     const selections = effectiveSelectionsFor(current, sourceId);
     const result = await fetchFeedResource(`plugins/${encodeURIComponent(namespace)}.json`, {
       config: current.config,
-      preference: isMirrorMode ? current.feedSourcePreference : "official",
+      preference,
       activeSourceId: isMirrorMode ? current.activeSource?.id || null : null,
       restrictSourceId: isMirrorMode ? null : "official",
+      sourceOrder: preference === "auto" ? autoSourceOrderFromState(current) : null,
       mirrorDoc: current.mirrorsDoc,
       mirrorsProbes: current.mirrorsProbes,
       jsdelivrDoc: current.jsdelivrDoc,
@@ -758,13 +783,15 @@ export function MarketNetworkProvider({ children }) {
   const fetchBundleDetail = useCallback(async (bundleId) => {
     const current = stateRef.current;
     const isMirrorMode = current.siteMode === "mirror";
-    const sourceId = isMirrorMode ? current.activeSource?.id || current.feedSourcePreference : "official";
+    const preference = isMirrorMode ? current.feedSourcePreference : "official";
+    const sourceId = isMirrorMode ? current.activeSource?.id || preference : "official";
     const selections = effectiveSelectionsFor(current, sourceId);
     const result = await fetchFeedResource(`bundles/${encodeURIComponent(bundleId)}.json`, {
       config: current.config,
-      preference: isMirrorMode ? current.feedSourcePreference : "official",
+      preference,
       activeSourceId: isMirrorMode ? current.activeSource?.id || null : null,
       restrictSourceId: isMirrorMode ? null : "official",
+      sourceOrder: preference === "auto" ? autoSourceOrderFromState(current) : null,
       mirrorDoc: current.mirrorsDoc,
       mirrorsProbes: current.mirrorsProbes,
       jsdelivrDoc: current.jsdelivrDoc,

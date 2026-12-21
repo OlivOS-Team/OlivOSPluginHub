@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useMarketNetwork } from "../lib/MarketNetworkContext.jsx";
 import { formatDateTime } from "../lib/feed.js";
 import { resolveAutoJsdelivrEntry, resolveAutoMirrorEntry } from "../lib/mirrors.js";
+import { resolveAutoSourceOrder } from "../lib/feedSources.js";
 
 const FEED_SOURCE_LABELS = {
   auto: "自动",
@@ -325,20 +326,27 @@ export default function MirrorPanel({ open, onClose }) {
     probing ||
     feedSourcePreference === "auto" ||
     Boolean(activeSource && activeSource.id !== "official");
-  const rawHealthy = Object.values(mirrorsProbes || {}).some((probe) => probe && probe.ok);
-  const jsdelivrHealthy = Object.values(jsdelivrProbes || {}).some(
-    (probe) => probe && probe.ok
+  const autoSourceOrder = resolveAutoSourceOrder({
+    officialProbe,
+    mirrorsDoc,
+    mirrorsProbes,
+    jsdelivrDoc,
+    jsdelivrProbes,
+  });
+  const hasAnyProbeResult = Boolean(
+    officialProbe ||
+      Object.keys(mirrorsProbes || {}).length ||
+      Object.keys(jsdelivrProbes || {}).length ||
+      officialProbeState === "ready" ||
+      mirrorsProbeState === "ready" ||
+      jsdelivrProbeState === "ready"
   );
   const autoDecidedSourceId =
     preference === "auto" && activeSource?.id
       ? activeSource.id
-      : officialProbe?.ok
-        ? "official"
-        : rawHealthy || activeSource?.id === "raw"
-          ? "raw"
-          : jsdelivrHealthy || activeSource?.id === "jsdelivr"
-            ? "jsdelivr"
-            : "";
+      : !probing && hasAnyProbeResult
+        ? autoSourceOrder[0] || ""
+        : "";
   const autoDecidedLabel = autoDecidedSourceId
     ? FEED_SOURCE_LABELS[autoDecidedSourceId] || autoDecidedSourceId
     : "";

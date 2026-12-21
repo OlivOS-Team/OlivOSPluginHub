@@ -6,6 +6,8 @@ import {
   fetchFeedResource,
   getSourceDescriptors,
   joinFeedUrl,
+  resolveAutoSourceOrder,
+  resolveOrderedSources,
   sourceOrderForPreference,
 } from "./feedSources.js";
 import { normalizeJsdelivrConfig, normalizeMirrorsConfig } from "./mirrors.js";
@@ -71,6 +73,51 @@ test("sourceOrderForPreference respects auto and manual ordering", () => {
   assert.deepEqual(sourceOrderForPreference("auto"), ["official", "raw", "jsdelivr"]);
   assert.deepEqual(sourceOrderForPreference("jsdelivr"), ["jsdelivr", "official", "raw"]);
   assert.deepEqual(sourceOrderForPreference("unknown"), ["official", "raw", "jsdelivr"]);
+});
+
+test("resolveAutoSourceOrder chooses the fastest healthy source across all three sources", () => {
+  const order = resolveAutoSourceOrder({
+    officialProbe: { ok: true, rtt_ms: 180 },
+    mirrorsDoc: mirrorDoc(),
+    mirrorsProbes: { "gh-proxy-com": { ok: true, rtt_ms: 120 } },
+    jsdelivrDoc: jsdelivrDoc(),
+    jsdelivrProbes: {
+      "jsdelivr-cdn": { ok: true, rtt_ms: 150 },
+      "jsdelivr-gcore": { ok: false, error: "Timeout" },
+    },
+  });
+  assert.deepEqual(order, ["raw", "jsdelivr", "official"]);
+});
+
+test("resolveAutoSourceOrder falls back healthy, then unprobed, then failed sources", () => {
+  const order = resolveAutoSourceOrder({
+    officialProbe: { ok: false, error: "Timeout" },
+    mirrorsDoc: mirrorDoc(),
+    mirrorsProbes: {},
+    jsdelivrDoc: jsdelivrDoc(),
+    jsdelivrProbes: {
+      "jsdelivr-cdn": { ok: false, error: "Timeout" },
+      "jsdelivr-gcore": { ok: false, error: "Timeout" },
+    },
+  });
+  assert.deepEqual(order, ["raw", "official", "jsdelivr"]);
+});
+
+test("resolveOrderedSources honors explicit sourceOrder and keeps active source first", () => {
+  const config = { feed_base: "./api/v1/feed/" };
+  const ordered = resolveOrderedSources({
+    config,
+    preference: "auto",
+    sourceOrder: ["jsdelivr", "raw", "official"],
+  });
+  assert.deepEqual(ordered.map((item) => item.id), ["jsdelivr", "raw", "official"]);
+  const withActive = resolveOrderedSources({
+    config,
+    preference: "auto",
+    activeSourceId: "raw",
+    sourceOrder: ["jsdelivr", "raw", "official"],
+  });
+  assert.deepEqual(withActive.map((item) => item.id), ["raw", "jsdelivr", "official"]);
 });
 
 test("joinFeedUrl and getSourceDescriptors produce expected bases", () => {

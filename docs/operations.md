@@ -121,7 +121,7 @@ Desom-OlivaDice-Plugin 的 `plugin-release.yml`）。
 - 不包含 `api/`（不托管 feed API）与官方 `CNAME`（`plugin.olivos.run`）；
 - `market-config.json` 默认 `feed_base` 指向 `https://plugin.olivos.run/api/v1/feed/`，`site_mode: "mirror"`，`preferred_feed_source: "auto"`；可按需修改。
 
-运行时配置 `market-config.json` 字段：`schema_version`（1）、`feed_base`（官方站允许相对路径，第三方站为 `https://` 地址）、`site_mode`（`official` / `mirror`）、`preferred_feed_source`（`auto` / `official` / `raw` / `jsdelivr`）、`mirrors_url`（可选覆盖，默认使用索引 `mirrors_url` / 当前源 `mirrors.json`）、`mirrors_update`（默认 `true`，设为 `false` 仅用构建内置列表）。第三方站默认按「官方站 → raw 分支 → jsDelivr 分支」自动回退，界面「线路」面板可手动切换并持久化。
+运行时配置 `market-config.json` 字段：`schema_version`（1）、`feed_base`（官方站允许相对路径，第三方站为 `https://` 地址）、`site_mode`（`official` / `mirror`）、`preferred_feed_source`（`auto` / `official` / `raw` / `jsdelivr`）、`mirrors_url`（可选覆盖，默认使用索引 `mirrors_url` / 当前源 `mirrors.json`）、`mirrors_update`（默认 `true`，设为 `false` 仅用构建内置列表）。第三方站自动模式会先测速官方源、raw 分支代理与 jsDelivr 分支域名，优先使用测速最快且可用的来源，其余来源作为回退；测速失败或未测速的来源仅在无可用测速结果时按「官方源 → raw → jsDelivr」顺序兜底。界面「线路」面板可手动切换并持久化。
 
 站点前端默认内置 `config/mirrors.json` 与 `config/jsdelivr.json`（构建时注入），连接接口后从索引 / 源拉取对应 `mirrors.json` / `jsdelivr.json` 更新；`mirrors.json` 仅用于 raw 分支接口与 Release 资产改写，官方站接口只直连，jsDelivr 分支使用 `jsdelivr.json` 的独立域名与固定路径规则。第三方站点必须使用 HTTPS（跨域 fetch 与 WebCrypto 测速要求）。
 

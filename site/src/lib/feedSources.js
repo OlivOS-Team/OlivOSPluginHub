@@ -6,6 +6,8 @@ import {
   buildJsdelivrFeedBase,
   isCorsBlockedForFrontend,
   orderMirrorsByProbeHealth,
+  resolveAutoJsdelivrEntry,
+  resolveAutoMirrorEntry,
   rewriteMirrorUrl,
 } from "./mirrors.js";
 
@@ -26,6 +28,62 @@ export function sourceOrderForPreference(preference = "auto") {
     return [preference, ...FEED_SOURCE_IDS.filter((id) => id !== preference)];
   }
   return [...FEED_SOURCE_IDS];
+}
+
+function healthyProbeRtt(probe) {
+  return probe &&
+    probe.ok === true &&
+    typeof probe.rtt_ms === "number" &&
+    Number.isFinite(probe.rtt_ms) &&
+    probe.rtt_ms >= 0
+    ? probe.rtt_ms
+    : null;
+}
+
+export function getSourceProbeEntries(context = {}) {
+  const {
+    officialProbe = null,
+    mirrorsDoc = null,
+    mirrorsProbes = {},
+    jsdelivrDoc = null,
+    jsdelivrProbes = {},
+  } = context || {};
+  const rawEntry = resolveAutoMirrorEntry(mirrorsDoc, mirrorsProbes, {
+    targetHost: "raw.githubusercontent.com",
+  });
+  const rawProbe = rawEntry ? mirrorsProbes?.[rawEntry.id] || null : null;
+  const jsdelivrEntry = resolveAutoJsdelivrEntry(jsdelivrDoc, jsdelivrProbes);
+  const jsdelivrProbe = jsdelivrEntry ? jsdelivrProbes?.[jsdelivrEntry.id] || null : null;
+  return {
+    official: { probe: officialProbe, rtt_ms: healthyProbeRtt(officialProbe) },
+    raw: { probe: rawProbe, entry: rawEntry, rtt_ms: healthyProbeRtt(rawProbe) },
+    jsdelivr: {
+      probe: jsdelivrProbe,
+      entry: jsdelivrEntry,
+      rtt_ms: healthyProbeRtt(jsdelivrProbe),
+    },
+  };
+}
+
+export function resolveAutoSourceOrder(context = {}, baseOrder = FEED_SOURCE_IDS) {
+  const order = Array.isArray(baseOrder) && baseOrder.length ? baseOrder : FEED_SOURCE_IDS;
+  const entries = getSourceProbeEntries(context);
+  const healthy = [];
+  const unprobed = [];
+  const failed = [];
+  order.forEach((id, index) => {
+    const entry = entries[id];
+    if (!entry) return;
+    if (entry.rtt_ms !== null) {
+      healthy.push({ id, rtt_ms: entry.rtt_ms, index });
+    } else if (entry.probe) {
+      failed.push(id);
+    } else {
+      unprobed.push(id);
+    }
+  });
+  healthy.sort((a, b) => a.rtt_ms - b.rtt_ms || a.index - b.index);
+  return [...healthy.map((item) => item.id), ...unprobed, ...failed];
 }
 
 export function joinFeedUrl(base, path = "") {
@@ -140,12 +198,16 @@ export function resolveOrderedSources({
   activeSourceId = null,
   jsdelivrDoc = null,
   restrictSourceId = null,
+  sourceOrder = null,
 }) {
   const descriptors = getSourceDescriptors(config, jsdelivrDoc);
   if (restrictSourceId) {
     return descriptors[restrictSourceId] ? [descriptors[restrictSourceId]] : [];
   }
-  const order = sourceOrderForPreference(preference);
+  const order =
+    Array.isArray(sourceOrder) && sourceOrder.length
+      ? sourceOrder.filter((id) => descriptors[id])
+      : sourceOrderForPreference(preference);
   if (activeSourceId && descriptors[activeSourceId]) {
     const filtered = order.filter((id) => id !== activeSourceId);
     return [descriptors[activeSourceId], ...filtered.map((id) => descriptors[id])];
@@ -165,6 +227,7 @@ export async function fetchFeedResource(path, options = {}) {
     jsdelivrProbes = {},
     mirrorSelection = "auto",
     jsdelivrSelection = "auto",
+    sourceOrder = null,
     timeoutMs = 12000,
     fetchImpl,
   } = options;
@@ -174,6 +237,7 @@ export async function fetchFeedResource(path, options = {}) {
     activeSourceId,
     jsdelivrDoc,
     restrictSourceId,
+    sourceOrder,
   });
   const context = {
     mirrorDoc,
