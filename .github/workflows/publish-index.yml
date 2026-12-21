@@ -84,7 +84,7 @@ jobs:
           test ! -e "$RUNNER_TEMP/dist-portable/api"
           tar -czf "$RUNNER_TEMP/market-site-portable.tar.gz" -C "$RUNNER_TEMP/dist-portable" .
       - name: Upload portable frontend artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: market-site-portable
           path: ${{ runner.temp }}/market-site-portable.tar.gz
@@ -122,13 +122,13 @@ jobs:
           cp "$RUNNER_TEMP/dist-jsdelivr/api/v1/index.html" "$RUNNER_TEMP/publish-jsdelivr/api/v1/index.html"
           tar -czf "$RUNNER_TEMP/market-index-jsdelivr.tar.gz" -C "$RUNNER_TEMP/publish-jsdelivr" .
       - name: Upload raw fallback index artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: market-index-raw
           path: ${{ runner.temp }}/market-index-raw.tar.gz
           retention-days: 1
       - name: Upload jsDelivr fallback index artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: market-index-jsdelivr
           path: ${{ runner.temp }}/market-index-jsdelivr.tar.gz
@@ -177,12 +177,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Download raw fallback index artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: market-index-raw
           path: ${{ runner.temp }}/artifact-raw
       - name: Download jsDelivr fallback index artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: market-index-jsdelivr
           path: ${{ runner.temp }}/artifact-jsdelivr
