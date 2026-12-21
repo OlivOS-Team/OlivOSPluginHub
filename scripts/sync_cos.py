@@ -194,6 +194,9 @@ def sync_dist(
     mirrors_path = feed_dir / "mirrors.json"
     if mirrors_path.is_file():
         upload(mirrors_path, key_for(mirrors_path))
+    jsdelivr_path = feed_dir / "jsdelivr.json"
+    if jsdelivr_path.is_file():
+        upload(jsdelivr_path, key_for(jsdelivr_path))
     if details_dir.is_dir():
         for path in sorted(details_dir.glob("*.json")):
             upload(path, key_for(path))

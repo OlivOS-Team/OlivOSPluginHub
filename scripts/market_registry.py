@@ -313,6 +313,55 @@ def validate_config_files(root: Path) -> list[str]:
                 if actual_bin != expected:
                     errors.append("config/mirrors.json: probe.expected_sha256 与 config/probe.bin 实际哈希不一致")
 
+    # jsdelivr.json
+    jsdelivr_path = root / "config" / "jsdelivr.json"
+    try:
+        jsdelivr = load_json_file(jsdelivr_path)
+        jsdelivr_schema = load_schema(root, "jsdelivr.schema.json")
+        for err in validate_schema(jsdelivr, jsdelivr_schema):
+            errors.append(f"config/jsdelivr.json: {err}")
+    except JsonLoadError as exc:
+        errors.append(f"config/jsdelivr.json 无效: {exc}")
+        jsdelivr = None
+
+    if isinstance(jsdelivr, dict):
+        feed_base_template = jsdelivr.get("feed_base_template")
+        if isinstance(feed_base_template, str) and "{host}" not in feed_base_template:
+            errors.append("config/jsdelivr.json: feed_base_template 必须包含 {host} 占位符")
+        jsdelivr_list = jsdelivr.get("mirrors")
+        if isinstance(jsdelivr_list, list):
+            seen_ids: set[str] = set()
+            seen_hosts: set[str] = set()
+            for idx, item in enumerate(jsdelivr_list):
+                if not isinstance(item, dict):
+                    continue
+                mid = item.get("id")
+                if isinstance(mid, str):
+                    if mid in seen_ids:
+                        errors.append(f"config/jsdelivr.json: 镜像 id 重复: {mid}")
+                    seen_ids.add(mid)
+                host = item.get("host")
+                if isinstance(host, str):
+                    if host in seen_hosts:
+                        errors.append(f"config/jsdelivr.json: 镜像 host 重复: {host}")
+                    seen_hosts.add(host)
+        probe = jsdelivr.get("probe")
+        if isinstance(probe, dict):
+            url_template = probe.get("url_template")
+            if isinstance(url_template, str) and "{host}" not in url_template:
+                errors.append("config/jsdelivr.json: probe.url_template 必须包含 {host} 占位符")
+            expected = probe.get("expected_sha256")
+            if probe_txt_path.is_file():
+                actual = hashlib.sha256(probe_txt_path.read_bytes()).hexdigest()
+                if isinstance(expected, str) and expected != actual:
+                    errors.append(
+                        f"config/jsdelivr.json: probe.expected_sha256 与 config/probe.txt 实际哈希不一致"
+                        f"（期望 {expected}，实际 {actual}）"
+                    )
+                max_bytes = probe.get("max_bytes")
+                if isinstance(max_bytes, int) and probe_txt_path.stat().st_size > max_bytes:
+                    errors.append("config/jsdelivr.json: probe.max_bytes 小于 config/probe.txt 体积")
+
     # runtime-packages.json
     runtime_path = root / "config" / "runtime-packages.json"
     try:

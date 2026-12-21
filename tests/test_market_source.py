@@ -784,6 +784,10 @@ class BuildIndexTests(unittest.TestCase):
             index["mirrors_url"],
             "https://plugin.olivos.run/api/v1/feed/mirrors.json",
         )
+        self.assertEqual(
+            index["jsdelivr_url"],
+            "https://plugin.olivos.run/api/v1/feed/jsdelivr.json",
+        )
         plugin = index["plugins"][0]
         self.assertEqual(plugin["namespace"], "ExamplePlugin")
         self.assertEqual(plugin["latest"]["version"], "1.1.0")
@@ -801,8 +805,14 @@ class BuildIndexTests(unittest.TestCase):
         self.assertEqual(len(detail["versions"]), 2)
 
         self.assertTrue((feed_dir / "mirrors.json").is_file())
+        self.assertTrue((feed_dir / "jsdelivr.json").is_file())
+        self.assertEqual(
+            load_json_file(feed_dir / "jsdelivr.json"),
+            load_json_file(self.repo.root / "config" / "jsdelivr.json"),
+        )
         self.assertTrue((feed_dir / "schemas" / "market-index.schema.json").is_file())
         self.assertTrue((feed_dir / "schemas" / "plugin-manifest.schema.json").is_file())
+        self.assertTrue((feed_dir / "schemas" / "jsdelivr.schema.json").is_file())
 
         # 站点根目录占位主页与 Pages 自定义域名 CNAME
         self.assertEqual((dist_dir / "CNAME").read_text(encoding="utf-8").strip(), "plugin.olivos.run")
@@ -843,6 +853,7 @@ class BuildIndexTests(unittest.TestCase):
                 feed_dir = dist_dir / "api" / "v1" / "feed"
                 index = load_json_file(feed_dir / "index.html")
                 self.assertEqual(index["mirrors_url"], f"{base_url}/mirrors.json")
+                self.assertEqual(index["jsdelivr_url"], f"{base_url}/jsdelivr.json")
                 plugins_by_ns = {item["namespace"]: item for item in index["plugins"]}
                 self.assertEqual(
                     plugins_by_ns["ExamplePlugin"]["detail_url"],
@@ -855,6 +866,7 @@ class BuildIndexTests(unittest.TestCase):
                 self.assertTrue((feed_dir / "plugins" / "ExamplePlugin.json").is_file())
                 self.assertTrue((feed_dir / "bundles" / "demo-bundle.json").is_file())
                 self.assertTrue((feed_dir / "mirrors.json").is_file())
+                self.assertTrue((feed_dir / "jsdelivr.json").is_file())
                 self.assertTrue((feed_dir / "schemas" / "market-index.schema.json").is_file())
                 self.assertEqual(
                     (dist_dir / "api" / "v1" / "index.html").read_text(encoding="utf-8"),
@@ -911,6 +923,7 @@ class BuildIndexTests(unittest.TestCase):
             )
         self.assertIn("market/api/v1/feed/index.html", result["uploaded"])
         self.assertIn("market/api/v1/feed/plugins/ExamplePlugin.json", result["uploaded"])
+        self.assertIn("market/api/v1/feed/jsdelivr.json", result["uploaded"])
         self.assertIn("market/api/v1/feed/schemas/market-index.schema.json", result["uploaded"])
 
 

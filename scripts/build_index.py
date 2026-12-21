@@ -9,6 +9,7 @@
 - api/v1/feed/index.html            构建期生成，聚合索引原始 JSON 数据（供 /api/v1/feed/ 直接提供）
 - api/v1/feed/plugins/<ns>.json     按需加载的插件详情
 - api/v1/feed/mirrors.json          公共镜像与探针配置
+- api/v1/feed/jsdelivr.json         jsDelivr 备用接口镜像与探针配置
 - api/v1/feed/schemas/*.json        JSON Schema（供 $schema 引用可访问）
 
 说明：GitHub Pages 为静态托管，不支持服务端 HTTP 重定向，因此 /api/v1/ 与 /api/v1/feed/
@@ -967,6 +968,7 @@ def build_index(
     bundle_details.sort(key=lambda item: item["bundle_id"])
 
     mirrors = load_json_file(root / "config" / "mirrors.json")
+    jsdelivr = load_json_file(root / "config" / "jsdelivr.json")
     index: dict[str, Any] = {
         "schema_version": 1,
         "source_id": str(source.get("source_id")),
@@ -977,6 +979,7 @@ def build_index(
         "generated_at": now,
         "ttl_seconds": int(source.get("ttl_seconds") or 3600),
         "mirrors_url": f"{public_base}/mirrors.json",
+        "jsdelivr_url": f"{public_base}/jsdelivr.json",
         "plugins": plugins,
         "bundles": bundle_summaries,
     }
@@ -1033,6 +1036,7 @@ def build_index(
             dumps_pretty(bundle_detail), encoding="utf-8", newline="\n"
         )
     (feed_dir / "mirrors.json").write_text(dumps_pretty(mirrors), encoding="utf-8", newline="\n")
+    (feed_dir / "jsdelivr.json").write_text(dumps_pretty(jsdelivr), encoding="utf-8", newline="\n")
 
     schemas_out = feed_dir / "schemas"
     schemas_out.mkdir(parents=True, exist_ok=True)

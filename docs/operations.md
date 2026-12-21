@@ -79,6 +79,7 @@ Desom-OlivaDice-Plugin 的 `plugin-release.yml`）。
    - `dist/api/v1/feed/plugins/<namespace>.json`
    - `dist/api/v1/feed/bundles/<bundle_id>.json`
    - `dist/api/v1/feed/mirrors.json`
+   - `dist/api/v1/feed/jsdelivr.json`
    - `dist/api/v1/feed/schemas/*.schema.json`
 4. **可选 COS 同步**（见下文「COS 同步」）；
 5. 配置并上传 GitHub Pages artifact。
@@ -89,7 +90,7 @@ Desom-OlivaDice-Plugin 的 `plugin-release.yml`）。
 
 - 根路径 `/`：Vite + React 构建的单页插件市场；
 - `/api/v1/`：直接返回聚合索引的原始 JSON 数据（与 `/api/v1/feed/` 相同）；
-- `/api/v1/feed/`：由目录默认文件 `index.html` 直接提供聚合索引的原始 JSON 数据（`build_index.py` 构建期生成，含可选 `bundles` 摘要数组），同目录还包含 `plugins/`、`bundles/`、`mirrors.json`、`schemas/`。
+- `/api/v1/feed/`：由目录默认文件 `index.html` 直接提供聚合索引的原始 JSON 数据（`build_index.py` 构建期生成，含可选 `bundles` 摘要数组），同目录还包含 `plugins/`、`bundles/`、`mirrors.json`、`jsdelivr.json`、`schemas/`。
 
 > GitHub Pages 不支持服务端 HTTP 重定向（前端 meta refresh/JS 对后端客户端无效），所以这里不采用跳转，而是让 `/api/v1/` 与 `/api/v1/feed/` 返回同一份原始 JSON 数据，保证后端程序访问任一地址都能直接拿到接口数据。若未来必须使用 HTTP 301/302，需要在前置代理（Cloudflare Worker、COS、Nginx 等）配置。
 
@@ -155,7 +156,7 @@ python scripts/sync_cos.py --dist-dir dist --with-assets
 
 `sync_cos.py --with-assets` 的行为：
 
-- 按 `dist/` 内相对路径上传 `api/v1/feed/index.html`、`api/v1/feed/mirrors.json`、`api/v1/feed/plugins/*.json`、`api/v1/feed/schemas/*.json` 到 COS（对象键前缀取可选 Variable `COS_PREFIX`）；
+- 按 `dist/` 内相对路径上传 `api/v1/feed/index.html`、`api/v1/feed/mirrors.json`、`api/v1/feed/jsdelivr.json`、`api/v1/feed/plugins/*.json`、`api/v1/feed/schemas/*.json` 到 COS（对象键前缀取可选 Variable `COS_PREFIX`）；
 - 对 `trust_tier == official` 的插件（以及 `--namespaces ns1,ns2` 额外指定的插件），下载最新 OPK 并上传到 `plugins/<namespace>/<tag>/<filename>`，生成直链 `https://<bucket>.cos.<region>.myqcloud.com/<key>`，将其插入索引与详情的 `direct_urls` 首位后再上传索引文件。
 
 注意：`--with-assets` 会改写 `dist/api/v1/feed/index.html` 与 `dist/api/v1/feed/plugins/*.json`（写入 COS 直链），随后 Pages artifact 也基于改写后的 `dist/` 上传。未启用开关时不会发生任何 COS 访问。

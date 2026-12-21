@@ -15,8 +15,9 @@
 ├── config/
 │   ├── source.json               # 本源基础信息
 │   ├── mirrors.json              # 公共镜像代理与测速探针清单
+│   ├── jsdelivr.json             # jsDelivr 备用接口专用域名与探针清单（与 mirrors.json 同级）
 │   ├── runtime-packages.json     # OlivOS 内置 Python 第三方库白名单
-│   ├── probe.txt                 # 测速探针内容（sha256 与 mirrors.json 对应）
+│   ├── probe.txt                 # 测速探针内容（sha256 与 mirrors.json / jsdelivr.json 对应）
 │   └── probe.bin                 # probe Release 资产用的同一内容
 ├── docs/                         # 维护者与贡献者文档
 ├── plugins/
@@ -30,7 +31,8 @@
 │   ├── registry-entry.schema.json
 │   ├── bundle-entry.schema.json
 │   ├── market-index.schema.json
-│   └── mirrors.schema.json
+│   ├── mirrors.schema.json
+│   └── jsdelivr.schema.json
 ├── scripts/
 │   ├── schema_validation.py      # 零依赖 JSON Schema 子集校验器与严格 JSON 加载
 │   ├── http_util.py              # 仅 HTTPS + 逐跳重定向校验的下载工具
@@ -56,7 +58,7 @@
 
 ## 技术约定
 
-- 根目录前端使用 **Vite + React**（Node.js 24，构建产物 `site/dist/` 已加入 `.gitignore`）；通过同源 `api/v1/feed/` 读取数据，不引入运行时外部 CDN。
+- 根目录前端使用 **Vite + React**（Node.js 24，构建产物 `site/dist/` 已加入 `.gitignore`）；通过同源 `api/v1/feed/` 读取数据，不引入运行时外部 CDN。`site/vite.config.js` 在页面构建时读取 `config/jsdelivr.json` 并注入默认 jsDelivr 域名配置（`__OLIVOS_DEFAULT_JSDELIVR__`），不在前端代码硬编码域名列表。
 - 脚本仅依赖 Python 3.10+ 标准库；唯一可选第三方依赖是 `sync_cos.py` 使用的 `cos-python-sdk-v5`（仅配置 COS 同步时由 CI 安装）。
 - 所有 JSON 文件强制 **UTF-8 无 BOM**、严格 JSON（拒绝 `NaN`/`Infinity`）；输出统一使用 `http_util.dumps_pretty`（2 空格缩进、UTF-8、`allow_nan=False`）。
 - 所有网络下载仅允许 `https://`，拒绝内嵌凭据，逐跳校验重定向（最多 5 跳），并流式执行字节上限。
@@ -73,7 +75,7 @@
 | `market_registry.py` | 配置校验、条目/组合包发现、运行时白名单匹配、依赖图（存在性/循环/最小 SVN）与组合包依赖/冲突公共校验 |
 | `validate_entry.py` | 条目/配置校验 CLI（`pr-check` 与本地自检入口） |
 | `validate_bundle.py` | 组合包条目校验 CLI（Schema、成员登记/状态、必需前置依赖与冲突声明全部阻断） |
-| `build_index.py` | 聚合构建 `dist/`：复制 Vite 前端构建产物 `site/dist/`（含 `index.html`、`assets/`、`CNAME`），构建期生成 `dist/api/v1/index.html` 与 `dist/api/v1/feed/index.html`（相同的聚合索引原始 JSON 数据），并生成 `plugins/<namespace>.json`、`bundles/<bundle_id>.json`、`mirrors.json`、`schemas/` |
+| `build_index.py` | 聚合构建 `dist/`：复制 Vite 前端构建产物 `site/dist/`（含 `index.html`、`assets/`、`CNAME`），构建期生成 `dist/api/v1/index.html` 与 `dist/api/v1/feed/index.html`（相同的聚合索引原始 JSON 数据），并生成 `plugins/<namespace>.json`、`bundles/<bundle_id>.json`、`mirrors.json`、`jsdelivr.json`、`schemas/` |
 | `preview_site.py` | 本地预览服务：自动执行 Vite 构建并用静态服务器模拟 Pages 路径，支持 `--data live/demo/real`，同步组合包详情快照 |
 | `ai_review.py` | 确定性安全线索汇总 + 可选 OpenAI 兼容接口初审（只读，仅生成报告文本） |
 | `health_check.py` | 检查已发布插件市场聚合索引中 active 插件资产的可达性与 SHA-256 |
@@ -115,6 +117,7 @@ dist/
             ├── plugins/<ns>.json     # 插件详情
             ├── bundles/<bundle_id>.json  # 组合包详情
             ├── mirrors.json          # 镜像与探针配置
+            ├── jsdelivr.json         # jsDelivr 备用接口镜像与探针配置
             └── schemas/*.json        # JSON Schema
 ```
 

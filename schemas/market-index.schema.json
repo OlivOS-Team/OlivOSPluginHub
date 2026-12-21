@@ -51,6 +51,11 @@
       "pattern": "^https://[^\\s]+$",
       "maxLength": 512
     },
+    "jsdelivr_url": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$",
+      "maxLength": 512
+    },
     "plugins": {
       "type": "array",
       "items": {

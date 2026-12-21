@@ -223,6 +223,9 @@ def _write_demo_feed(root: Path, dist_dir: Path) -> None:
     mirrors_src = root / "config" / "mirrors.json"
     if mirrors_src.is_file():
         shutil.copyfile(mirrors_src, feed_dir / "mirrors.json")
+    jsdelivr_src = root / "config" / "jsdelivr.json"
+    if jsdelivr_src.is_file():
+        shutil.copyfile(jsdelivr_src, feed_dir / "jsdelivr.json")
     schemas_src = root / "schemas"
     if schemas_src.is_dir():
         schemas_dst = feed_dir / "schemas"
@@ -375,6 +378,9 @@ def _write_live_feed(root: Path, dist_dir: Path, feed_base: str = LIVE_FEED_BASE
     mirrors_src = root / "config" / "mirrors.json"
     if mirrors_src.is_file():
         shutil.copyfile(mirrors_src, feed_dir / "mirrors.json")
+    jsdelivr_src = root / "config" / "jsdelivr.json"
+    if jsdelivr_src.is_file():
+        shutil.copyfile(jsdelivr_src, feed_dir / "jsdelivr.json")
 
     schemas_src = root / "schemas"
     if schemas_src.is_dir():
