@@ -1,5 +1,6 @@
 import {
   CATEGORY_LABELS,
+  DEFAULT_SORT,
   SORT_OPTIONS,
   STATUS_LABELS,
   TRUST_LABELS,
@@ -78,8 +79,8 @@ export function parseListFilters(params) {
   if (!params.has("status") || statuses.length === 0) statuses = ["active"];
   const tags = splitCsv(params.get("tag"));
   const q = params.get("q") || "";
-  let sort = params.get("sort") || "default";
-  if (!VALID_SORTS.has(sort)) sort = "default";
+  let sort = params.get("sort") || DEFAULT_SORT;
+  if (!VALID_SORTS.has(sort)) sort = DEFAULT_SORT;
   const parsedPage = parseInt(params.get("page") || "1", 10);
   const page = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
   return { q, categories, tiers, statuses, tags, sort, page };
@@ -95,7 +96,7 @@ export function hashForFilters(filters) {
     params.set("status", filters.statuses.join(","));
   }
   if (filters.tags.length) params.set("tag", filters.tags.join(","));
-  if (filters.sort && filters.sort !== "default") params.set("sort", filters.sort);
+  if (filters.sort && filters.sort !== DEFAULT_SORT) params.set("sort", filters.sort);
   if (filters.page > 1) params.set("page", String(filters.page));
   const query = params.toString();
   return `#/plugins${query ? `?${query}` : ""}`;

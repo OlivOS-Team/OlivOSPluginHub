@@ -125,10 +125,12 @@ export const STATUSES = [
 
 export const STATUS_LABELS = Object.fromEntries(STATUSES.map((item) => [item.id, item.label]));
 
+export const DEFAULT_SORT = "published_at";
+
 export const SORT_OPTIONS = [
-  { id: "default", label: "默认排序" },
-  { id: "name", label: "按名称" },
   { id: "published_at", label: "按发布时间" },
+  { id: "name", label: "按名称" },
+  { id: "namespace", label: "按包名" },
   { id: "trust", label: "按信任等级" },
 ];
 
@@ -489,24 +491,31 @@ export function filterPlugins(plugins, filters = {}) {
   });
 }
 
-export function sortPlugins(plugins, sortKey = "default") {
+export function sortPlugins(plugins, sortKey = DEFAULT_SORT) {
   const list = [...plugins];
+  const byNamespace = (a, b) =>
+    String(a.namespace || "").localeCompare(String(b.namespace || ""), "zh-CN");
   if (sortKey === "name") {
-    return list.sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
-  }
-  if (sortKey === "published_at") {
-    return list.sort((a, b) =>
-      String(b.latest.published_at || "").localeCompare(String(a.latest.published_at || ""))
+    return list.sort(
+      (a, b) => a.name.localeCompare(b.name, "zh-CN") || byNamespace(a, b)
     );
+  }
+  if (sortKey === "namespace") {
+    return list.sort(byNamespace);
   }
   if (sortKey === "trust") {
     return list.sort(
       (a, b) =>
         TRUST_RANK[a.trust_tier] - TRUST_RANK[b.trust_tier] ||
-        a.name.localeCompare(b.name, "zh-CN")
+        a.name.localeCompare(b.name, "zh-CN") ||
+        byNamespace(a, b)
     );
   }
-  return list;
+  return list.sort(
+    (a, b) =>
+      String(b.latest.published_at || "").localeCompare(String(a.latest.published_at || "")) ||
+      byNamespace(a, b)
+  );
 }
 
 export function paginate(items, page, pageSize = DEFAULT_PAGE_SIZE) {

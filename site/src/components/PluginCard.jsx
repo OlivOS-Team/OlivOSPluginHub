@@ -1,5 +1,6 @@
 import {
   CATEGORY_LABELS,
+  DEFAULT_SORT,
   STATUS_LABELS,
   formatTagLabel,
   isCategoryTag,
@@ -16,7 +17,7 @@ function filterHref(overrides) {
     tiers: [],
     statuses: ["active"],
     tags: [],
-    sort: "default",
+    sort: DEFAULT_SORT,
     page: 1,
     ...overrides,
   });

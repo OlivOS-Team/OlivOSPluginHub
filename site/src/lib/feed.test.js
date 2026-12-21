@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import {
   CATEGORIES,
   CATEGORY_LABELS,
+  DEFAULT_SORT,
+  SORT_OPTIONS,
   TAG_LABELS,
   buildSearchText,
   filterPlugins,
@@ -12,8 +14,9 @@ import {
   normalizeCategory,
   normalizePlugin,
   resolvePluginCategories,
+  sortPlugins,
 } from "./feed.js";
-import { parseListFilters } from "./router.js";
+import { hashForFilters, parseListFilters } from "./router.js";
 
 test("category display labels align with OlivOS wording", () => {
   assert.deepEqual(CATEGORIES, [
@@ -126,4 +129,33 @@ test("legacy protocol query parameter maps to adapter filter", () => {
   assert.deepEqual(filters.categories, ["adapter"]);
   const legacy = parseListFilters(new URLSearchParams("category=核心组件,平台与桥接,unknown"));
   assert.deepEqual(legacy.categories, ["core", "adapter"]);
+});
+
+test("sort options default to published_at and include namespace sort", () => {
+  assert.equal(DEFAULT_SORT, "published_at");
+  assert.deepEqual(
+    SORT_OPTIONS.map((item) => item.label),
+    ["按发布时间", "按名称", "按包名", "按信任等级"]
+  );
+  assert.equal(parseListFilters(new URLSearchParams("")).sort, "published_at");
+  assert.equal(parseListFilters(new URLSearchParams("sort=default")).sort, "published_at");
+  assert.equal(parseListFilters(new URLSearchParams("sort=namespace")).sort, "namespace");
+  assert.equal(
+    hashForFilters({ q: "", categories: [], tiers: [], statuses: ["active"], tags: [], sort: "published_at", page: 1 }),
+    "#/plugins"
+  );
+  assert.equal(
+    hashForFilters({ q: "", categories: [], tiers: [], statuses: ["active"], tags: [], sort: "namespace", page: 1 }),
+    "#/plugins?sort=namespace"
+  );
+
+  const plugins = [
+    { namespace: "Zeta", name: "Alpha", trust_tier: "community", latest: { published_at: "2026-01-01T00:00:00Z" } },
+    { namespace: "Alpha", name: "Zeta", trust_tier: "official", latest: { published_at: "2026-03-01T00:00:00Z" } },
+    { namespace: "Beta", name: "Beta", trust_tier: "verified", latest: { published_at: "2026-02-01T00:00:00Z" } },
+  ];
+  assert.deepEqual(sortPlugins(plugins).map((item) => item.namespace), ["Alpha", "Beta", "Zeta"]);
+  assert.deepEqual(sortPlugins(plugins, "namespace").map((item) => item.namespace), ["Alpha", "Beta", "Zeta"]);
+  assert.deepEqual(sortPlugins(plugins, "name").map((item) => item.name), ["Alpha", "Beta", "Zeta"]);
+  assert.deepEqual(sortPlugins(plugins, "trust").map((item) => item.namespace), ["Alpha", "Beta", "Zeta"]);
 });
