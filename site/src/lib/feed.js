@@ -7,31 +7,38 @@ export const FEED_BASE = "api/v1/feed/";
 export const DEFAULT_PAGE_SIZE = 24;
 
 export const CATEGORIES = [
-  { id: "core", label: "核心组件" },
-  { id: "trpg", label: "跑团与规则" },
+  { id: "core", label: "核心与前置" },
+  { id: "trpg", label: "跑团与骰点" },
   { id: "utility", label: "实用工具" },
   { id: "entertainment", label: "娱乐互动" },
   { id: "admin", label: "群管与运维" },
   { id: "adapter", label: "平台与桥接" },
-  { id: "webui", label: "界面增强" },
+  { id: "webui", label: "WebUI 扩展" },
   { id: "other", label: "其他" },
 ];
 
 export const CATEGORY_LABELS = Object.fromEntries(CATEGORIES.map((item) => [item.id, item.label]));
 
+// 底层分类保留 9 类（含 protocol）；前端展示层将 adapter 与 protocol 对等归并为同一个
+// 「平台与桥接」展示类别，展示类别 id 沿用 adapter 以兼容现有筛选与 URL。
+// 新展示文案只用于展示，不作为分类别名；旧中文名保留兼容。
 const CATEGORY_ALIASES = new Map([
   ["platform", "adapter"],
   ["protocol", "adapter"],
   ["平台扩展", "adapter"],
   ["协议供应", "adapter"],
   ["平台与桥接", "adapter"],
+  ["核心组件", "core"],
+  ["跑团与规则", "trpg"],
+  ["实用工具", "utility"],
+  ["娱乐互动", "entertainment"],
+  ["群管与运维", "admin"],
+  ["界面增强", "webui"],
+  ["其他", "other"],
 ]);
 
 const CATEGORY_TAG_VALUES = new Map([
-  ...CATEGORIES.flatMap((item) => [
-    [item.id, item.id],
-    [item.label, item.id],
-  ]),
+  ...CATEGORIES.map((item) => [item.id, item.id]),
   ...CATEGORY_ALIASES,
 ]);
 
@@ -58,11 +65,11 @@ export function resolvePluginCategories(category, tags = []) {
 }
 
 export const TAG_LABELS = {
-  olivadice: "OlivaDice",
-  olivos: "OlivOS",
+  olivadice: "青果骰",
+  olivos: "青果",
   official: "官方",
-  ai: "AI",
-  dice: "Dice",
+  ai: "人工智能",
+  dice: "骰子",
 };
 
 export function formatTagLabel(tag) {
