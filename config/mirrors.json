@@ -103,18 +103,6 @@
       "priority": 70,
       "enabled": true,
       "note": "公共加速节点"
-    },
-    {
-      "id": "custom-template-example",
-      "name": "自定义模板示例（默认禁用）",
-      "type": "template",
-      "template": "https://mirror.example.com/proxy?url={url_encoded}",
-      "applies_to": ["github.com", "raw.githubusercontent.com"],
-      "cors_hint": "unknown",
-      "region": "custom",
-      "priority": 90,
-      "enabled": false,
-      "note": "支持 {url} 与 {url_encoded} 占位符"
     }
   ]
 }
