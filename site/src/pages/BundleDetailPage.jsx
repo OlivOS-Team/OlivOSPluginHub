@@ -2,11 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import {
   CATEGORY_LABELS,
   STATUS_LABELS,
-  fetchBundleDetail,
   formatTagLabel,
   resolveBundleMembers,
   safeUrl,
 } from "../lib/feed.js";
+import { useMarketNetwork } from "../lib/MarketNetworkContext.jsx";
 import { ExternalLink, StateBox, TrustBadge } from "../components/Common.jsx";
 import StarMapTrigger from "../components/StarMapTrigger.jsx";
 import StarMapModal from "../components/StarMapModal.jsx";
@@ -23,6 +23,7 @@ function BundleSection({ title, children }) {
 }
 
 export default function BundleDetailPage({ index, bundleId }) {
+  const { fetchBundleDetail, activeSourceId } = useMarketNetwork();
   const summary = index.bundles.find((item) => item.bundle_id === bundleId) || null;
   const pluginsByNamespace = useMemo(
     () => new Map(index.plugins.map((plugin) => [plugin.namespace, plugin])),
@@ -31,10 +32,11 @@ export default function BundleDetailPage({ index, bundleId }) {
   const [state, setState] = useState({ status: "idle", detail: null, error: "" });
   const [reloadKey, setReloadKey] = useState(0);
   const [starMapOpen, setStarMapOpen] = useState(false);
+  const cacheKey = `${activeSourceId || "default"}:${bundleId}`;
 
   useEffect(() => {
     if (!summary) return undefined;
-    const cached = bundleDetailCache.get(bundleId);
+    const cached = bundleDetailCache.get(cacheKey);
     if (cached) {
       setState({ status: "ready", detail: cached, error: "" });
       return undefined;
@@ -43,7 +45,7 @@ export default function BundleDetailPage({ index, bundleId }) {
     setState({ status: "loading", detail: null, error: "" });
     fetchBundleDetail(bundleId)
       .then((detail) => {
-        bundleDetailCache.set(bundleId, detail);
+        bundleDetailCache.set(cacheKey, detail);
         if (!cancelled) setState({ status: "ready", detail, error: "" });
       })
       .catch((error) => {
@@ -58,7 +60,7 @@ export default function BundleDetailPage({ index, bundleId }) {
     return () => {
       cancelled = true;
     };
-  }, [bundleId, summary, reloadKey]);
+  }, [bundleId, cacheKey, fetchBundleDetail, summary, reloadKey]);
 
   if (!summary) {
     return (

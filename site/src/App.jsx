@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { fetchIndex } from "./lib/feed.js";
+import { useMarketNetwork } from "./lib/MarketNetworkContext.jsx";
 import { currentHash, parseRouteFromHash } from "./lib/router.js";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
@@ -21,7 +21,7 @@ import BundleDetailPage from "./pages/BundleDetailPage.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
 
 export default function App() {
-  const [catalog, setCatalog] = useState({ status: "loading", index: null, error: "" });
+  const { status, index, error, reloadCatalog } = useMarketNetwork();
   const [route, setRoute] = useState(() => parseRouteFromHash(currentHash()));
   const [cursorGlowEnabled, setCursorGlowEnabled] = useState(readCursorGlowPreference);
   const lastPluginsHashRef = useRef("#/plugins");
@@ -33,27 +33,6 @@ export default function App() {
       saveCursorGlowPreference(next);
       return next;
     });
-  }, []);
-
-  const loadCatalog = useCallback(() => {
-    let cancelled = false;
-    setCatalog({ status: "loading", index: null, error: "" });
-    fetchIndex()
-      .then((index) => {
-        if (!cancelled) setCatalog({ status: "ready", index, error: "" });
-      })
-      .catch((error) => {
-        if (!cancelled) {
-          setCatalog({
-            status: "error",
-            index: null,
-            error: error && error.message ? error.message : "网络请求失败",
-          });
-        }
-      });
-    return () => {
-      cancelled = true;
-    };
   }, []);
 
   useEffect(() => {
@@ -81,22 +60,15 @@ export default function App() {
   }, [route]);
 
   useEffect(() => {
-    const cleanup = loadCatalog();
-    return cleanup;
-  }, [loadCatalog]);
-
-  useEffect(() => {
     if (route.name === "plugins") {
       lastPluginsHashRef.current = currentHash();
     }
   }, [route]);
 
-  const index = catalog.index;
-
   useEffect(() => {
     let title = "OlivOS 插件市场";
-    if (catalog.status === "loading") title = "加载中 · OlivOS 插件市场";
-    else if (catalog.status === "error") title = "加载失败 · OlivOS 插件市场";
+    if (status === "loading") title = "加载中 · OlivOS 插件市场";
+    else if (status === "error") title = "加载失败 · OlivOS 插件市场";
     else if (route.name === "plugins") title = "插件 · OlivOS 插件市场";
     else if (route.name === "plugin") {
       const plugin = index && index.plugins.find((item) => item.namespace === route.ns);
@@ -110,21 +82,21 @@ export default function App() {
       title = "关于 · OlivOS 插件市场";
     } else if (route.name === "notfound") title = "页面未找到 · OlivOS 插件市场";
     document.title = title;
-  }, [route, catalog.status, index]);
+  }, [route, status, index]);
 
   let content;
-  if (catalog.status === "loading") {
+  if (status === "loading") {
     content = <LoadingBox />;
-  } else if (catalog.status === "error") {
+  } else if (status === "error") {
     content = (
       <StateBox
         title="插件市场数据加载失败"
-        message={`无法读取插件市场接口：${catalog.error || "未知错误"}`}
+        message={`无法读取插件市场接口：${error || "未知错误"}`}
         role="alert"
         action={
           <>
             <p className="small">请检查网络连接后重试。</p>
-            <button type="button" className="btn btn-primary" onClick={loadCatalog}>
+            <button type="button" className="btn btn-primary" onClick={reloadCatalog}>
               重试
             </button>
           </>
@@ -180,7 +152,7 @@ export default function App() {
       <main id="main" className="container" tabIndex={-1}>
         {content}
       </main>
-      <Footer index={index} loadStatus={catalog.status} />
+      <Footer index={index} loadStatus={status} />
     </>
   );
 }

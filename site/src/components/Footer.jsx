@@ -1,6 +1,8 @@
 import { formatDateTime } from "../lib/feed.js";
+import { useMarketNetwork } from "../lib/MarketNetworkContext.jsx";
 
 export default function Footer({ index, loadStatus }) {
+  const { apiUrl } = useMarketNetwork();
   let updatedText = "正在加载索引…";
   if (index) {
     updatedText = `索引更新：${formatDateTime(index.generated_at)} · 共 ${index.plugins.length} 个插件`;
@@ -16,7 +18,7 @@ export default function Footer({ index, loadStatus }) {
           <p className="muted">{updatedText}</p>
         </div>
         <nav className="footer-links" aria-label="相关链接">
-          <a href="api/v1/feed/" target="_blank" rel="noopener noreferrer">
+          <a href={apiUrl} target="_blank" rel="noopener noreferrer">
             聚合索引 API
           </a>
           <a

@@ -1,6 +1,6 @@
 /**
- * 插件市场前端数据层：同源 API 请求、数据规范化与纯函数过滤/排序/分页工具。
- * 接口地址使用相对路径，确保线上（https://plugin.olivos.run/）与本地预览行为一致。
+ * 插件市场前端数据层：API 请求、数据规范化与纯函数过滤/排序/分页工具。
+ * FEED_BASE 仅作官方站同源默认回退；实际接口基址由运行时配置与来源解析注入。
  */
 
 export const FEED_BASE = "api/v1/feed/";
@@ -76,7 +76,7 @@ export function formatTagLabel(tag) {
   return Object.prototype.hasOwnProperty.call(TAG_LABELS, tag) ? TAG_LABELS[tag] : tag;
 }
 
-export function resolveLatestStableDownload(plugin) {
+export function resolveLatestStableDownload(plugin, resolveAssetUrl = null) {
   const versions = Array.isArray(plugin && plugin.versions) ? plugin.versions : [];
   const stableVersions = versions.filter(
     (version) => version && version.channel === "stable" && version.asset
@@ -95,13 +95,16 @@ export function resolveLatestStableDownload(plugin) {
   const direct = Array.isArray(asset.direct_urls)
     ? asset.direct_urls.map(safeUrl).filter(Boolean)
     : [];
-  const url = direct[0] || safeUrl(asset.origin_url);
+  const resolved = typeof resolveAssetUrl === "function" ? resolveAssetUrl(asset) : null;
+  const url = (resolved && resolved.url) || direct[0] || safeUrl(asset.origin_url);
   if (!url) return null;
   return {
     url,
     filename: str(asset.filename),
     version: str(release.version),
     svn: num(release.svn, null),
+    asset,
+    mirror: resolved && resolved.url ? resolved : null,
   };
 }
 
@@ -344,7 +347,7 @@ export function normalizeBundle(raw) {
   };
 }
 
-function normalizeIndex(raw) {
+export function normalizeIndex(raw) {
   if (!raw || typeof raw !== "object") throw new Error("索引数据格式不符合预期");
   if (raw.schema_version !== 1) throw new Error("不支持的索引协议版本");
   if (!Array.isArray(raw.plugins)) throw new Error("索引缺少 plugins 数组");
@@ -358,6 +361,7 @@ function normalizeIndex(raw) {
     generated_at: str(raw.generated_at),
     ttl_seconds: num(raw.ttl_seconds, 3600),
     mirrors_url: safeUrl(raw.mirrors_url),
+    jsdelivr_url: safeUrl(raw.jsdelivr_url),
     plugins: raw.plugins
       .filter((item) => item && typeof item === "object" && typeof item.namespace === "string")
       .map(normalizePlugin),
@@ -369,11 +373,12 @@ function normalizeIndex(raw) {
   };
 }
 
-async function fetchJsonText(url, { timeoutMs = 10000 } = {}) {
+export async function fetchJsonText(url, { timeoutMs = 10000, fetchImpl } = {}) {
+  const doFetch = fetchImpl || fetch;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch(url, { cache: "no-store", signal: controller.signal });
+    const response = await doFetch(url, { cache: "no-store", signal: controller.signal });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const text = await response.text();
     try {
@@ -390,19 +395,22 @@ async function fetchJsonText(url, { timeoutMs = 10000 } = {}) {
 }
 
 export async function fetchIndex(options = {}) {
-  const data = await fetchJsonText(FEED_BASE, options);
+  const base = options.base || FEED_BASE;
+  const data = await fetchJsonText(base, options);
   return normalizeIndex(data);
 }
 
 export async function fetchDetail(namespace, options = {}) {
-  const url = `${FEED_BASE}plugins/${encodeURIComponent(namespace)}.json`;
+  const base = options.base || FEED_BASE;
+  const url = `${base.endsWith("/") ? base : `${base}/`}plugins/${encodeURIComponent(namespace)}.json`;
   const data = await fetchJsonText(url, options);
   if (!data || typeof data !== "object") throw new Error("详情数据格式不符合预期");
   return data;
 }
 
 export async function fetchBundleDetail(bundleId, options = {}) {
-  const url = `${FEED_BASE}bundles/${encodeURIComponent(bundleId)}.json`;
+  const base = options.base || FEED_BASE;
+  const url = `${base.endsWith("/") ? base : `${base}/`}bundles/${encodeURIComponent(bundleId)}.json`;
   const data = await fetchJsonText(url, options);
   if (!data || typeof data !== "object") throw new Error("组合包详情数据格式不符合预期");
   return normalizeBundle(data);

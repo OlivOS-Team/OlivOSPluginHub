@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import {
   CATEGORY_LABELS,
   STATUS_LABELS,
-  fetchDetail,
   formatTagLabel,
   isCategoryTag,
   formatBytes,
@@ -11,6 +10,7 @@ import {
   safeUrl,
   shortHash,
 } from "../lib/feed.js";
+import { useMarketNetwork } from "../lib/MarketNetworkContext.jsx";
 import { ExternalLink, TrustBadge } from "../components/Common.jsx";
 import StarMapTrigger from "../components/StarMapTrigger.jsx";
 import StarMapModal from "../components/StarMapModal.jsx";
@@ -43,14 +43,16 @@ function DetailSection({ title, children }) {
 }
 
 export default function DetailPage({ index, namespace, backHash }) {
+  const { fetchDetail, resolveDownloadAsset, activeSourceId } = useMarketNetwork();
   const plugin = index.plugins.find((item) => item.namespace === namespace) || null;
   const [state, setState] = useState({ status: "loading", detail: null, error: "" });
   const [reloadKey, setReloadKey] = useState(0);
   const [starMapOpen, setStarMapOpen] = useState(false);
+  const cacheKey = `${activeSourceId || "default"}:${namespace}`;
 
   useEffect(() => {
     if (!plugin) return undefined;
-    const cached = detailCache.get(namespace);
+    const cached = detailCache.get(cacheKey);
     if (cached) {
       setState({ status: "ready", detail: cached, error: "" });
       return undefined;
@@ -59,7 +61,7 @@ export default function DetailPage({ index, namespace, backHash }) {
     setState({ status: "loading", detail: null, error: "" });
     fetchDetail(namespace)
       .then((detail) => {
-        detailCache.set(namespace, detail);
+        detailCache.set(cacheKey, detail);
         if (!cancelled) setState({ status: "ready", detail, error: "" });
       })
       .catch((error) => {
@@ -74,7 +76,7 @@ export default function DetailPage({ index, namespace, backHash }) {
     return () => {
       cancelled = true;
     };
-  }, [namespace, plugin, reloadKey]);
+  }, [cacheKey, fetchDetail, namespace, plugin, reloadKey]);
 
   if (!plugin) {
     return (
@@ -217,7 +219,7 @@ export default function DetailPage({ index, namespace, backHash }) {
             type="button"
             className="btn btn-sm"
             onClick={() => {
-              detailCache.delete(namespace);
+              detailCache.delete(cacheKey);
               setReloadKey((key) => key + 1);
             }}
           >
@@ -368,7 +370,20 @@ export default function DetailPage({ index, namespace, backHash }) {
           <DetailSection title="版本历史">
             <ul className="version-list">
               {versions.map((version) => {
-                const assetUrl = safeUrl(version.asset && version.asset.origin_url);
+                const resolvedAsset = version.asset
+                  ? resolveDownloadAsset(version.asset)
+                  : null;
+                const assetUrl =
+                  (resolvedAsset && resolvedAsset.url) ||
+                  safeUrl(version.asset && version.asset.origin_url);
+                const assetTitle =
+                  resolvedAsset && resolvedAsset.mirrorName
+                    ? `线路：${resolvedAsset.mirrorName}${
+                        typeof resolvedAsset.rttMs === "number"
+                          ? `（${Math.round(resolvedAsset.rttMs)}ms）`
+                          : ""
+                      }`
+                    : undefined;
                 return (
                   <li className="version-item" key={`${version.version || version.tag}-${version.svn}`}>
                     <div className="version-head">
@@ -383,7 +398,11 @@ export default function DetailPage({ index, namespace, backHash }) {
                       {version.published_at ? (
                         <span className="muted">{formatDate(version.published_at)}</span>
                       ) : null}
-                      {assetUrl ? <ExternalLink href={assetUrl}>Release 资产</ExternalLink> : null}
+                      {assetUrl ? (
+                        <ExternalLink href={assetUrl} title={assetTitle}>
+                          Release 资产
+                        </ExternalLink>
+                      ) : null}
                     </div>
                     {version.changelog ? (
                       <p className="version-changelog">{version.changelog}</p>
@@ -412,13 +431,31 @@ export default function DetailPage({ index, namespace, backHash }) {
               {shortHash(latest.asset.sha256)}
             </span>
           </li>
-          {safeUrl(latest.asset.origin_url) ? (
-            <li>
-              <ExternalLink href={latest.asset.origin_url} className="btn btn-sm">
-                打开 Release 资产
-              </ExternalLink>
-            </li>
-          ) : null}
+          {(() => {
+            const latestAsset = resolveDownloadAsset(latest.asset);
+            const latestAssetUrl =
+              (latestAsset && latestAsset.url) || safeUrl(latest.asset.origin_url);
+            if (!latestAssetUrl) return null;
+            const latestAssetTitle =
+              latestAsset && latestAsset.mirrorName
+                ? `线路：${latestAsset.mirrorName}${
+                    typeof latestAsset.rttMs === "number"
+                      ? `（${Math.round(latestAsset.rttMs)}ms）`
+                      : ""
+                  }`
+                : undefined;
+            return (
+              <li>
+                <ExternalLink
+                  href={latestAssetUrl}
+                  className="btn btn-sm"
+                  title={latestAssetTitle}
+                >
+                  打开 Release 资产
+                </ExternalLink>
+              </li>
+            );
+          })()}
         </ul>
       </DetailSection>
 

@@ -5,6 +5,7 @@ import {
   isCategoryTag,
   resolveLatestStableDownload,
 } from "../lib/feed.js";
+import { useMarketNetwork } from "../lib/MarketNetworkContext.jsx";
 import { hashForFilters, navigate } from "../lib/router.js";
 import { ExternalLink, TrustBadge } from "./Common.jsx";
 
@@ -22,9 +23,17 @@ function filterHref(overrides) {
 }
 
 export default function PluginCard({ plugin }) {
+  const { resolveDownloadAsset } = useMarketNetwork();
   const latest = plugin.latest;
   const detailHref = `#/plugin/${encodeURIComponent(plugin.namespace)}`;
-  const download = resolveLatestStableDownload(plugin);
+  const download = resolveLatestStableDownload(plugin, resolveDownloadAsset);
+  const mirrorInfo = download && download.mirror;
+  const mirrorLine =
+    mirrorInfo && mirrorInfo.mirrorName
+      ? ` · 线路：${mirrorInfo.mirrorName}${
+          typeof mirrorInfo.rttMs === "number" ? `（${Math.round(mirrorInfo.rttMs)}ms）` : ""
+        }`
+      : "";
   const flags = [];
   if (plugin.status !== "active") {
     flags.push(
@@ -110,7 +119,7 @@ export default function PluginCard({ plugin }) {
             className="btn btn-sm btn-primary card-download-btn"
             href={download.url}
             download={download.filename || undefined}
-            title={`下载稳定版 v${download.version || "?"}${download.svn !== null ? `(${download.svn})` : ""}`}
+            title={`下载稳定版 v${download.version || "?"}${download.svn !== null ? `(${download.svn})` : ""}${mirrorLine}`}
           >
             <svg
               width="14"

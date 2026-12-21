@@ -1,14 +1,15 @@
 import { formatDateTime } from "../lib/feed.js";
+import { useMarketNetwork } from "../lib/MarketNetworkContext.jsx";
 import logoUrl from "../assets/logo.png";
 
-const LINKS = [
-  { label: "GitHub 仓库", href: "https://github.com/OlivOS-Team/OlivOSPluginHub" },
-  { label: "作者提交指南", href: "https://github.com/OlivOS-Team/OlivOSPluginHub#readme" },
-  { label: "聚合索引 API", href: "api/v1/feed/" },
-  { label: "开源许可证", href: "https://github.com/OlivOS-Team/OlivOSPluginHub/blob/main/LICENSE" },
-];
-
 export default function AboutPage({ index, cursorGlowEnabled, onToggleCursorGlow }) {
+  const { apiUrl } = useMarketNetwork();
+  const links = [
+    { label: "GitHub 仓库", href: "https://github.com/OlivOS-Team/OlivOSPluginHub" },
+    { label: "作者提交指南", href: "https://github.com/OlivOS-Team/OlivOSPluginHub#readme" },
+    { label: "聚合索引 API", href: apiUrl },
+    { label: "开源许可证", href: "https://github.com/OlivOS-Team/OlivOSPluginHub/blob/main/LICENSE" },
+  ];
   const toggleLabel = cursorGlowEnabled ? "关闭鼠标光晕特效" : "开启鼠标光晕特效";
   return (
     <div className="about-page">
@@ -43,9 +44,6 @@ export default function AboutPage({ index, cursorGlowEnabled, onToggleCursorGlow
         <p className="detail-description about-text">
           OlivOS 插件市场是由 OlivOS 团队提供的官方插件更新服务，提供浏览、搜索、筛选与配套接口功能。
         </p>
-        <p className="detail-description about-text">
-          本站点仅发布在 plugin.olivos.run 。
-        </p>
         <ul className="info-list about-info-list">
           <li>数据源：OlivOS 官方插件源（OlivOSPluginHub）</li>
           <li>维护者：OlivOS-Team / OlivOSPluginHubAdmin</li>
@@ -57,7 +55,7 @@ export default function AboutPage({ index, cursorGlowEnabled, onToggleCursorGlow
       <section className="detail-card about-section">
         <h2>相关链接</h2>
         <div className="about-links">
-          {LINKS.map((link) => (
+          {links.map((link) => (
             <a
               key={link.label}
               className="btn"

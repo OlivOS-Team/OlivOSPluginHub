@@ -63,6 +63,32 @@ jobs:
           cd site
           npm ci
           npm run build
+      - name: Build portable frontend artifact
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/dist-portable"
+          mkdir -p "$RUNNER_TEMP/dist-portable"
+          cp -R site/dist/. "$RUNNER_TEMP/dist-portable/"
+          rm -f "$RUNNER_TEMP/dist-portable/CNAME"
+          cat > "$RUNNER_TEMP/dist-portable/market-config.json" <<'JSON'
+          {
+            "schema_version": 1,
+            "feed_base": "https://plugin.olivos.run/api/v1/feed/",
+            "site_mode": "mirror",
+            "preferred_feed_source": "auto",
+            "mirrors_url": "",
+            "mirrors_update": true
+          }
+          JSON
+          test ! -e "$RUNNER_TEMP/dist-portable/CNAME"
+          test ! -e "$RUNNER_TEMP/dist-portable/api"
+          tar -czf "$RUNNER_TEMP/market-site-portable.tar.gz" -C "$RUNNER_TEMP/dist-portable" .
+      - name: Upload portable frontend artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-site-portable
+          path: ${{ runner.temp }}/market-site-portable.tar.gz
+          retention-days: 90
       - name: Validate all entries
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

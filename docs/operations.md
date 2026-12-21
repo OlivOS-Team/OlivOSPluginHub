@@ -69,7 +69,7 @@ Desom-OlivaDice-Plugin 的 `plugin-release.yml`）。
 
 ### `build` job
 
-1. 使用 Node.js 24 在 `site/` 执行 `npm ci && npm run build`，构建 Vite + React 前端到 `site/dist/`；
+1. 使用 Node.js 24 在 `site/` 执行 `npm ci && npm run build`，构建 Vite + React 前端到 `site/dist/`；同时打包不含 `api/` 与官方 `CNAME` 的便携前端产物 `market-site-portable`（附默认 `market-config.json`），上传为 Actions artifact；
 2. `python scripts/validate_entry.py --all`：在线全量校验所有条目；
 3. `python scripts/build_index.py --dist-dir dist`：生成：
    - `dist/index.html`、`dist/assets/*`（来自 Vite 构建产物 `site/dist/`）
@@ -112,6 +112,18 @@ Desom-OlivaDice-Plugin 的 `plugin-release.yml`）。
 3. **CNAME 文件**：仓库中 [site/public/CNAME](../site/public/CNAME) 内容为 `plugin.olivos.run`，Vite 构建时复制到 `site/dist/CNAME`，经 `build_index.py` 再复制到 `dist/CNAME`，保证后续 Pages Actions 部署持续保留自定义域名。
 
 > 配置自定义域名后，原 `https://olivos-team.github.io/OlivOSPluginHub/` 地址通常会由 GitHub 自动跳转到 `https://plugin.olivos.run/`；文档与索引中使用的所有绝对地址（`site_url`、Schema `$id` 等）均已切换为 `https://plugin.olivos.run/...`。
+
+### 第三方前端镜像站（便携产物）
+
+`publish-index.yml` 在构建前端后额外上传 Actions artifact `market-site-portable`（`market-site-portable.tar.gz`），用于部署到其他 HTTPS 静态托管域名：
+
+- 内容仅为 Vite 前端静态文件 + 根目录 `market-config.json`；
+- 不包含 `api/`（不托管 feed API）与官方 `CNAME`（`plugin.olivos.run`）；
+- `market-config.json` 默认 `feed_base` 指向 `https://plugin.olivos.run/api/v1/feed/`，`site_mode: "mirror"`，`preferred_feed_source: "auto"`；可按需修改。
+
+运行时配置 `market-config.json` 字段：`schema_version`（1）、`feed_base`（官方站允许相对路径，第三方站为 `https://` 地址）、`site_mode`（`official` / `mirror`）、`preferred_feed_source`（`auto` / `official` / `raw` / `jsdelivr`）、`mirrors_url`（可选覆盖，默认使用索引 `mirrors_url` / 当前源 `mirrors.json`）、`mirrors_update`（默认 `true`，设为 `false` 仅用构建内置列表）。第三方站默认按「官方站 → raw 分支 → jsDelivr 分支」自动回退，界面「线路」面板可手动切换并持久化。
+
+站点前端默认内置 `config/mirrors.json` 与 `config/jsdelivr.json`（构建时注入），连接接口后从索引 / 源拉取对应 `mirrors.json` / `jsdelivr.json` 更新；`mirrors.json` 仅用于 raw 分支接口与 Release 资产改写，官方站接口只直连，jsDelivr 分支使用 `jsdelivr.json` 的独立域名与固定路径规则。第三方站点必须使用 HTTPS（跨域 fetch 与 WebCrypto 测速要求）。
 
 ### 镜像探针 Release
 

@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
 import { currentTheme, toggleTheme } from "../lib/theme.js";
+import { useMarketNetwork } from "../lib/MarketNetworkContext.jsx";
+import MirrorPanel from "./MirrorPanel.jsx";
 import logoUrl from "../assets/logo.png";
 
 export default function Header({ route }) {
+  const { apiUrl, siteMode } = useMarketNetwork();
+  const showLinePanel = siteMode === "mirror";
   const [theme, setThemeState] = useState(() => currentTheme());
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mirrorPanelOpen, setMirrorPanelOpen] = useState(false);
   const isPlugins = route.name === "plugins" || route.name === "plugin";
   const isBundles = route.name === "bundles" || route.name === "bundle";
   const isHome = route.name === "home";
@@ -46,6 +51,34 @@ export default function Header({ route }) {
           <span className="brand-text">OlivOS 插件市场</span>
         </a>
         <div className="header-end">
+          {showLinePanel ? (
+            <button
+              type="button"
+              className="line-toggle"
+              onClick={() => setMirrorPanelOpen(true)}
+              aria-label="访问线路"
+              title="访问线路与测速"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="6" cy="6" r="2.5" />
+                <circle cx="18" cy="18" r="2.5" />
+                <path d="M8.5 6H14a4 4 0 0 1 4 4v5.5" />
+                <path d="M15.5 18H10a4 4 0 0 1-4-4V8.5" />
+              </svg>
+              <span className="line-toggle-label">线路</span>
+            </button>
+          ) : null}
           <button
             type="button"
             className="theme-toggle"
@@ -155,7 +188,7 @@ export default function Header({ route }) {
             >
               组合包
             </a>
-            <a href="api/v1/feed/" target="_blank" rel="noopener noreferrer">
+            <a href={apiUrl} target="_blank" rel="noopener noreferrer">
               API
             </a>
             <a
@@ -175,6 +208,9 @@ export default function Header({ route }) {
           </nav>
         </div>
       </div>
+      {showLinePanel ? (
+        <MirrorPanel open={mirrorPanelOpen} onClose={() => setMirrorPanelOpen(false)} />
+      ) : null}
     </header>
   );
 }

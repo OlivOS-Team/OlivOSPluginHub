@@ -1,10 +1,10 @@
 import { safeUrl, TRUST_LABELS } from "../lib/feed.js";
 
-export function ExternalLink({ href, children, className }) {
+export function ExternalLink({ href, children, className, title }) {
   const url = safeUrl(href);
   if (!url) return null;
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer" className={className}>
+    <a href={url} target="_blank" rel="noopener noreferrer" className={className} title={title}>
       {children}
     </a>
   );
