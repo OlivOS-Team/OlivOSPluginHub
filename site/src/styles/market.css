@@ -2026,6 +2026,14 @@ a.bundle-member-chip:hover {
   border: 1px solid var(--line);
   color: var(--text);
 }
+.bundle-plugin-item.is-clickable {
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.bundle-plugin-item.is-clickable:hover {
+  border-color: var(--accent);
+  box-shadow: var(--card-hover-shadow);
+}
 .bundle-plugin-item.is-missing {
   border-style: dashed;
   color: var(--muted);
@@ -2060,6 +2068,15 @@ a.bundle-member-chip:hover {
   color: var(--muted);
 }
 .bundle-plugin-item .card-actions { margin-top: 10px; }
+.bundle-plugin-item .card-download-btn {
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--on-accent);
+}
+.bundle-plugin-item .card-download-btn:hover,
+.detail-card .bundle-plugin-item a.card-download-btn:hover {
+  color: var(--on-accent);
+}
 
 @media (max-width: 560px) {
   .bundle-grid { grid-template-columns: 1fr; }

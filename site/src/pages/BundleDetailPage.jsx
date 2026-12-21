@@ -1,17 +1,34 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   CATEGORY_LABELS,
+  DEFAULT_SORT,
   STATUS_LABELS,
   formatTagLabel,
+  isCategoryTag,
   resolveBundleMembers,
+  resolveLatestStableDownload,
   safeUrl,
 } from "../lib/feed.js";
+import { hashForFilters, navigate } from "../lib/router.js";
 import { useMarketNetwork } from "../lib/MarketNetworkContext.jsx";
 import { ExternalLink, StateBox, TrustBadge } from "../components/Common.jsx";
 import StarMapTrigger from "../components/StarMapTrigger.jsx";
 import StarMapModal from "../components/StarMapModal.jsx";
 
 const bundleDetailCache = new Map();
+
+function filterHref(overrides) {
+  return hashForFilters({
+    q: "",
+    categories: [],
+    tiers: [],
+    statuses: ["active"],
+    tags: [],
+    sort: DEFAULT_SORT,
+    page: 1,
+    ...overrides,
+  });
+}
 
 function BundleSection({ title, children }) {
   return (
@@ -23,7 +40,7 @@ function BundleSection({ title, children }) {
 }
 
 export default function BundleDetailPage({ index, bundleId }) {
-  const { fetchBundleDetail, activeSourceId } = useMarketNetwork();
+  const { fetchBundleDetail, resolveDownloadAsset, activeSourceId } = useMarketNetwork();
   const summary = index.bundles.find((item) => item.bundle_id === bundleId) || null;
   const pluginsByNamespace = useMemo(
     () => new Map(index.plugins.map((plugin) => [plugin.namespace, plugin])),
@@ -100,6 +117,14 @@ export default function BundleDetailPage({ index, bundleId }) {
     [bundle.links.docs, "文档"],
   ].filter(([url]) => safeUrl(url));
 
+  const openPluginDetail = (event, namespace) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.target.closest("a, button, input, select, textarea")) return;
+    const selection = window.getSelection ? String(window.getSelection()).trim() : "";
+    if (selection) return;
+    navigate(`#/plugin/${encodeURIComponent(namespace)}`);
+  };
+
   return (
     <div className="detail-page">
       <a href="#/bundles" className="back-link section-button">
@@ -120,9 +145,14 @@ export default function BundleDetailPage({ index, bundleId }) {
         {bundle.tags.length ? (
           <div className="tags-row">
             {bundle.tags.map((tag) => (
-              <span key={`bundle-tag-${tag}`} className="tag">
+              <a
+                key={`bundle-tag-${tag}`}
+                className="tag tag-link"
+                href={filterHref({ tags: [tag] })}
+                title={`查看「${formatTagLabel(tag)}」标签的插件`}
+              >
                 {formatTagLabel(tag)}
-              </span>
+              </a>
             ))}
           </div>
         ) : null}
@@ -211,8 +241,23 @@ export default function BundleDetailPage({ index, bundleId }) {
               );
             }
             const latest = plugin.latest;
+            const download = resolveLatestStableDownload(plugin, resolveDownloadAsset);
+            const mirrorInfo = download && download.mirror;
+            const mirrorLine =
+              mirrorInfo && mirrorInfo.mirrorName
+                ? ` · 线路：${mirrorInfo.mirrorName}${
+                    typeof mirrorInfo.rttMs === "number"
+                      ? `（${Math.round(mirrorInfo.rttMs)}ms）`
+                      : ""
+                  }`
+                : "";
             return (
-              <article key={`member-${namespace}`} className="bundle-plugin-item" data-spotlight>
+              <article
+                key={`member-${namespace}`}
+                className="bundle-plugin-item is-clickable"
+                data-spotlight
+                onClick={(event) => openPluginDetail(event, plugin.namespace)}
+              >
                 <div className="bundle-plugin-head">
                   <h3>
                     <a href={`#/plugin/${encodeURIComponent(plugin.namespace)}`}>{plugin.name}</a>
@@ -238,14 +283,59 @@ export default function BundleDetailPage({ index, bundleId }) {
                 <p className="card-summary">{plugin.summary || "暂无简介"}</p>
                 <div className="tags-row">
                   {(plugin.categories || [plugin.category]).map((category) => (
-                    <span key={`category-${category}`} className="tag">
+                    <a
+                      key={`category-${category}`}
+                      className="tag tag-link"
+                      href={filterHref({ categories: [category] })}
+                      title={`查看「${CATEGORY_LABELS[category] || category}」分类的插件`}
+                    >
                       {CATEGORY_LABELS[category] || category}
-                    </span>
+                    </a>
                   ))}
+                  {(plugin.tags || [])
+                    .filter((tag) => !isCategoryTag(tag))
+                    .map((tag) => (
+                      <a
+                        key={`tag-${tag}`}
+                        className="tag tag-link"
+                        href={filterHref({ tags: [tag] })}
+                        title={`查看「${formatTagLabel(tag)}」标签的插件`}
+                      >
+                        {formatTagLabel(tag)}
+                      </a>
+                    ))}
                 </div>
                 {note ? <p className="bundle-plugin-note">组合说明：{note}</p> : null}
                 <div className="card-actions">
                   <a href={`#/plugin/${encodeURIComponent(plugin.namespace)}`}>查看插件详情</a>
+                  {download ? (
+                    <a
+                      className="btn btn-sm btn-primary card-download-btn"
+                      href={download.url}
+                      download={download.filename || undefined}
+                      title={`下载稳定版 v${download.version || "?"}${
+                        download.svn !== null ? `(${download.svn})` : ""
+                      }${mirrorLine}`}
+                    >
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M12 3v12" />
+                        <path d="m7 10 5 5 5-5" />
+                        <path d="M5 21h14" />
+                      </svg>
+                      下载
+                    </a>
+                  ) : null}
                 </div>
               </article>
             );

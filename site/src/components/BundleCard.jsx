@@ -1,5 +1,18 @@
-import { formatTagLabel, resolveBundleMembers } from "../lib/feed.js";
-import { navigate } from "../lib/router.js";
+import { DEFAULT_SORT, formatTagLabel, resolveBundleMembers } from "../lib/feed.js";
+import { hashForFilters, navigate } from "../lib/router.js";
+
+function filterHref(overrides) {
+  return hashForFilters({
+    q: "",
+    categories: [],
+    tiers: [],
+    statuses: ["active"],
+    tags: [],
+    sort: DEFAULT_SORT,
+    page: 1,
+    ...overrides,
+  });
+}
 
 export default function BundleCard({ bundle, pluginsByNamespace }) {
   const members = resolveBundleMembers(bundle, pluginsByNamespace);
@@ -33,9 +46,14 @@ export default function BundleCard({ bundle, pluginsByNamespace }) {
       {bundle.tags.length ? (
         <div className="tags-row">
           {bundle.tags.map((tag) => (
-            <span key={`bundle-tag-${tag}`} className="tag">
+            <a
+              key={`bundle-tag-${tag}`}
+              className="tag tag-link"
+              href={filterHref({ tags: [tag] })}
+              title={`查看「${formatTagLabel(tag)}」标签的插件`}
+            >
               {formatTagLabel(tag)}
-            </span>
+            </a>
           ))}
         </div>
       ) : null}
