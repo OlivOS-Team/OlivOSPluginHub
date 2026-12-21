@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { currentTheme, toggleTheme } from "../lib/theme.js";
 import { useMarketNetwork } from "../lib/MarketNetworkContext.jsx";
+import { OFFICIAL_FEED_URL, OFFICIAL_REPO_URL } from "../lib/feedSources.js";
 import MirrorPanel from "./MirrorPanel.jsx";
 import logoUrl from "../assets/logo.png";
 
 export default function Header({ route }) {
-  const { apiUrl, siteMode } = useMarketNetwork();
+  const { siteMode } = useMarketNetwork();
   const showLinePanel = siteMode === "mirror";
   const [theme, setThemeState] = useState(() => currentTheme());
   const [scrolled, setScrolled] = useState(false);
@@ -188,11 +189,11 @@ export default function Header({ route }) {
             >
               组合包
             </a>
-            <a href={apiUrl} target="_blank" rel="noopener noreferrer">
+            <a href={OFFICIAL_FEED_URL} target="_blank" rel="noopener noreferrer">
               API
             </a>
             <a
-              href="https://github.com/OlivOS-Team/OlivOSPluginHub"
+              href={OFFICIAL_REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
             >

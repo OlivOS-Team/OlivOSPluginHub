@@ -1,8 +1,7 @@
 import { formatDateTime } from "../lib/feed.js";
-import { useMarketNetwork } from "../lib/MarketNetworkContext.jsx";
+import { OFFICIAL_FEED_URL, OFFICIAL_REPO_URL } from "../lib/feedSources.js";
 
 export default function Footer({ index, loadStatus }) {
-  const { apiUrl } = useMarketNetwork();
   let updatedText = "正在加载索引…";
   if (index) {
     updatedText = `索引更新：${formatDateTime(index.generated_at)} · 共 ${index.plugins.length} 个插件`;
@@ -18,11 +17,11 @@ export default function Footer({ index, loadStatus }) {
           <p className="muted">{updatedText}</p>
         </div>
         <nav className="footer-links" aria-label="相关链接">
-          <a href={apiUrl} target="_blank" rel="noopener noreferrer">
+          <a href={OFFICIAL_FEED_URL} target="_blank" rel="noopener noreferrer">
             聚合索引 API
           </a>
           <a
-            href="https://github.com/OlivOS-Team/OlivOSPluginHub"
+            href={OFFICIAL_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
           >

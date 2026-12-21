@@ -11,6 +11,10 @@ import {
   rewriteMirrorUrl,
 } from "./mirrors.js";
 
+export const OFFICIAL_SITE_URL = "https://plugin.olivos.run/";
+export const OFFICIAL_FEED_URL = "https://plugin.olivos.run/api/v1/feed/";
+export const OFFICIAL_REPO_URL = "https://github.com/OlivOS-Team/OlivOSPluginHub";
+
 export const FEED_SOURCE_LABELS = {
   official: "官方源",
   raw: "官方 raw 源",

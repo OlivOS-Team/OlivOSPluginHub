@@ -1,14 +1,13 @@
 import { formatDateTime } from "../lib/feed.js";
-import { useMarketNetwork } from "../lib/MarketNetworkContext.jsx";
+import { OFFICIAL_FEED_URL, OFFICIAL_REPO_URL } from "../lib/feedSources.js";
 import logoUrl from "../assets/logo.png";
 
 export default function AboutPage({ index, cursorGlowEnabled, onToggleCursorGlow }) {
-  const { apiUrl } = useMarketNetwork();
   const links = [
-    { label: "GitHub 仓库", href: "https://github.com/OlivOS-Team/OlivOSPluginHub" },
-    { label: "作者提交指南", href: "https://github.com/OlivOS-Team/OlivOSPluginHub#readme" },
-    { label: "聚合索引 API", href: apiUrl },
-    { label: "开源许可证", href: "https://github.com/OlivOS-Team/OlivOSPluginHub/blob/main/LICENSE" },
+    { label: "GitHub 仓库", href: OFFICIAL_REPO_URL },
+    { label: "作者提交指南", href: `${OFFICIAL_REPO_URL}#readme` },
+    { label: "聚合索引 API", href: OFFICIAL_FEED_URL },
+    { label: "开源许可证", href: `${OFFICIAL_REPO_URL}/blob/main/LICENSE` },
   ];
   const toggleLabel = cursorGlowEnabled ? "关闭鼠标光晕特效" : "开启鼠标光晕特效";
   return (

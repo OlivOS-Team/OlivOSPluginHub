@@ -18,7 +18,6 @@ import {
   getSourceDescriptors,
   joinFeedUrl,
   resolveAutoSourceOrder,
-  resolveCanonicalSourceUrl,
   resolveOrderedSources,
   sourceOrderForPreference,
 } from "./feedSources.js";
@@ -829,21 +828,8 @@ export function MarketNetworkProvider({ children }) {
     [state.config, state.jsdelivrDoc]
   );
 
-  const apiUrl = useMemo(() => {
-    const base = resolveCanonicalSourceUrl(
-      state.activeSource,
-      state.config || { feed_base: "./api/v1/feed/" }
-    );
-    try {
-      return new URL(base, window.location.href).href;
-    } catch (_error) {
-      return base;
-    }
-  }, [state.activeSource, state.config]);
-
   const value = {
     ...state,
-    apiUrl,
     activeSourceId: state.activeSource ? state.activeSource.id : "",
     sourceDescriptors,
     probing:
