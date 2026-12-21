@@ -13,6 +13,7 @@ import {
 } from "../lib/feed.js";
 import { useMarketNetwork } from "../lib/MarketNetworkContext.jsx";
 import { ExternalLink, TrustBadge } from "../components/Common.jsx";
+import Markdown from "../components/Markdown.jsx";
 import StarMapTrigger from "../components/StarMapTrigger.jsx";
 import StarMapModal from "../components/StarMapModal.jsx";
 
@@ -468,7 +469,7 @@ export default function DetailPage({ index, namespace, backHash }) {
                       ) : null}
                     </div>
                     {version.changelog ? (
-                      <p className="version-changelog">{version.changelog}</p>
+                      <Markdown text={version.changelog} className="version-changelog" />
                     ) : null}
                   </li>
                 );
