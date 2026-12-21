@@ -810,6 +810,10 @@ class BuildIndexTests(unittest.TestCase):
             load_json_file(feed_dir / "jsdelivr.json"),
             load_json_file(self.repo.root / "config" / "jsdelivr.json"),
         )
+        self.assertEqual(
+            (feed_dir / "probe.txt").read_bytes(),
+            (self.repo.root / "config" / "probe.txt").read_bytes(),
+        )
         self.assertTrue((feed_dir / "schemas" / "market-index.schema.json").is_file())
         self.assertTrue((feed_dir / "schemas" / "plugin-manifest.schema.json").is_file())
         self.assertTrue((feed_dir / "schemas" / "jsdelivr.schema.json").is_file())
@@ -867,6 +871,10 @@ class BuildIndexTests(unittest.TestCase):
                 self.assertTrue((feed_dir / "bundles" / "demo-bundle.json").is_file())
                 self.assertTrue((feed_dir / "mirrors.json").is_file())
                 self.assertTrue((feed_dir / "jsdelivr.json").is_file())
+                self.assertEqual(
+                    (feed_dir / "probe.txt").read_bytes(),
+                    (self.repo.root / "config" / "probe.txt").read_bytes(),
+                )
                 self.assertTrue((feed_dir / "schemas" / "market-index.schema.json").is_file())
                 self.assertEqual(
                     (dist_dir / "api" / "v1" / "index.html").read_text(encoding="utf-8"),
@@ -924,6 +932,7 @@ class BuildIndexTests(unittest.TestCase):
         self.assertIn("market/api/v1/feed/index.html", result["uploaded"])
         self.assertIn("market/api/v1/feed/plugins/ExamplePlugin.json", result["uploaded"])
         self.assertIn("market/api/v1/feed/jsdelivr.json", result["uploaded"])
+        self.assertIn("market/api/v1/feed/probe.txt", result["uploaded"])
         self.assertIn("market/api/v1/feed/schemas/market-index.schema.json", result["uploaded"])
 
 

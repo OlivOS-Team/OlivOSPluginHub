@@ -56,6 +56,10 @@ class SitePreviewTests(unittest.TestCase):
             self.assertEqual((dist / "CNAME").read_text(encoding="utf-8").strip(), "plugin.olivos.run")
             self.assertTrue((dist / "api" / "v1" / "feed" / "mirrors.json").is_file())
             self.assertTrue((dist / "api" / "v1" / "feed" / "jsdelivr.json").is_file())
+            self.assertEqual(
+                (dist / "api" / "v1" / "feed" / "probe.txt").read_bytes(),
+                (REPO_ROOT / "config" / "probe.txt").read_bytes(),
+            )
             self.assertTrue((dist / "api" / "v1" / "feed" / "schemas" / "market-index.schema.json").is_file())
 
             details_dir = dist / "api" / "v1" / "feed" / "plugins"

@@ -4,8 +4,8 @@
   "probe": {
     "github_raw_target": "https://raw.githubusercontent.com/OlivOS-Team/OlivOSPluginHub/main/config/probe.txt",
     "github_release_target": "https://github.com/OlivOS-Team/OlivOSPluginHub/releases/download/probe/probe.bin",
-    "expected_sha256": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
-    "max_bytes": 4096,
+    "expected_sha256": "713fd58301a5836f9247ee80baecb554f844c097f942810591c3722c40d925fc",
+    "max_bytes": 32768,
     "timeout_ms": 4000
   },
   "mirrors": [

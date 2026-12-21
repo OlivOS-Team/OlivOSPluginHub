@@ -17,8 +17,8 @@
 │   ├── mirrors.json              # 公共镜像代理与测速探针清单
 │   ├── jsdelivr.json             # jsDelivr 备用接口专用域名与探针清单（与 mirrors.json 同级）
 │   ├── runtime-packages.json     # OlivOS 内置 Python 第三方库白名单
-│   ├── probe.txt                 # 测速探针内容（sha256 与 mirrors.json / jsdelivr.json 对应）
-│   └── probe.bin                 # probe Release 资产用的同一内容
+│   ├── probe.txt                 # 32 KiB 测速探针内容（官方源 / raw / jsDelivr 共用，sha256 与两份配置对应）
+│   └── probe.bin                 # probe Release 资产用的同一内容（与 probe.txt 字节一致）
 ├── docs/                         # 维护者与贡献者文档
 ├── plugins/
 │   ├── README.md
@@ -76,7 +76,7 @@
 | `market_registry.py` | 配置校验、条目/组合包发现、运行时白名单匹配、依赖图（存在性/循环/最小 SVN）与组合包依赖/冲突公共校验 |
 | `validate_entry.py` | 条目/配置校验 CLI（`pr-check` 与本地自检入口） |
 | `validate_bundle.py` | 组合包条目校验 CLI（Schema、成员登记/状态、必需前置依赖与冲突声明全部阻断） |
-| `build_index.py` | 聚合构建 `dist/`：复制 Vite 前端构建产物 `site/dist/`（含 `index.html`、`assets/`、`CNAME`），构建期生成 `dist/api/v1/index.html` 与 `dist/api/v1/feed/index.html`（相同的聚合索引原始 JSON 数据），并生成 `plugins/<namespace>.json`、`bundles/<bundle_id>.json`、`mirrors.json`、`jsdelivr.json`、`schemas/` |
+| `build_index.py` | 聚合构建 `dist/`：复制 Vite 前端构建产物 `site/dist/`（含 `index.html`、`assets/`、`CNAME`），构建期生成 `dist/api/v1/index.html` 与 `dist/api/v1/feed/index.html`（相同的聚合索引原始 JSON 数据），并生成 `plugins/<namespace>.json`、`bundles/<bundle_id>.json`、`mirrors.json`、`jsdelivr.json`、`probe.txt`、`schemas/` |
 | `preview_site.py` | 本地预览服务：自动执行 Vite 构建并用静态服务器模拟 Pages 路径，支持 `--data live/demo/real`，同步组合包详情快照 |
 | `ai_review.py` | 确定性安全线索汇总 + 可选 OpenAI 兼容接口初审（只读，仅生成报告文本） |
 | `health_check.py` | 检查已发布插件市场聚合索引中 active 插件资产的可达性与 SHA-256 |
@@ -119,6 +119,7 @@ dist/
             ├── bundles/<bundle_id>.json  # 组合包详情
             ├── mirrors.json          # 镜像与探针配置
             ├── jsdelivr.json         # jsDelivr 备用接口镜像与探针配置
+            ├── probe.txt             # 与 config/probe.txt 相同的测速探针
             └── schemas/*.json        # JSON Schema
 ```
 
@@ -149,7 +150,7 @@ python scripts/preview_site.py --skip-frontend-build
 ```
 
 说明：
-- 默认 `--data live` 会把线上当前聚合索引、全部插件详情、`mirrors.json` 与 Schema 快照写入 `.preview/dist/`，前端仍通过同源相对路径请求本地快照，不直接跨域请求生产域名；
+- 默认 `--data live` 会把线上当前聚合索引、全部插件详情、`mirrors.json`、`jsdelivr.json`、`probe.txt`（本地 config）与 Schema 快照写入 `.preview/dist/`，前端仍通过同源相对路径请求本地快照，不直接跨域请求生产域名；
 - 演示数据文件：`scripts/preview_demo_data.json`；
 - `.preview/` 与 `site/node_modules/`、`site/dist/` 已加入 `.gitignore`；
 - 单独调试前端可运行 `cd site && npm run dev`（Vite Dev Server 不提供 `/api/v1/feed/` 数据，联调请使用 `preview_site.py`）。

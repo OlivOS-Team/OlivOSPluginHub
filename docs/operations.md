@@ -127,12 +127,14 @@ Desom-OlivaDice-Plugin 的 `plugin-release.yml`）。
 
 ### 镜像探针 Release
 
-`config/mirrors.json` 的 `probe.github_release_target` 指向本仓库标签为 `probe` 的 Release 资产 `probe.bin`。首次启用镜像测速前，维护者需手动：
+`config/mirrors.json` 的 `probe.github_release_target` 指向本仓库标签为 `probe` 的 Release 资产 `probe.bin`。首次启用镜像测速前（或探针内容更新后），维护者需手动：
 
-1. 创建标签为 `probe` 的 Release；
-2. 将 `config/probe.bin` 上传为资产名 `probe.bin`。
+1. 创建标签为 `probe` 的 Release（若已存在则复用）；
+2. 将 `config/probe.bin` 重新上传并替换资产名 `probe.bin`。
 
-其内容与 `config/probe.txt` 相同（`hello world`），SHA-256 为 `b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9`，与 `mirrors.json` 的 `probe.expected_sha256` 一致（`validate_entry.py` 会校验 `config/probe.txt`、`config/probe.bin` 与该哈希）。
+`config/probe.txt` 与 `config/probe.bin` 内容相同，为 32 KiB（32768 字节）的俄中对照文本（《Новый элемент расселения: на пути к новому городу》俄文摘录及中文译文，附 НЭР 哲学简述；末尾以空格补齐到固定字节数），SHA-256 为 `713fd58301a5836f9247ee80baecb554f844c097f942810591c3722c40d925fc`，与 `mirrors.json`、`jsdelivr.json` 的 `probe.expected_sha256` 一致，`probe.max_bytes` 为 `32768`（`validate_entry.py` 会校验 `config/probe.txt`、`config/probe.bin` 与该哈希；`.gitattributes` 将两个探针标记为 `-text` 以避免换行转换破坏哈希）。
+
+官方源、raw 分支代理与 jsDelivr 分支统一使用同一份 `config/probe.txt` 测速：`build_index.py` / `preview_site.py` 会将其复制到 `api/v1/feed/probe.txt` 供官方源直连测速，`raw` 与 jsDelivr 通过各自分支的 `config/probe.txt` 读取（jsDelivr 分支由 `jsdelivr.json` 的 `url_template` 固定路径）。COS 同步开启时，`api/v1/feed/probe.txt` 也会一并上传。
 
 ## `health-check.yml`
 

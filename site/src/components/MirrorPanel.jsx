@@ -450,7 +450,7 @@ export default function MirrorPanel({ open, onClose }) {
                 const sourceMetric = sourceMetricFor(id);
                 const sourceMetricTitle =
                   id === "official"
-                    ? "官方源接口 mirrors.json"
+                    ? "官方源接口 probe.txt"
                     : id === "raw" && rawFastestMirror
                       ? `最快代理：${rawFastestMirror.name}`
                       : id === "jsdelivr" && autoJsdelivr

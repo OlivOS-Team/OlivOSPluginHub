@@ -10,6 +10,7 @@
 - api/v1/feed/plugins/<ns>.json     按需加载的插件详情
 - api/v1/feed/mirrors.json          公共镜像与探针配置
 - api/v1/feed/jsdelivr.json         jsDelivr 备用接口镜像与探针配置
+- api/v1/feed/probe.txt             与 config/probe.txt 相同的测速探针文件
 - api/v1/feed/schemas/*.json        JSON Schema（供 $schema 引用可访问）
 
 说明：GitHub Pages 为静态托管，不支持服务端 HTTP 重定向，因此 /api/v1/ 与 /api/v1/feed/
@@ -1037,6 +1038,7 @@ def build_index(
         )
     (feed_dir / "mirrors.json").write_text(dumps_pretty(mirrors), encoding="utf-8", newline="\n")
     (feed_dir / "jsdelivr.json").write_text(dumps_pretty(jsdelivr), encoding="utf-8", newline="\n")
+    shutil.copyfile(root / "config" / "probe.txt", feed_dir / "probe.txt")
 
     schemas_out = feed_dir / "schemas"
     schemas_out.mkdir(parents=True, exist_ok=True)

@@ -173,8 +173,11 @@ export function MarketNetworkProvider({ children }) {
       const current = stateRef.current;
       if (current.siteMode !== "mirror" || !current.config) return null;
       const base = current.config.feed_base;
-      const timeoutMs = current.mirrorsDoc?.probe?.timeout_ms || 4000;
-      const key = `${base}|${timeoutMs}`;
+      const mirrorProbe = current.mirrorsDoc?.probe || {};
+      const timeoutMs = mirrorProbe.timeout_ms || 4000;
+      const maxBytes = mirrorProbe.max_bytes || 65536;
+      const expectedSha = mirrorProbe.expected_sha256 || "";
+      const key = `${base}|${timeoutMs}|${maxBytes}|${expectedSha}`;
       if (
         !force &&
         current.officialProbeState === "ready" &&
@@ -187,10 +190,24 @@ export function MarketNetworkProvider({ children }) {
         setPartial({ officialProbeState: "probing", probeError: "" });
         try {
           const normalizedBase = base.endsWith("/") ? base : `${base}/`;
-          const result = await probeResourceUrl(`${normalizedBase}mirrors.json`, {
+          const probeConfig = {
             timeout_ms: timeoutMs,
-            max_bytes: 65536,
-          }, { id: "official", name: "官方源" });
+            max_bytes: maxBytes,
+            expected_sha256: expectedSha,
+          };
+          let result = await probeResourceUrl(
+            `${normalizedBase}probe.txt`,
+            probeConfig,
+            { id: "official", name: "官方源" }
+          );
+          if (!result.ok && result.error === "HTTP 404") {
+            // 兼容尚未发布 feed/probe.txt 的旧版官方站点。
+            result = await probeResourceUrl(
+              `${normalizedBase}mirrors.json`,
+              { timeout_ms: timeoutMs, max_bytes: maxBytes },
+              { id: "official", name: "官方源" }
+            );
+          }
           setPartial({
             officialProbe: result,
             officialProbeState: "ready",
