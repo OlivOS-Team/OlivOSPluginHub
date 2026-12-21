@@ -390,21 +390,54 @@ async function probeUrl(url, probeCfg, { fetchImpl, cryptoImpl, name, id }) {
       } catch (_error) {
         // ignore cancel errors
       }
-      return { id, name, ok: false, rtt_ms: null, error: `HTTP ${response.status}`, tested_at: testedAt };
+      return {
+        id,
+        name,
+        ok: false,
+        rtt_ms: null,
+        speed_bps: null,
+        bytes: 0,
+        error: `HTTP ${response.status}`,
+        tested_at: testedAt,
+      };
     }
     const bytes = await readBoundedBytes(response, probeCfg.max_bytes);
-    const rtt = Math.round((now() - started) * 10) / 10;
-    const sha = await computeSha256Hex(bytes, cryptoImpl);
-    if (probeCfg.expected_sha256 && sha.toLowerCase() !== probeCfg.expected_sha256) {
-      return { id, name, ok: false, rtt_ms: null, error: "SHA-256 mismatch", tested_at: testedAt };
+    const elapsedMs = Math.max(now() - started, 0.001);
+    const rtt = Math.round(elapsedMs * 10) / 10;
+    const speedBps = Math.max(1, Math.round((bytes.byteLength / elapsedMs) * 1000));
+    if (probeCfg.expected_sha256) {
+      const sha = await computeSha256Hex(bytes, cryptoImpl);
+      if (sha.toLowerCase() !== probeCfg.expected_sha256) {
+        return {
+          id,
+          name,
+          ok: false,
+          rtt_ms: null,
+          speed_bps: null,
+          bytes: bytes.byteLength,
+          error: "SHA-256 mismatch",
+          tested_at: testedAt,
+        };
+      }
     }
-    return { id, name, ok: true, rtt_ms: rtt, error: null, tested_at: testedAt };
+    return {
+      id,
+      name,
+      ok: true,
+      rtt_ms: rtt,
+      speed_bps: speedBps,
+      bytes: bytes.byteLength,
+      error: null,
+      tested_at: testedAt,
+    };
   } catch (error) {
     return {
       id,
       name,
       ok: false,
       rtt_ms: null,
+      speed_bps: null,
+      bytes: 0,
       error: probeErrorMessage(error),
       tested_at: testedAt,
     };
@@ -426,6 +459,21 @@ async function mapWithConcurrency(items, limit, worker) {
   });
   await Promise.all(runners);
   return results;
+}
+
+export async function probeResourceUrl(url, config = {}, options = {}) {
+  const probeCfg = {
+    timeout_ms: clampInt(config.timeout_ms, 500, 30000, 4000),
+    max_bytes: clampInt(config.max_bytes, 64, 65536, 65536),
+    expected_sha256:
+      typeof config.expected_sha256 === "string" ? config.expected_sha256.toLowerCase() : "",
+  };
+  return probeUrl(url, probeCfg, {
+    fetchImpl: options.fetchImpl || fetch,
+    cryptoImpl: options.cryptoImpl || (typeof crypto !== "undefined" ? crypto : null),
+    id: options.id || "resource",
+    name: options.name || "resource",
+  });
 }
 
 export async function probeMirrorsDoc(doc, options = {}) {

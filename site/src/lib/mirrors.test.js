@@ -10,6 +10,7 @@ import {
   orderMirrorsByProbeHealth,
   probeJsdelivrDoc,
   probeMirrorsDoc,
+  probeResourceUrl,
   resolveAssetDownload,
   resolveAutoJsdelivrEntry,
   resolveAutoMirrorEntry,
@@ -275,6 +276,8 @@ test("probeMirrorsDoc and probeJsdelivrDoc validate sha256 and rewrite hosts", a
   });
   assert.equal(mirrorsProbes["gh-proxy-com"].ok, true);
   assert.equal(typeof mirrorsProbes["gh-proxy-com"].rtt_ms, "number");
+  assert.equal(typeof mirrorsProbes["gh-proxy-com"].speed_bps, "number");
+  assert.ok(mirrorsProbes["gh-proxy-com"].speed_bps > 0);
   assert.equal(mirrorsProbes["direct"], undefined);
   assert.equal(seen.some((url) => url.startsWith("https://gh-proxy.com/https://raw.githubusercontent.com/")), true);
 
@@ -308,4 +311,13 @@ test("probeMirrorsDoc and probeJsdelivrDoc validate sha256 and rewrite hosts", a
   });
   assert.equal(mismatch.badsha.ok, false);
   assert.equal(mismatch.badsha.error, "SHA-256 mismatch");
+
+  const resource = await probeResourceUrl(
+    "https://example.test/mirrors.json",
+    { timeout_ms: 2000, max_bytes: 4096 },
+    { fetchImpl: async () => responseWithBytes("hello world"), cryptoImpl: null }
+  );
+  assert.equal(resource.ok, true);
+  assert.equal(typeof resource.rtt_ms, "number");
+  assert.ok(resource.speed_bps > 0);
 });

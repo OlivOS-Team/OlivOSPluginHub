@@ -2583,6 +2583,12 @@ a.bundle-member-chip:hover {
   line-height: 1.4;
   vertical-align: middle;
 }
+.mirror-source-side {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
 .mirror-choice small { color: var(--muted); font-size: 11px; line-height: 1.45; word-break: break-all; }
 .mirror-choice.is-active small { color: rgba(255, 255, 255, 0.86); }
 .mirror-choice-row {

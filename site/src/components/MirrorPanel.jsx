@@ -18,14 +18,27 @@ const FEED_SOURCE_DESCRIPTIONS = {
   jsdelivr: "官方的 jsDelivr 备用源",
 };
 
+function formatSpeed(value) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) return "";
+  if (value < 1024) return `${Math.round(value)} B/s`;
+  if (value < 1024 * 1024) return `${(value / 1024).toFixed(1)} KiB/s`;
+  return `${(value / 1024 / 1024).toFixed(2)} MiB/s`;
+}
+
+function probeMetricsText(probe) {
+  if (!probe || !probe.ok) return "";
+  const parts = [];
+  if (typeof probe.rtt_ms === "number") parts.push(`${probe.rtt_ms} ms`);
+  const speed = formatSpeed(probe.speed_bps);
+  if (speed) parts.push(speed);
+  return parts.join(" · ");
+}
+
 function probeStatusText(probe, probeState, enabled = true, direct = false) {
   if (enabled === false) return { text: "已禁用", className: "is-pending" };
   if (direct) return { text: "直连（不参与测速）", className: "is-pending" };
   if (probe && probe.ok) {
-    return {
-      text: typeof probe.rtt_ms === "number" ? `${probe.rtt_ms} ms` : "可用",
-      className: "is-ok",
-    };
+    return { text: probeMetricsText(probe) || "可用", className: "is-ok" };
   }
   if (probe && !probe.ok) {
     return { text: `失败：${probe.error || "未知错误"}`, className: "is-fail" };
@@ -48,8 +61,8 @@ function BoardSelectionSummary({ selectable, selection, autoTarget, probe }) {
     return <>{`当前选择：${chosen ? chosen.name : selection}`}</>;
   }
   if (autoTarget) {
-    const rtt = probe && probe.ok && typeof probe.rtt_ms === "number" ? ` · ${probe.rtt_ms} ms` : "";
-    return <>{`自动选择：${autoTarget.name}${rtt}`}</>;
+    const metrics = probeMetricsText(probe);
+    return <>{`自动选择：${autoTarget.name}${metrics ? ` · ${metrics}` : ""}`}</>;
   }
   return <>暂无可用项</>;
 }
@@ -165,6 +178,9 @@ export default function MirrorPanel({ open, onClose }) {
     jsdelivrMeta,
     mirrorsProbes,
     jsdelivrProbes,
+    officialProbe,
+    officialProbeState,
+    officialProbedAt,
     mirrorsProbeState,
     jsdelivrProbeState,
     mirrorsProbedAt,
@@ -260,6 +276,27 @@ export default function MirrorPanel({ open, onClose }) {
   const autoJsdelivr = resolveAutoJsdelivrEntry(jsdelivrDoc, jsdelivrProbes);
   const autoMirrorProbe = autoMirror ? mirrorsProbes?.[autoMirror.id] : null;
   const autoJsdelivrProbe = autoJsdelivr ? jsdelivrProbes?.[autoJsdelivr.id] : null;
+  const rawFastestMirror = resolveAutoMirrorEntry(mirrorsDoc, mirrorsProbes, {
+    targetHost: "raw.githubusercontent.com",
+  });
+  const rawFastestProbe = rawFastestMirror ? mirrorsProbes?.[rawFastestMirror.id] : null;
+  const sourceMetricFor = (id) => {
+    const toMetric = (probe, probing) => {
+      if (probing && !(probe && probe.ok)) return { text: "测速中…", className: "is-pending" };
+      const text = probeMetricsText(probe);
+      return text ? { text, className: "is-ok" } : null;
+    };
+    if (id === "official") {
+      return toMetric(officialProbe, officialProbeState === "probing");
+    }
+    if (id === "raw") {
+      return toMetric(rawFastestProbe, mirrorsProbeState === "probing");
+    }
+    if (id === "jsdelivr") {
+      return toMetric(autoJsdelivrProbe, jsdelivrProbeState === "probing");
+    }
+    return null;
+  };
 
   const mirrorOptions = mirrors.map((mirror) => ({
     id: mirror.id,
@@ -280,8 +317,31 @@ export default function MirrorPanel({ open, onClose }) {
     probe: jsdelivrProbes?.[mirror.id] || null,
   }));
 
-  const probing = mirrorsProbeState === "probing" || jsdelivrProbeState === "probing";
-  const canProbe = Boolean(activeSource && activeSource.id !== "official") || probing;
+  const probing =
+    officialProbeState === "probing" ||
+    mirrorsProbeState === "probing" ||
+    jsdelivrProbeState === "probing";
+  const canProbe =
+    probing ||
+    feedSourcePreference === "auto" ||
+    Boolean(activeSource && activeSource.id !== "official");
+  const rawHealthy = Object.values(mirrorsProbes || {}).some((probe) => probe && probe.ok);
+  const jsdelivrHealthy = Object.values(jsdelivrProbes || {}).some(
+    (probe) => probe && probe.ok
+  );
+  const autoDecidedSourceId =
+    preference === "auto" && activeSource?.id
+      ? activeSource.id
+      : officialProbe?.ok
+        ? "official"
+        : rawHealthy || activeSource?.id === "raw"
+          ? "raw"
+          : jsdelivrHealthy || activeSource?.id === "jsdelivr"
+            ? "jsdelivr"
+            : "";
+  const autoDecidedLabel = autoDecidedSourceId
+    ? FEED_SOURCE_LABELS[autoDecidedSourceId] || autoDecidedSourceId
+    : "";
 
   const statusSourceId = activeSource?.id || pendingSourceId || "";
   const isTesting = status === "loading" || probing;
@@ -386,6 +446,16 @@ export default function MirrorPanel({ open, onClose }) {
                 const detail = FEED_SOURCE_DESCRIPTIONS[id];
                 const isConnected = activeSource?.id === id;
                 const isAutoSelectedTarget = isConnected && preference === "auto";
+                const isAutoRow = id === "auto";
+                const sourceMetric = sourceMetricFor(id);
+                const sourceMetricTitle =
+                  id === "official"
+                    ? "官方源接口 mirrors.json"
+                    : id === "raw" && rawFastestMirror
+                      ? `最快代理：${rawFastestMirror.name}`
+                      : id === "jsdelivr" && autoJsdelivr
+                        ? `最快 jsDelivr 域名：${autoJsdelivr.name}`
+                        : undefined;
                 return (
                   <button
                     key={id}
@@ -398,11 +468,28 @@ export default function MirrorPanel({ open, onClose }) {
                   >
                     <span className="mirror-choice-row">
                       <strong>{FEED_SOURCE_LABELS[id]}</strong>
-                      {isConnected ? (
-                        <span>
-                          <span className="mirror-auto-badge">
-                            {isAutoSelectedTarget ? "自动选择" : "当前连接"}
-                          </span>
+                      {isAutoRow || isAutoSelectedTarget || sourceMetric ? (
+                        <span className="mirror-source-side">
+                          {isAutoRow ? (
+                            <span
+                              className={`mirror-status ${
+                                preference === "auto" ? "is-ok" : "is-pending"
+                              }`}
+                            >
+                              {autoDecidedLabel ? `→ ${autoDecidedLabel}` : "测速中…"}
+                            </span>
+                          ) : null}
+                          {isAutoSelectedTarget ? (
+                            <span className="mirror-auto-badge">自动选择</span>
+                          ) : null}
+                          {!isAutoRow && sourceMetric ? (
+                            <span
+                              className={`mirror-status ${sourceMetric.className}`}
+                              title={sourceMetricTitle}
+                            >
+                              {sourceMetric.text}
+                            </span>
+                          ) : null}
                         </span>
                       ) : null}
                     </span>

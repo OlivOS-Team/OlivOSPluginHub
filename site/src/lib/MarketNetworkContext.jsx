@@ -8,6 +8,7 @@ import {
   normalizeMirrorsConfig,
   probeJsdelivrDoc,
   probeMirrorsDoc,
+  probeResourceUrl,
   resolveAssetDownload,
 } from "./mirrors.js";
 import {
@@ -141,6 +142,10 @@ function createInitialState() {
     jsdelivrProbeState: "idle",
     jsdelivrProbedKey: "",
     jsdelivrProbedAt: "",
+    officialProbe: null,
+    officialProbeState: "idle",
+    officialProbedKey: "",
+    officialProbedAt: "",
     probeError: "",
     feedSourcePreference: "auto",
     mirrorSelection: "auto",
@@ -154,6 +159,7 @@ export function MarketNetworkProvider({ children }) {
   const initializedRef = useRef(false);
   const mirrorsProbePromiseRef = useRef(null);
   const jsdelivrProbePromiseRef = useRef(null);
+  const officialProbePromiseRef = useRef(null);
 
   const setPartial = useCallback((patch) => {
     const previous = stateRef.current;
@@ -161,6 +167,56 @@ export function MarketNetworkProvider({ children }) {
     stateRef.current = next;
     setState(next);
   }, []);
+
+  const ensureOfficialProbed = useCallback(
+    async (force = false) => {
+      const current = stateRef.current;
+      if (current.siteMode !== "mirror" || !current.config) return null;
+      const base = current.config.feed_base;
+      const timeoutMs = current.mirrorsDoc?.probe?.timeout_ms || 4000;
+      const key = `${base}|${timeoutMs}`;
+      if (
+        !force &&
+        current.officialProbeState === "ready" &&
+        current.officialProbedKey === key
+      ) {
+        return current.officialProbe;
+      }
+      if (!force && officialProbePromiseRef.current) return officialProbePromiseRef.current;
+      const promise = (async () => {
+        setPartial({ officialProbeState: "probing", probeError: "" });
+        try {
+          const normalizedBase = base.endsWith("/") ? base : `${base}/`;
+          const result = await probeResourceUrl(`${normalizedBase}mirrors.json`, {
+            timeout_ms: timeoutMs,
+            max_bytes: 65536,
+          }, { id: "official", name: "官方源" });
+          setPartial({
+            officialProbe: result,
+            officialProbeState: "ready",
+            officialProbedKey: key,
+            officialProbedAt: new Date().toISOString(),
+          });
+          return result;
+        } catch (error) {
+          setPartial({
+            officialProbeState: "error",
+            probeError: error && error.message ? error.message : "官方源测速失败",
+          });
+          return null;
+        }
+      })();
+      officialProbePromiseRef.current = promise;
+      try {
+        return await promise;
+      } finally {
+        if (officialProbePromiseRef.current === promise) {
+          officialProbePromiseRef.current = null;
+        }
+      }
+    },
+    [setPartial]
+  );
 
   const ensureMirrorsProbed = useCallback(
     async (force = false) => {
@@ -269,14 +325,18 @@ export function MarketNetworkProvider({ children }) {
       if (current.siteMode !== "mirror") return;
       const sourceId = current.activeSource?.id;
       if (!sourceId || sourceId === "official") return;
-      if (sourceId === "raw" || sourceId === "jsdelivr") {
+      if (sourceId === "raw") {
         await ensureMirrorsProbed(force);
-      }
-      if (sourceId === "jsdelivr") {
+        await ensureOfficialProbed(force);
+      } else if (sourceId === "jsdelivr") {
         await ensureJsdelivrProbed(force);
+        await ensureMirrorsProbed(force);
+        await ensureOfficialProbed(force);
+      } else if (sourceId === "official") {
+        await ensureOfficialProbed(force);
       }
     },
-    [ensureJsdelivrProbed, ensureMirrorsProbed]
+    [ensureJsdelivrProbed, ensureMirrorsProbed, ensureOfficialProbed]
   );
 
   const refreshConfigDocs = useCallback(
@@ -443,10 +503,13 @@ export function MarketNetworkProvider({ children }) {
       const order = sourceOrderForPreference(preference);
       let result = null;
       let lastError = null;
+      void ensureOfficialProbed(false);
       for (const sourceId of order) {
         try {
           setPartial({ pendingSourceId: sourceId });
-          if (sourceId === "raw") {
+          if (sourceId === "official") {
+            await ensureOfficialProbed(false);
+          } else if (sourceId === "raw") {
             await ensureMirrorsProbed(false);
           } else if (sourceId === "jsdelivr") {
             await ensureJsdelivrProbed(false);
@@ -514,7 +577,7 @@ export function MarketNetworkProvider({ children }) {
         });
       }
     },
-    [ensureJsdelivrProbed, ensureMirrorsProbed, refreshConfigDocs, setPartial]
+    [ensureJsdelivrProbed, ensureMirrorsProbed, ensureOfficialProbed, refreshConfigDocs, setPartial]
   );
 
   useEffect(() => {
@@ -596,7 +659,49 @@ export function MarketNetworkProvider({ children }) {
   );
 
   const reloadCatalog = useCallback(() => loadCatalog(), [loadCatalog]);
-  const probeAll = useCallback(() => probeRelevantLayers(true), [probeRelevantLayers]);
+  const probeAll = useCallback(async () => {
+    const current = stateRef.current;
+    if (current.siteMode !== "mirror") return;
+    const preference = current.feedSourcePreference;
+    const autoSource = preference === "auto";
+    const jsdelivrFirst =
+      preference === "jsdelivr" || current.activeSource?.id === "jsdelivr";
+    if (autoSource) {
+      setPartial({
+        officialProbe: null,
+        officialProbeState: "idle",
+        officialProbedKey: "",
+        officialProbedAt: "",
+        mirrorsProbes: {},
+        mirrorsProbeState: "idle",
+        mirrorsProbedKey: "",
+        mirrorsProbedAt: "",
+        jsdelivrProbes: {},
+        jsdelivrProbeState: "idle",
+        jsdelivrProbedKey: "",
+        jsdelivrProbedAt: "",
+        probeError: "",
+      });
+    }
+    if (jsdelivrFirst) {
+      await ensureJsdelivrProbed(true);
+      await ensureMirrorsProbed(true);
+      await ensureOfficialProbed(true);
+    } else {
+      await ensureOfficialProbed(true);
+      await ensureMirrorsProbed(true);
+      await ensureJsdelivrProbed(true);
+    }
+    if (autoSource) {
+      await loadCatalog("auto");
+    }
+  }, [
+    ensureJsdelivrProbed,
+    ensureMirrorsProbed,
+    ensureOfficialProbed,
+    loadCatalog,
+    setPartial,
+  ]);
   const refreshLists = useCallback(() => {
     const current = stateRef.current;
     if (current.siteMode !== "mirror") return Promise.resolve();
@@ -697,7 +802,10 @@ export function MarketNetworkProvider({ children }) {
     apiUrl,
     activeSourceId: state.activeSource ? state.activeSource.id : "",
     sourceDescriptors,
-    probing: state.mirrorsProbeState === "probing" || state.jsdelivrProbeState === "probing",
+    probing:
+      state.officialProbeState === "probing" ||
+      state.mirrorsProbeState === "probing" ||
+      state.jsdelivrProbeState === "probing",
     reloadCatalog,
     setFeedSourcePreference,
     setMirrorSelection,
