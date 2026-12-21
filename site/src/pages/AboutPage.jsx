@@ -44,6 +44,17 @@ export default function AboutPage({ index, cursorGlowEnabled, onToggleCursorGlow
         <p className="detail-description about-text">
           OlivOS 插件市场是由 OlivOS 团队提供的官方插件更新服务，提供浏览、搜索、筛选与配套接口功能。
         </p>
+        <p className="detail-description about-text">
+          官方唯一指定站点地址为{" "}
+          <a href="https://plugin.olivos.run/" target="_blank" rel="noopener noreferrer">
+            plugin.olivos.run
+          </a>{" "}
+          和备用站{" "}
+          <a href="https://plugins.olivos.run/" target="_blank" rel="noopener noreferrer">
+            plugins.olivos.run
+          </a>
+          ，其它均为第三方部署。
+        </p>
         <ul className="info-list about-info-list">
           <li>数据源：OlivOS 官方插件源（OlivOSPluginHub）</li>
           <li>维护者：OlivOS-Team / OlivOSPluginHubAdmin</li>
