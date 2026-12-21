@@ -7,6 +7,7 @@ import {
   formatBytes,
   formatDate,
   formatDateTime,
+  resolveLatestStableDownload,
   safeUrl,
   shortHash,
 } from "../lib/feed.js";
@@ -151,6 +152,15 @@ export default function DetailPage({ index, namespace, backHash }) {
     [plugin.links.forum, "论坛"],
   ].filter(([url]) => safeUrl(url));
 
+  const stableDownload = resolveLatestStableDownload(plugin, resolveDownloadAsset);
+  const stableMirror = stableDownload && stableDownload.mirror;
+  const stableMirrorLine =
+    stableMirror && stableMirror.mirrorName
+      ? ` · 线路：${stableMirror.mirrorName}${
+          typeof stableMirror.rttMs === "number" ? `（${Math.round(stableMirror.rttMs)}ms）` : ""
+        }`
+      : "";
+
   const relatedBundles = (index.bundles || []).filter((bundle) =>
     (bundle.plugins || []).some((ref) => ref.namespace === plugin.namespace)
   );
@@ -200,6 +210,36 @@ export default function DetailPage({ index, namespace, backHash }) {
                 {label}
               </ExternalLink>
             ))}
+          </div>
+        ) : null}
+        {stableDownload ? (
+          <div className="detail-download-row">
+            <a
+              className="btn btn-sm btn-primary card-download-btn detail-main-download-btn"
+              href={stableDownload.url}
+              download={stableDownload.filename || undefined}
+              title={`下载稳定版 v${stableDownload.version || "?"}${
+                stableDownload.svn !== null ? `(${stableDownload.svn})` : ""
+              }${stableMirrorLine}`}
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              下载最新稳定版
+            </a>
           </div>
         ) : null}
       </section>
@@ -399,9 +439,32 @@ export default function DetailPage({ index, namespace, backHash }) {
                         <span className="muted">{formatDate(version.published_at)}</span>
                       ) : null}
                       {assetUrl ? (
-                        <ExternalLink href={assetUrl} title={assetTitle}>
-                          Release 资产
-                        </ExternalLink>
+                        <a
+                          className="btn btn-sm btn-primary card-download-btn version-download-btn"
+                          href={assetUrl}
+                          download={(version.asset && version.asset.filename) || undefined}
+                          title={`下载 v${version.version || version.tag || "?"}(${
+                            version.svn !== undefined && version.svn !== null ? version.svn : "?"
+                          })${assetTitle ? ` · ${assetTitle}` : ""}`}
+                        >
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M12 3v12" />
+                            <path d="m7 10 5 5 5-5" />
+                            <path d="M5 21h14" />
+                          </svg>
+                          下载
+                        </a>
                       ) : null}
                     </div>
                     {version.changelog ? (
@@ -451,7 +514,7 @@ export default function DetailPage({ index, namespace, backHash }) {
                   className="btn btn-sm"
                   title={latestAssetTitle}
                 >
-                  打开 Release 资产
+                  下载 Release 资产
                 </ExternalLink>
               </li>
             );

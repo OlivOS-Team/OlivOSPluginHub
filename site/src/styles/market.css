@@ -1561,6 +1561,17 @@ input[type="search"]:focus-visible, input[type="text"]:focus-visible, select:foc
 .version-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
 .version-head strong { font-family: var(--font-mono); color: var(--brand); }
 .version-head .muted { font-size: 12px; font-family: var(--font-mono); }
+.detail-download-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+.detail-card a.btn-primary { color: var(--on-accent); }
+.detail-card a.btn-primary:hover { color: var(--on-accent); }
+.version-download-btn {
+  margin-left: auto;
+  white-space: nowrap;
+}
 .version-changelog { margin: 6px 0 0; white-space: pre-wrap; font-size: 13px; color: var(--muted); }
 
 .screenshot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
