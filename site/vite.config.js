@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
@@ -9,8 +10,46 @@ const readConfig = (relativePath) =>
 const mirrorsConfig = readConfig("../config/mirrors.json");
 const jsdelivrConfig = readConfig("../config/jsdelivr.json");
 
+const SW_TEMPLATE_PATH = fileURLToPath(new URL("./pwa/sw.js", import.meta.url));
+const PUBLIC_PRECACHE_PATHS = [
+  "./manifest.json",
+  "./favicon.png",
+  "./apple-touch-icon.png",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-maskable-512.png",
+];
+
+function pwaServiceWorker() {
+  return {
+    name: "olivos-pwa-service-worker",
+    apply: "build",
+    generateBundle(_options, bundle) {
+      const template = readFileSync(SW_TEMPLATE_PATH, "utf8");
+      const bundleUrls = Object.keys(bundle)
+        .filter((fileName) => fileName !== "index.html" && fileName !== "sw.js")
+        .sort()
+        .map((fileName) => `./${fileName}`);
+      const precacheUrls = ["./index.html", ...bundleUrls, ...PUBLIC_PRECACHE_PATHS];
+      const version = createHash("sha256")
+        .update(JSON.stringify(precacheUrls))
+        .update(template)
+        .digest("hex")
+        .slice(0, 12);
+      const source = template
+        .replace("__SW_VERSION__", version)
+        .replace("__SW_PRECACHE_URLS__", JSON.stringify(precacheUrls));
+      this.emitFile({
+        type: "asset",
+        fileName: "sw.js",
+        source,
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), pwaServiceWorker()],
   base: "./",
   define: {
     __OLIVOS_DEFAULT_MIRRORS__: JSON.stringify(mirrorsConfig),
