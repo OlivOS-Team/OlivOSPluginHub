@@ -4,7 +4,7 @@
 
 本仓库只负责**市场源端**（条目审核、索引聚合与发布）；插件市场的客户端展示、下载与安装由 OlivOS 主仓库实现。
 
-本仓库配套的插件市场站点发布在 [OlivOS 插件市场 (plugin.olivos.run)](https://plugin.olivos.run/) 和 面向大陆用户的备用站 [OlivOS 插件市场 (plugins.olivos.run)](https://plugins.olivos.run/) ，其它域名的站点均为第三方搭建。
+本仓库配套的插件市场站点发布在 [OlivOS 插件市场 (plugin.olivos.run)](https://plugin.olivos.run/) 和 面向中国大陆地区用户的备用站 [OlivOS 插件市场 (plugins.olivos.run)](https://plugins.olivos.run/) ，其它域名的站点均为第三方搭建。
 
 ## 提交流程总览
 
