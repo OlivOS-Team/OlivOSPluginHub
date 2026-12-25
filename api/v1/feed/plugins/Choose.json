@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "Choose",
+  "name": "Choose",
+  "author": "Dogbird",
+  "summary": "【娱乐插件】Choose!",
+  "description": "【娱乐插件】Choose!\n\n原论坛发布帖：https://forum.olivos.run/d/316（作者：Darksea）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "随机选择",
+    "互动",
+    "娱乐"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/316",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/316"
+  },
+  "maintainers": [
+    {
+      "name": "Darksea"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 3,
+    "tag": "Choose-v0",
+    "min_olivos_svn": 95,
+    "asset": {
+      "filename": "Choose.opk",
+      "size": 1042,
+      "sha256": "dda37e6b1a7baeedaaac71e60d5caa73ca21428b887a4a64b234fb3cc29d2fda",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/Choose-v0/Choose.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:48:54Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:19:41Z",
+    "compatible_svn": 95
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 3,
+      "tag": "Choose-v0",
+      "min_olivos_svn": 95,
+      "asset": {
+        "filename": "Choose.opk",
+        "size": 1042,
+        "sha256": "dda37e6b1a7baeedaaac71e60d5caa73ca21428b887a4a64b234fb3cc29d2fda",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/Choose-v0/Choose.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:19:41Z",
+      "compatible_svn": 95,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #316）"
+    }
+  ]
+}

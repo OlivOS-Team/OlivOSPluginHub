@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaDiceDH",
+  "name": "OlivaDice匕首之心插件",
+  "author": "Desom-fu",
+  "summary": "这里是OlivaDice的匕首之心模块，实现了匕首之心规则的功能。",
+  "description": "详情请查看论坛发布链接：https://forum.olivos.run/d/871-daggerheart",
+  "category": "trpg",
+  "tags": [
+    "olivadice",
+    "trpg",
+    "规则插件",
+    "匕首之心"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "docs": "https://forum.olivos.run/d/871-daggerheart",
+    "issues": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/issues",
+    "forum": "https://forum.olivos.run/d/871-daggerheart"
+  },
+  "maintainers": [
+    {
+      "name": "Desom-fu",
+      "github": "Desom-fu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.9",
+    "svn": 9,
+    "tag": "OlivaDiceDH-v1.0.9-svn9",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "OlivaDiceDH.opk",
+      "size": 35675,
+      "sha256": "6cb651ec351143c7410dff94eb5557db10982084cdeb3f0d36d1c12f9f8c8e0c",
+      "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/OlivaDiceDH-v1.0.9-svn9/OlivaDiceDH.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "optional_plugins": [
+        {
+          "namespace": "OlivaDiceNativeGUI"
+        }
+      ],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:13Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 20020,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-17T02:54:25Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.9",
+      "svn": 9,
+      "tag": "OlivaDiceDH-v1.0.9-svn9",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceDH.opk",
+        "size": 35675,
+        "sha256": "6cb651ec351143c7410dff94eb5557db10982084cdeb3f0d36d1c12f9f8c8e0c",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/OlivaDiceDH-v1.0.9-svn9/OlivaDiceDH.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-17T02:54:25Z",
+      "compatible_svn": 190,
+      "changelog": "## 匕首之心模块 v1.0.9（svn 9）\n\n这里是OlivaDice的匕首之心模块，实现了匕首之心规则的功能。\n\n- 详细介绍：详情请查看论坛发布链接：https://forum.olivos.run/d/871-daggerheart\n- 标签：olivadice、trpg、规则插件、匕首之心\n- Namespace：`OlivaDiceDH`\n- 插件目录：`实用/OlivaDiceDH`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/871-daggerheart\n"
+    }
+  ]
+}

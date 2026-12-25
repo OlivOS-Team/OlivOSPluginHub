@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "namespace": "LiarBar",
+  "name": "骗子酒馆",
+  "author": "Desom-fu",
+  "summary": "LiarBar骗子酒馆插件",
+  "description": "详情请查看论坛发布链接：https://forum.olivos.run/d/881-liars-bar",
+  "category": "entertainment",
+  "tags": [
+    "olivos",
+    "小游戏",
+    "纸牌",
+    "娱乐"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "docs": "https://forum.olivos.run/d/881-liars-bar",
+    "issues": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/issues",
+    "forum": "https://forum.olivos.run/d/881-liars-bar"
+  },
+  "maintainers": [
+    {
+      "name": "Desom-fu",
+      "github": "Desom-fu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.3",
+    "svn": 4,
+    "tag": "LiarBar-v1.0.3-svn4",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "LiarBar.opk",
+      "size": 31279,
+      "sha256": "f9dc217def0918effe2923b2e2e68c485e2cfdafa2c416cd424807e800992191",
+      "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/LiarBar-v1.0.3-svn4/LiarBar.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "optional_plugins": [
+        {
+          "namespace": "OlivaDiceNativeGUI"
+        }
+      ],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:08Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 21000,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-17T02:55:38Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.3",
+      "svn": 4,
+      "tag": "LiarBar-v1.0.3-svn4",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "LiarBar.opk",
+        "size": 31279,
+        "sha256": "f9dc217def0918effe2923b2e2e68c485e2cfdafa2c416cd424807e800992191",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/LiarBar-v1.0.3-svn4/LiarBar.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-17T02:55:38Z",
+      "compatible_svn": 190,
+      "changelog": "## 骗子酒馆 v1.0.3（svn 4）\n\nLiarBar骗子酒馆插件\n\n- 详细介绍：详情请查看论坛发布链接：https://forum.olivos.run/d/881-liars-bar\n- 标签：olivos、小游戏、纸牌、娱乐\n- Namespace：`LiarBar`\n- 插件目录：`娱乐/LiarBar`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/881-liars-bar\n"
+    }
+  ]
+}

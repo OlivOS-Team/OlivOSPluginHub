@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "namespace": "zhaiChanceCustomEdit",
+  "name": "宅爷_程心自定义修改插件",
+  "author": "宅爷",
+  "summary": "远程修改程心自定义（OlivOS 插件）",
+  "description": "远程修改程心自定义（OlivOS 插件）\n\n原论坛发布帖：https://forum.olivos.run/d/423（作者：zhaijifu67）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "自定义回复",
+    "程心",
+    "管理",
+    "实用工具"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/423",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/423"
+  },
+  "maintainers": [
+    {
+      "name": "zhaijifu67"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.0",
+    "svn": 1,
+    "tag": "zhaiChanceCustomEdit-v1.0.0",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "zhaiChanceCustomEdit.opk",
+      "size": 4053,
+      "sha256": "28ae7ba83ffea68fd5368ab5730338aac9dafd109f7b8e009438e644b5e2154f",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/zhaiChanceCustomEdit-v1.0.0/zhaiChanceCustomEdit.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "ChanceCustom"
+        }
+      ],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:33Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:38:51Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.0",
+      "svn": 1,
+      "tag": "zhaiChanceCustomEdit-v1.0.0",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "zhaiChanceCustomEdit.opk",
+        "size": 4053,
+        "sha256": "28ae7ba83ffea68fd5368ab5730338aac9dafd109f7b8e009438e644b5e2154f",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/zhaiChanceCustomEdit-v1.0.0/zhaiChanceCustomEdit.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:38:51Z",
+      "compatible_svn": 190,
+      "changelog": "原论坛版本 v1.0.0 归档（论坛帖 #423）"
+    }
+  ]
+}

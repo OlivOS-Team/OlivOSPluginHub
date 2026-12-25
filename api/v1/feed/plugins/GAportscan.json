@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "GAportscan",
+  "name": "端口扫描插件",
+  "author": "妙法莲华白兰菩萨",
+  "summary": "端口扫描插件（OlivOS 插件）",
+  "description": "端口扫描插件（OlivOS 插件）\n\n原论坛发布帖：https://forum.olivos.run/d/862（作者：妙法莲华白兰菩萨）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "admin",
+  "tags": [
+    "端口扫描",
+    "网络",
+    "工具"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/862",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/862"
+  },
+  "maintainers": [
+    {
+      "name": "Poothser"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "GAportscan-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "GAportscan.opk",
+      "size": 3300,
+      "sha256": "25b2125b87f9add2809a97daebfa3898b2f2e6a2dc45c0d8895ae3ee83058eab",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GAportscan-v0/GAportscan.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:01Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 10000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "default"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:25:14Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "GAportscan-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "GAportscan.opk",
+        "size": 3300,
+        "sha256": "25b2125b87f9add2809a97daebfa3898b2f2e6a2dc45c0d8895ae3ee83058eab",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GAportscan-v0/GAportscan.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:25:14Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #862）"
+    }
+  ]
+}

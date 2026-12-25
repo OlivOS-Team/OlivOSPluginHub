@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "namespace": "rk",
+  "name": "rk",
+  "author": "雪落夕汐",
+  "summary": "Arknights泰拉TRPG检定&先攻&人物作成",
+  "description": "Arknights泰拉TRPG检定&先攻&人物作成\n\n原论坛发布帖：https://forum.olivos.run/d/510（作者：snoweven）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "trpg",
+  "tags": [
+    "明日方舟",
+    "跑团",
+    "检定"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/510",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/510"
+  },
+  "maintainers": [
+    {
+      "name": "snoweven"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "rk-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "rk.opk",
+      "size": 6596,
+      "sha256": "fad38119d192ceefa651d1835da7ccd91246c94833721f12fafa643396815cf7",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/rk-v0/rk.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:30Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 1,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:32:16Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "rk-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "rk.opk",
+        "size": 6596,
+        "sha256": "fad38119d192ceefa651d1835da7ccd91246c94833721f12fafa643396815cf7",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/rk-v0/rk.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:32:16Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #510）"
+    }
+  ]
+}

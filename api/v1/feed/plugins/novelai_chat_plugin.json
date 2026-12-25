@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "novelai_chat_plugin",
+  "name": "NovelAI图片插件",
+  "author": "Codex",
+  "summary": "调用 NovelAI 官方接口生成图片的 QQ 插件，支持标签查询与群聊安全控制。",
+  "description": "调用 NovelAI 官方接口生成图片的 QQ 插件，支持标签查询与群聊安全控制。\n\n原论坛发布帖：https://forum.olivos.run/d/899（作者：盛世泪痕）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "ai绘画",
+    "novelai",
+    "图片生成"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/899",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/899"
+  },
+  "maintainers": [
+    {
+      "name": "shengshileihen2"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "2.2.0",
+    "svn": 1,
+    "tag": "novelai_chat_plugin-v2.2.0",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "novelai_chat_plugin.opk",
+      "size": 47701,
+      "sha256": "170f2e2aaf778487ae6110524cef9612022de5bb3ece49fd8d3e03be5ad54325",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/novelai_chat_plugin-v2.2.0/novelai_chat_plugin.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:10Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 1,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:29:33Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "2.2.0",
+      "svn": 1,
+      "tag": "novelai_chat_plugin-v2.2.0",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "novelai_chat_plugin.opk",
+        "size": 47701,
+        "sha256": "170f2e2aaf778487ae6110524cef9612022de5bb3ece49fd8d3e03be5ad54325",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/novelai_chat_plugin-v2.2.0/novelai_chat_plugin.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:29:33Z",
+      "compatible_svn": 190,
+      "changelog": "原论坛版本 v2.2.0 归档（论坛帖 #899）"
+    }
+  ]
+}

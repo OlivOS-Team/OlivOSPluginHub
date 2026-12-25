@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "CrazyKFC",
+  "name": "疯狂星期四",
+  "author": "MICRSKY-Lirvis",
+  "summary": "[半成品·等一个奇迹] 疯狂星期四文案推送",
+  "description": "[半成品·等一个奇迹] 疯狂星期四文案推送\n\n原论坛发布帖：https://forum.olivos.run/d/189（作者：Lirvis）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "疯狂星期四",
+    "文案",
+    "推送"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/189",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/189"
+  },
+  "maintainers": [
+    {
+      "name": "Lirvis"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1",
+    "svn": 1,
+    "tag": "CrazyKFC-v1",
+    "min_olivos_svn": 101,
+    "asset": {
+      "filename": "CrazyKFC.opk",
+      "size": 1902,
+      "sha256": "f5801e0312f45ac3195d8c9b0e5b69b456c551e149657b40a9ef38803ac26b82",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/CrazyKFC-v1/CrazyKFC.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:48:55Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:20:14Z",
+    "compatible_svn": 101
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1",
+      "svn": 1,
+      "tag": "CrazyKFC-v1",
+      "min_olivos_svn": 101,
+      "asset": {
+        "filename": "CrazyKFC.opk",
+        "size": 1902,
+        "sha256": "f5801e0312f45ac3195d8c9b0e5b69b456c551e149657b40a9ef38803ac26b82",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/CrazyKFC-v1/CrazyKFC.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:20:14Z",
+      "compatible_svn": 101,
+      "changelog": "原论坛版本 v1 归档（论坛帖 #189）"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "namespace": "messageRecall",
+  "name": "撤回消息插件",
+  "author": "Desom-fu",
+  "summary": "群聊通过回复并@机器人撤回，单聊通过回复撤回，支持撤回和recall",
+  "description": "详情请查看论坛发布链接：https://forum.olivos.run/d/860",
+  "category": "utility",
+  "tags": [
+    "olivos",
+    "撤回",
+    "群管理",
+    "实用工具"
+  ],
+  "license": "MIT",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "docs": "https://forum.olivos.run/d/860",
+    "issues": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/issues",
+    "forum": "https://forum.olivos.run/d/860"
+  },
+  "maintainers": [
+    {
+      "name": "Desom-fu",
+      "github": "Desom-fu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.2.3",
+    "svn": 6,
+    "tag": "messageRecall-v1.2.3-svn6",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "messageRecall.opk",
+      "size": 3330,
+      "sha256": "893ece631c14a2dede84199740143ce6a31b7ba5ac9aba190228648235b822dd",
+      "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/messageRecall-v1.2.3-svn6/messageRecall.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:09Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 29999,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-17T02:54:45Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.2.3",
+      "svn": 6,
+      "tag": "messageRecall-v1.2.3-svn6",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "messageRecall.opk",
+        "size": 3330,
+        "sha256": "893ece631c14a2dede84199740143ce6a31b7ba5ac9aba190228648235b822dd",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/messageRecall-v1.2.3-svn6/messageRecall.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-17T02:54:45Z",
+      "compatible_svn": 190,
+      "changelog": "## 撤回消息插件 v1.2.3（svn 6）\n\n群聊通过回复并@机器人撤回，单聊通过回复撤回，支持撤回和recall\n\n- 详细介绍：详情请查看论坛发布链接：https://forum.olivos.run/d/860\n- 标签：olivos、撤回、群管理、实用工具\n- Namespace：`messageRecall`\n- 插件目录：`实用/messageRecall`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/860\n"
+    }
+  ]
+}

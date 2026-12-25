@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "Reply",
+  "name": "Reply文艺复兴",
+  "author": "Dr.Amber",
+  "summary": "Reply插件（OlivOS 插件）",
+  "description": "Reply插件（OlivOS 插件）\n\n原论坛发布帖：https://forum.olivos.run/d/40（作者：AmberKeter）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "自动回复",
+    "正则",
+    "群聊",
+    "实用工具"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/40",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/40"
+  },
+  "maintainers": [
+    {
+      "name": "AmberKeter"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 3,
+    "tag": "Reply-v0",
+    "min_olivos_svn": 95,
+    "asset": {
+      "filename": "Reply.opk",
+      "size": 4319,
+      "sha256": "52298fcce6f039fb19883b45fa7e038f8946d7671dc723a90008934c7981d468",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/Reply-v0/Reply.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:29Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:31:56Z",
+    "compatible_svn": 95
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 3,
+      "tag": "Reply-v0",
+      "min_olivos_svn": 95,
+      "asset": {
+        "filename": "Reply.opk",
+        "size": 4319,
+        "sha256": "52298fcce6f039fb19883b45fa7e038f8946d7671dc723a90008934c7981d468",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/Reply-v0/Reply.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:31:56Z",
+      "compatible_svn": 95,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #40）"
+    }
+  ]
+}

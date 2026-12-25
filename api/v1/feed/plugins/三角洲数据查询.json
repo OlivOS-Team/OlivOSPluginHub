@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "三角洲数据查询",
+  "name": "三角洲数据查询",
+  "author": "折木",
+  "summary": "【三角洲价格查询插件】十分钟更新一次交易行物品价格数据",
+  "description": "【三角洲价格查询插件】十分钟更新一次交易行物品价格数据\n\n原论坛发布帖：https://forum.olivos.run/d/867（作者：sankrea）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "三角洲行动",
+    "查询",
+    "价格"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/867",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/867"
+  },
+  "maintainers": [
+    {
+      "name": "sankrea"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 0,
+    "tag": "三角洲数据查询-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "三角洲数据查询.opk",
+      "size": 2341,
+      "sha256": "6b0d2a68c37eac85d597e82cc9b38f3fffe153076f78303e887ee04a6bd023f1",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/%E4%B8%89%E8%A7%92%E6%B4%B2%E6%95%B0%E6%8D%AE%E6%9F%A5%E8%AF%A2-v0/default.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:34Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:40:04Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 0,
+      "tag": "三角洲数据查询-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "三角洲数据查询.opk",
+        "size": 2341,
+        "sha256": "6b0d2a68c37eac85d597e82cc9b38f3fffe153076f78303e887ee04a6bd023f1",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/%E4%B8%89%E8%A7%92%E6%B4%B2%E6%95%B0%E6%8D%AE%E6%9F%A5%E8%AF%A2-v0/default.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:40:04Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #867）"
+    }
+  ]
+}

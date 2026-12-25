@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "namespace": "QQBotMenuPanel",
+  "name": "QQ自定义菜单与指令面板",
+  "author": "Desom-fu",
+  "summary": "通过 OlivOS qqGuildV2 接口管理 QQ 官方机器人自定义菜单与指令面板，配置与实时预览集成在 OlivOS WebUI 的插件页面中。",
+  "description": "详情请查看论坛发布链接：https://forum.olivos.run/d/933-qq-qqbotmenupanel",
+  "category": "utility",
+  "tags": [
+    "qq官方机器人",
+    "qqguildv2",
+    "菜单面板",
+    "webui"
+  ],
+  "license": "MIT",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "docs": "https://forum.olivos.run/d/933-qq-qqbotmenupanel",
+    "issues": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/issues",
+    "forum": "https://forum.olivos.run/d/933-qq-qqbotmenupanel"
+  },
+  "maintainers": [
+    {
+      "name": "Desom-fu",
+      "github": "Desom-fu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.1",
+    "svn": 2,
+    "tag": "QQBotMenuPanel-v1.0.1-svn2",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "QQBotMenuPanel.opk",
+      "size": 54717,
+      "sha256": "6f3b37c4574bf7dcadbe5afc36dbeefe06d65c4b8299b846ad57169f7ace8ed6",
+      "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/QQBotMenuPanel-v1.0.1-svn2/QQBotMenuPanel.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "conflicts": [],
+      "python": [
+        {
+          "package": "Pillow",
+          "import_name": "PIL",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": ""
+        },
+        {
+          "package": "requests",
+          "import_name": "requests",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": ""
+        }
+      ]
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:27Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "qqGuildv2_link",
+        "platform": "qqGuild",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": true,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-17T02:55:19Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.1",
+      "svn": 2,
+      "tag": "QQBotMenuPanel-v1.0.1-svn2",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "QQBotMenuPanel.opk",
+        "size": 54717,
+        "sha256": "6f3b37c4574bf7dcadbe5afc36dbeefe06d65c4b8299b846ad57169f7ace8ed6",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/QQBotMenuPanel-v1.0.1-svn2/QQBotMenuPanel.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-17T02:55:19Z",
+      "compatible_svn": 190,
+      "changelog": "## QQ自定义菜单与指令面板 v1.0.1（svn 2）\n\n通过 OlivOS qqGuildV2 接口管理 QQ 官方机器人自定义菜单与指令面板，配置与实时预览集成在 OlivOS WebUI 的插件页面中。\n\n- 详细介绍：详情请查看论坛发布链接：https://forum.olivos.run/d/933-qq-qqbotmenupanel\n- 标签：qq官方机器人、qqguildv2、菜单面板、webui\n- Namespace：`QQBotMenuPanel`\n- 插件目录：`实用/QQBotMenuPanel`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/933-qq-qqbotmenupanel\n"
+    }
+  ]
+}

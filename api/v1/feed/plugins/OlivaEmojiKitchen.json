@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaEmojiKitchen",
+  "name": "OlivaEmoji混合器",
+  "author": "lunzhiPenxil",
+  "summary": "将两个 emoji 混合生成新表情的 OlivOS 插件，支持热更新表情数据。",
+  "description": "将两个 emoji 混合生成新表情的 OlivOS 插件，支持热更新表情数据。\n\n原论坛发布帖：https://forum.olivos.run/d/43（作者：仑质）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "emoji",
+    "表情",
+    "图像"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/43",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/43"
+  },
+  "maintainers": [
+    {
+      "name": "BenzenPenxil"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0.3.1",
+    "svn": 13,
+    "tag": "OlivaEmojiKitchen-v0.3.1",
+    "min_olivos_svn": 101,
+    "asset": {
+      "filename": "OlivaEmojiKitchen.opk",
+      "size": 11396,
+      "sha256": "7fa800f4ff9dd6997fa47548d8cb48c21b1ae1ad912bc496b0796f80a467bd01",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/OlivaEmojiKitchen-v0.3.1/OlivaEmojiKitchen.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:23Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 40000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:30:11Z",
+    "compatible_svn": 101
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0.3.1",
+      "svn": 13,
+      "tag": "OlivaEmojiKitchen-v0.3.1",
+      "min_olivos_svn": 101,
+      "asset": {
+        "filename": "OlivaEmojiKitchen.opk",
+        "size": 11396,
+        "sha256": "7fa800f4ff9dd6997fa47548d8cb48c21b1ae1ad912bc496b0796f80a467bd01",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/OlivaEmojiKitchen-v0.3.1/OlivaEmojiKitchen.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:30:11Z",
+      "compatible_svn": 101,
+      "changelog": "原论坛版本 v0.3.1 归档（论坛帖 #43）"
+    }
+  ]
+}

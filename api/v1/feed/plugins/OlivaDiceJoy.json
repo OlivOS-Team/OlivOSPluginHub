@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaDiceJoy",
+  "name": "OlivaDice娱乐模块",
+  "author": "lunzhiPenxil",
+  "summary": "OlivaDice 娱乐模块，提供与跑团关系不大的趣味娱乐功能。",
+  "description": "本模块为OlivaDice的娱乐模块，提供了一些无关紧要的娱乐功能，它们或许是与跑团关系不大、或许只是一些历史原因遗留下来的传统，总之，这些在野蛮生长时期被或是由于开发者无知、或是作为恶性竞争手段、或是用户呼声较大但对于跑团而言意义不明的，被添加进来的小功能，都会被放入这个模块。",
+  "category": "entertainment",
+  "tags": [
+    "olivadice",
+    "dice",
+    "trpg",
+    "entertainment",
+    "official"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "official",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/OlivOS-Team/OlivaDiceJoy",
+    "repository": "https://github.com/OlivOS-Team/OlivaDiceJoy",
+    "docs": "https://github.com/OlivOS-Team/OlivaDiceJoy#readme",
+    "issues": "https://github.com/OlivOS-Team/OlivaDiceJoy/issues",
+    "forum": ""
+  },
+  "maintainers": [
+    {
+      "name": "OlivOS-Team",
+      "github": "OlivOS-Team",
+      "url": "https://github.com/OlivOS-Team"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "3.0.18",
+    "svn": 26,
+    "tag": "3.0.18",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "OlivaDiceJoy.opk",
+      "size": 19934,
+      "sha256": "2b1bef773b269404fe2495286ca235bc0a9fbe19f4e030b720c688bd40cdedf6",
+      "origin_url": "https://github.com/OlivOS-Team/OlivaDiceJoy/releases/download/3.0.18/OlivaDiceJoy.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore",
+          "reason": "依赖青果核心的骰点与事件处理能力"
+        }
+      ],
+      "optional_plugins": [
+        {
+          "namespace": "ChanceCustom",
+          "reason": "检测到 ChanceCustom 时联动自定义回复"
+        }
+      ],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:14Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 20010,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-10-08T06:44:24Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "3.0.18",
+      "svn": 26,
+      "tag": "3.0.18",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceJoy.opk",
+        "size": 19934,
+        "sha256": "2b1bef773b269404fe2495286ca235bc0a9fbe19f4e030b720c688bd40cdedf6",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceJoy/releases/download/3.0.18/OlivaDiceJoy.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-10-08T06:44:24Z",
+      "compatible_svn": 190,
+      "changelog": "* **新增**\r\n  * 新增戳一戳自定义回复\r\n  * 更新 jrrp 的算法，增加了 bot_hash，使得每一个 bot 实例同时触发的 jrrp 都不同\r\n  * 新增 qqGuildv2 指名适配\r\n\r\n* **优化**\r\n  * 将 at 判断逻辑优化成 core 一样\r\n  * 兼容 tUserName"
+    },
+    {
+      "channel": "stable",
+      "version": "3.0.16",
+      "svn": 24,
+      "tag": "3.0.16",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceJoy.opk",
+        "size": 19888,
+        "sha256": "0157b21bedddfb9df9c1e19b9278bc0ad7b2d0b2564d238f78f667e585827379",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceJoy/releases/download/3.0.16/OlivaDiceJoy.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2025-12-28T17:10:57Z",
+      "compatible_svn": 190,
+      "changelog": "* **新增**\r\n  * 新增戳一戳自定义回复\r\n  * 更新 jrrp 的算法，增加了 bot_hash，使得每一个 bot 实例同时触发的 jrrp 都不同\r\n\r\n* **优化**\r\n  * 将 at 判断逻辑优化成 core 一样\r\n  * 兼容 tUserName"
+    },
+    {
+      "channel": "stable",
+      "version": "3.0.12",
+      "svn": 20,
+      "tag": "3.0.12",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceJoy.opk",
+        "size": 19559,
+        "sha256": "150224f29355029cf0ce07a285d4198e2dba285af986112c0c55fa3919b5cfeb",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceJoy/releases/download/3.0.12/OlivaDiceJoy.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2023-03-18T08:44:12Z",
+      "compatible_svn": 101,
+      "changelog": "+ 优化戳一戳流程中的不必要调用"
+    }
+  ]
+}

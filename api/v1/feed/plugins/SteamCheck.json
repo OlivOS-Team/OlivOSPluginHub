@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "SteamCheck",
+  "name": "Steam For OlivOS",
+  "author": "HideUsSaveUs",
+  "summary": "SteamCheck插件发布",
+  "description": "SteamCheck插件发布\n\n原论坛发布帖：https://forum.olivos.run/d/44（作者：无言HideUsSaveUs）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "steam",
+    "游戏",
+    "查询"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/44",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/44"
+  },
+  "maintainers": [
+    {
+      "name": "HideUsSaveUs"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.0",
+    "svn": 1,
+    "tag": "SteamCheck-v1.0.0",
+    "min_olivos_svn": 81,
+    "asset": {
+      "filename": "SteamCheck.opk",
+      "size": 5085,
+      "sha256": "c98752a49da743320d737061a8ee2aaa3c3721bfcbc0f55fa42a90c55191eda0",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/SteamCheck-v1.0.0/SteamCheck.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:32Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30020,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:36:56Z",
+    "compatible_svn": 81
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.0",
+      "svn": 1,
+      "tag": "SteamCheck-v1.0.0",
+      "min_olivos_svn": 81,
+      "asset": {
+        "filename": "SteamCheck.opk",
+        "size": 5085,
+        "sha256": "c98752a49da743320d737061a8ee2aaa3c3721bfcbc0f55fa42a90c55191eda0",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/SteamCheck-v1.0.0/SteamCheck.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:36:56Z",
+      "compatible_svn": 81,
+      "changelog": "原论坛版本 v1.0.0 归档（论坛帖 #44）"
+    }
+  ]
+}

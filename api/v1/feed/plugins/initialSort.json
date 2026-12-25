@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "initialSort",
+  "name": "swlite",
+  "author": "xingyi",
+  "summary": "简陋剑世界掷骰（OlivOS 插件）",
+  "description": "简陋剑世界掷骰（OlivOS 插件）\n\n原论坛发布帖：https://forum.olivos.run/d/506（作者：Xingyi）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "trpg",
+  "tags": [
+    "剑世界",
+    "掷骰",
+    "跑团"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/506",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/506"
+  },
+  "maintainers": [
+    {
+      "name": "Xingyi"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.4",
+    "svn": 94,
+    "tag": "initialSort-v1.0.4",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "initialSort.opk",
+      "size": 923,
+      "sha256": "e05759f5488cac3966b496865308585313e55c4a64944c8b2d1ed79d6f0f930f",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/initialSort-v1.0.4/initialSort.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:05Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:27:28Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.4",
+      "svn": 94,
+      "tag": "initialSort-v1.0.4",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "initialSort.opk",
+        "size": 923,
+        "sha256": "e05759f5488cac3966b496865308585313e55c4a64944c8b2d1ed79d6f0f930f",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/initialSort-v1.0.4/initialSort.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:27:28Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v1.0.4 归档（论坛帖 #506）"
+    }
+  ]
+}

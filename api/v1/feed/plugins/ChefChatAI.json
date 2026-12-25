@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "namespace": "ChefChatAI",
+  "name": "厨师聊天AI插件",
+  "author": "想成为作家的厨师",
+  "summary": "面向 OlivOS/OlivaDice 的 AI 聊天插件，支持多模型接口、人设与资料库检索。",
+  "description": "面向 OlivOS/OlivaDice 的 AI 聊天插件，支持多模型接口、人设与资料库检索。\n\n原论坛发布帖：https://forum.olivos.run/d/916（作者：jojodao）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "ai",
+    "聊天",
+    "人设",
+    "实用工具"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/916",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/916"
+  },
+  "maintainers": [
+    {
+      "name": "jojodao"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.18.4",
+    "svn": 58,
+    "tag": "ChefChatAI-v1.18.4",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "ChefChatAI.opk",
+      "size": 925216,
+      "sha256": "f2de9d3686c69757b3e7950e9ee77fb88dbd34f36b6a11939b8ae780cb5327f9",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/ChefChatAI-v1.18.4/ChefChatAI.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:48:54Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 10060,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:19:29Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.18.4",
+      "svn": 58,
+      "tag": "ChefChatAI-v1.18.4",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "ChefChatAI.opk",
+        "size": 925216,
+        "sha256": "f2de9d3686c69757b3e7950e9ee77fb88dbd34f36b6a11939b8ae780cb5327f9",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/ChefChatAI-v1.18.4/ChefChatAI.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:19:29Z",
+      "compatible_svn": 190,
+      "changelog": "原论坛版本 v1.18.4 归档（论坛帖 #916）"
+    }
+  ]
+}

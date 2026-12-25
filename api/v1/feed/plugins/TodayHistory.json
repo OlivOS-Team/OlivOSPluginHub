@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "TodayHistory",
+  "name": "历史上的今日",
+  "author": "koishi",
+  "summary": "超简单的历史上的今日图片版",
+  "description": "超简单的历史上的今日图片版\n\n原论坛发布帖：https://forum.olivos.run/d/105（作者：koishi）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "历史",
+    "图片",
+    "查询"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/105",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/105"
+  },
+  "maintainers": [
+    {
+      "name": "koishi"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 0,
+    "tag": "TodayHistory-v0",
+    "min_olivos_svn": 0,
+    "asset": {
+      "filename": "TodayHistory.opk",
+      "size": 906,
+      "sha256": "56bb0c32d5cb36bd68f2ad201ad60378974a105b9739360fe54fd0c3a700aacb",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/TodayHistory-v0/TodayHistory.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:33Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:37:33Z",
+    "compatible_svn": 0
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 0,
+      "tag": "TodayHistory-v0",
+      "min_olivos_svn": 0,
+      "asset": {
+        "filename": "TodayHistory.opk",
+        "size": 906,
+        "sha256": "56bb0c32d5cb36bd68f2ad201ad60378974a105b9739360fe54fd0c3a700aacb",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/TodayHistory-v0/TodayHistory.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:37:33Z",
+      "compatible_svn": 0,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #105）"
+    }
+  ]
+}

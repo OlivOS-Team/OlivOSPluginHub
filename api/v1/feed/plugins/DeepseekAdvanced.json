@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "namespace": "DeepseekAdvanced",
+  "name": "深度求索进阶版",
+  "author": "黑桃A",
+  "summary": "深度求索进阶版-DeepseekAdvanced",
+  "description": "深度求索进阶版-DeepseekAdvanced\n\n原论坛发布帖：https://forum.olivos.run/d/873（作者：黑桃A）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "ai",
+    "聊天",
+    "deepseek",
+    "实用工具"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/873",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/873"
+  },
+  "maintainers": [
+    {
+      "name": "2139497594"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "2.0.0",
+    "svn": 6,
+    "tag": "DeepseekAdvanced-v2.0.0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "DeepseekAdvanced.opk",
+      "size": 34530,
+      "sha256": "58434885e17f529fd418ca22fc22702a6c5a2ffbb6b925d0e951c0ca89b1fdf8",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/DeepseekAdvanced-v2.0.0/DeepseekAdvanced.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:48:56Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 1000,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "default"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:20:38Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "2.0.0",
+      "svn": 6,
+      "tag": "DeepseekAdvanced-v2.0.0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "DeepseekAdvanced.opk",
+        "size": 34530,
+        "sha256": "58434885e17f529fd418ca22fc22702a6c5a2ffbb6b925d0e951c0ca89b1fdf8",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/DeepseekAdvanced-v2.0.0/DeepseekAdvanced.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:20:38Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v2.0.0 归档（论坛帖 #873）"
+    }
+  ]
+}

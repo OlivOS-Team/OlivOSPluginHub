@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-22T00:00:00Z",
+  "feed_base_template": "https://{host}/gh/OlivOS-Team/OlivOSPluginHub@market-index-jsdelivr/api/v1/feed/",
+  "probe": {
+    "url_template": "https://{host}/gh/OlivOS-Team/OlivOSPluginHub@main/config/probe.txt",
+    "expected_sha256": "713fd58301a5836f9247ee80baecb554f844c097f942810591c3722c40d925fc",
+    "max_bytes": 32768,
+    "timeout_ms": 4000
+  },
+  "mirrors": [
+    {
+      "id": "jsdelivr-cdn",
+      "name": "jsDelivr CDN",
+      "host": "cdn.jsdelivr.net",
+      "region": "global",
+      "priority": 10,
+      "enabled": true,
+      "note": "官方文档列出的根端点"
+    },
+    {
+      "id": "jsdelivr-fastly",
+      "name": "jsDelivr Fastly",
+      "host": "fastly.jsdelivr.net",
+      "region": "global",
+      "priority": 20,
+      "enabled": true,
+      "note": "Fastly CDN 节点"
+    },
+    {
+      "id": "jsdelivr-gcore",
+      "name": "jsDelivr GCore",
+      "host": "gcore.jsdelivr.net",
+      "region": "global",
+      "priority": 30,
+      "enabled": true,
+      "note": "GCore CDN 节点"
+    },
+    {
+      "id": "jsdelivr-testingcf",
+      "name": "jsDelivr Cloudflare",
+      "host": "testingcf.jsdelivr.net",
+      "region": "global",
+      "priority": 40,
+      "enabled": true,
+      "note": "Cloudflare CDN 节点"
+    },
+    {
+      "id": "jsdelivr-quantil",
+      "name": "jsDelivr Quantil",
+      "host": "quantil.jsdelivr.net",
+      "region": "global",
+      "priority": 50,
+      "enabled": true,
+      "note": "Quantil CDN 节点"
+    }
+  ]
+}

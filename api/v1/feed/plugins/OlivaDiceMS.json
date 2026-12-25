@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaDiceMS",
+  "name": "OlivaDiceMS母舰规则检定插件",
+  "author": "Desom-fu / 原海豹插件作者：叁崎",
+  "summary": "母舰TRPG规则插件：人物作成、属性/豁免检定、压力、惊恐表",
+  "description": "详情请查看论坛发布链接：https://forum.olivos.run/d/886-mothership",
+  "category": "trpg",
+  "tags": [
+    "olivadice",
+    "trpg",
+    "规则插件",
+    "母舰"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "docs": "https://forum.olivos.run/d/886-mothership",
+    "issues": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/issues",
+    "forum": "https://forum.olivos.run/d/886-mothership"
+  },
+  "maintainers": [
+    {
+      "name": "Desom-fu",
+      "github": "Desom-fu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.5",
+    "svn": 8,
+    "tag": "OlivaDiceMS-v1.0.5-svn8",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "OlivaDiceMS.opk",
+      "size": 28842,
+      "sha256": "2b98487f0abafd513a4ab9df405f09ecc408e5c896abbb6d06e3ce17fc751138",
+      "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/OlivaDiceMS-v1.0.5-svn8/OlivaDiceMS.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "optional_plugins": [
+        {
+          "namespace": "OlivaDiceNativeGUI"
+        }
+      ],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:18Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 19990,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-17T02:54:30Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.5",
+      "svn": 8,
+      "tag": "OlivaDiceMS-v1.0.5-svn8",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceMS.opk",
+        "size": 28842,
+        "sha256": "2b98487f0abafd513a4ab9df405f09ecc408e5c896abbb6d06e3ce17fc751138",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/OlivaDiceMS-v1.0.5-svn8/OlivaDiceMS.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-17T02:54:30Z",
+      "compatible_svn": 190,
+      "changelog": "## 母舰模块 v1.0.5（svn 8）\n\n母舰TRPG规则插件：人物作成、属性/豁免检定、压力、惊恐表\n\n- 详细介绍：详情请查看论坛发布链接：https://forum.olivos.run/d/886-mothership\n- 标签：olivadice、trpg、规则插件、母舰\n- Namespace：`OlivaDiceMS`\n- 插件目录：`实用/OlivaDiceMS`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/886-mothership\n"
+    }
+  ]
+}

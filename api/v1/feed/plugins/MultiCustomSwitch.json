@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "namespace": "MultiCustomSwitch",
+  "name": "多自定义回复切换",
+  "author": "Desom-fu",
+  "summary": "提供按群切换自定义回复及独立 WebUI、GUI 管理。使用 .mcs help 查看帮助。",
+  "description": "详情请查看论坛发布链接：https://forum.olivos.run/d/938-multicustomswitch",
+  "category": "utility",
+  "tags": [
+    "olivos",
+    "自定义回复",
+    "webui",
+    "实用工具"
+  ],
+  "license": "MIT",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "docs": "https://forum.olivos.run/d/938-multicustomswitch",
+    "issues": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/issues",
+    "forum": "https://forum.olivos.run/d/938-multicustomswitch"
+  },
+  "maintainers": [
+    {
+      "name": "Desom-fu",
+      "github": "Desom-fu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.4",
+    "svn": 5,
+    "tag": "MultiCustomSwitch-v1.0.4-svn5",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "MultiCustomSwitch.opk",
+      "size": 44611,
+      "sha256": "35651999594a290b6a9153d5ed01dfa4aafcb13d5316ee282fcf23a258f89c7f",
+      "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/MultiCustomSwitch-v1.0.4-svn5/MultiCustomSwitch.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:10Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 19980,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": true,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-17T02:55:09Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.4",
+      "svn": 5,
+      "tag": "MultiCustomSwitch-v1.0.4-svn5",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "MultiCustomSwitch.opk",
+        "size": 44611,
+        "sha256": "35651999594a290b6a9153d5ed01dfa4aafcb13d5316ee282fcf23a258f89c7f",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/MultiCustomSwitch-v1.0.4-svn5/MultiCustomSwitch.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-17T02:55:09Z",
+      "compatible_svn": 190,
+      "changelog": "## 多自定义回复切换 v1.0.4（svn 5）\n\n提供按群切换自定义回复及独立 WebUI、GUI 管理。使用 .mcs help 查看帮助。\n\n- 详细介绍：详情请查看论坛发布链接：https://forum.olivos.run/d/938-multicustomswitch\n- 标签：olivos、自定义回复、webui、实用工具\n- Namespace：`MultiCustomSwitch`\n- 插件目录：`实用/MultiCustomSwitch`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/938-multicustomswitch\n"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "zhaiEpic",
+  "name": "宅爷_Epic免费游戏",
+  "author": "宅爷",
+  "summary": "获取Epic免费游戏",
+  "description": "获取Epic免费游戏\n\n原论坛发布帖：https://forum.olivos.run/d/374（作者：zhaijifu67）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "epic",
+    "游戏",
+    "查询"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/374",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/374"
+  },
+  "maintainers": [
+    {
+      "name": "zhaijifu67"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:48:50Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.2",
+    "svn": 3,
+    "tag": "zhaiEpic-v1.0.2",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "zhaiEpic.opk",
+      "size": 1392,
+      "sha256": "03e873c21a9bd84bc93b472e5d5327b3ad39573586ab963c9ea1f9b368e6f5e9",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/zhaiEpic-v1.0.2/zhaiEpic.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:33Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:39:07Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.2",
+      "svn": 3,
+      "tag": "zhaiEpic-v1.0.2",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "zhaiEpic.opk",
+        "size": 1392,
+        "sha256": "03e873c21a9bd84bc93b472e5d5327b3ad39573586ab963c9ea1f9b368e6f5e9",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/zhaiEpic-v1.0.2/zhaiEpic.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:39:07Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v1.0.2 归档（论坛帖 #374）"
+    }
+  ]
+}
