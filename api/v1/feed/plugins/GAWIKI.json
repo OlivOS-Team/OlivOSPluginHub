@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "GAWIKI",
+  "name": "GA萌娘百科查询插件",
+  "author": "Poothser 妙法莲华白兰菩萨",
+  "summary": "萌娘百科wiki查询插件",
+  "description": "萌娘百科wiki查询插件\n\n原论坛发布帖：https://forum.olivos.run/d/893（作者：妙法莲华白兰菩萨）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "wiki",
+    "萌娘百科",
+    "查询"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/893",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/893"
+  },
+  "maintainers": [
+    {
+      "name": "Poothser"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "GAWIKI-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "GAWIKI.opk",
+      "size": 4798,
+      "sha256": "d337c77803f6f7c7044f292b21899c706b50cd007a6f400be5d60245d0e104a4",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GAWIKI-v0/GAWIKI.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:41Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 10000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "default"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:26:10Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "GAWIKI-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "GAWIKI.opk",
+        "size": 4798,
+        "sha256": "d337c77803f6f7c7044f292b21899c706b50cd007a6f400be5d60245d0e104a4",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GAWIKI-v0/GAWIKI.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:26:10Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #893）"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "namespace": "gasolineprice",
+  "name": "全国汽油价格查询",
+  "author": "昨夜惊梦",
+  "summary": "全国油价查询（OlivOS 插件）",
+  "description": "全国油价查询（OlivOS 插件）\n\n原论坛发布帖：https://forum.olivos.run/d/58（作者：zyjm）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "油价",
+    "查询"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/58",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/58"
+  },
+  "maintainers": [
+    {
+      "name": "zyjm"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0.0.1",
+    "svn": 0,
+    "tag": "gasolineprice-v0.0.1",
+    "min_olivos_svn": 0,
+    "asset": {
+      "filename": "gasolineprice.opk",
+      "size": 2039,
+      "sha256": "bd47418a6661736eeb9b78e5556cf1eebfee9f85ba96589ee62e70c2dffe4fef",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/gasolineprice-v0.0.1/gasolineprice.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:41Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 40000,
+    "message_mode": "",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:25:38Z",
+    "compatible_svn": 0
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0.0.1",
+      "svn": 0,
+      "tag": "gasolineprice-v0.0.1",
+      "min_olivos_svn": 0,
+      "asset": {
+        "filename": "gasolineprice.opk",
+        "size": 2039,
+        "sha256": "bd47418a6661736eeb9b78e5556cf1eebfee9f85ba96589ee62e70c2dffe4fef",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/gasolineprice-v0.0.1/gasolineprice.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:25:38Z",
+      "compatible_svn": 0,
+      "changelog": "原论坛版本 v0.0.1 归档（论坛帖 #58）"
+    }
+  ]
+}

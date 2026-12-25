@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "repeater",
+  "name": "复读机",
+  "author": "安沃",
+  "summary": "repeater - 简单易用的群聊复读机!",
+  "description": "repeater - 简单易用的群聊复读机!\n\n原论坛发布帖：https://forum.olivos.run/d/346（作者：anyono）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "复读",
+    "群聊",
+    "互动"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/346",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/346"
+  },
+  "maintainers": [
+    {
+      "name": "anyono"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "repeater-v0",
+    "min_olivos_svn": 101,
+    "asset": {
+      "filename": "repeater.opk",
+      "size": 5052,
+      "sha256": "870b23dbec8c0a6ee41dcec87f573e82563ea94c488c40180553e01dfcf710b2",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/repeater-v0/repeater.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:50:01Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 10000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:31:47Z",
+    "compatible_svn": 101
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "repeater-v0",
+      "min_olivos_svn": 101,
+      "asset": {
+        "filename": "repeater.opk",
+        "size": 5052,
+        "sha256": "870b23dbec8c0a6ee41dcec87f573e82563ea94c488c40180553e01dfcf710b2",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/repeater-v0/repeater.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:31:47Z",
+      "compatible_svn": 101,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #346）"
+    }
+  ]
+}

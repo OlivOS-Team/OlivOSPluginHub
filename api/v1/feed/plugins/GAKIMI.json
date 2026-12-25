@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "namespace": "GAKIMI",
+  "name": "GA灰灵KIMI插件",
+  "author": "Poothser 妙法莲华白兰菩萨",
+  "summary": "适用于青果的KIMI2.0AI对话插件",
+  "description": "适用于青果的KIMI2.0AI对话插件\n\n原论坛发布帖：https://forum.olivos.run/d/888（作者：妙法莲华白兰菩萨）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "ai",
+    "聊天",
+    "kimi",
+    "实用工具"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/888",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/888"
+  },
+  "maintainers": [
+    {
+      "name": "Poothser"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "GAKIMI-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "GAKIMI.opk",
+      "size": 7284,
+      "sha256": "51791cd90db9d40948e04b15a15c7046314cb101b6d164f0873b2fd3bc6a1786",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GAKIMI-v0/GAKIMI.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:40Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 10000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "default"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:24:28Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "GAKIMI-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "GAKIMI.opk",
+        "size": 7284,
+        "sha256": "51791cd90db9d40948e04b15a15c7046314cb101b6d164f0873b2fd3bc6a1786",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GAKIMI-v0/GAKIMI.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:24:28Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #888）"
+    }
+  ]
+}

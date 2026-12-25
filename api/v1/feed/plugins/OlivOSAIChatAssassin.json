@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivOSAIChatAssassin",
+  "name": "群聊刺客",
+  "author": "lunzhiPenxil",
+  "summary": "基于OpenAI兼容API的群聊AI助手，会收集聊天记录并择机加入群聊",
+  "description": "通过 OpenAI 兼容 API 接入群聊，收集聊天记录并选择合适时机参与对话，支持 OlivOS WebUI 可视化配置。",
+  "category": "entertainment",
+  "tags": [
+    "ai",
+    "openai",
+    "chat",
+    "群聊"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "official",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/lunzhiPenxil/OlivOSAIChatAssassin",
+    "repository": "https://github.com/lunzhiPenxil/OlivOSAIChatAssassin",
+    "docs": "https://github.com/lunzhiPenxil/OlivOSAIChatAssassin#readme",
+    "issues": "https://github.com/lunzhiPenxil/OlivOSAIChatAssassin/issues",
+    "forum": ""
+  },
+  "maintainers": [
+    {
+      "name": "lunzhiPenxil",
+      "github": "lunzhiPenxil"
+    }
+  ],
+  "screenshots": [
+    "https://raw.githubusercontent.com/lunzhiPenxil/OlivOSAIChatAssassin/main/resource/webui-display.png"
+  ],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "2.4.1",
+    "svn": 241,
+    "tag": "2.4.1",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "OlivOSAIChatAssassin.opk",
+      "size": 154273,
+      "sha256": "2e1f188d186a6d65a207103edf84b6cb0535aaa5d31d407a71f537cea08495cd",
+      "origin_url": "https://github.com/lunzhiPenxil/OlivOSAIChatAssassin/releases/download/2.4.1/OlivOSAIChatAssassin.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": [
+        {
+          "package": "requests",
+          "import_name": "requests",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": "调用 OpenAI 兼容 API"
+        },
+        {
+          "package": "Pillow",
+          "import_name": "PIL",
+          "specifier": "",
+          "optional": true,
+          "builtin_expected": true,
+          "reason": "WebUI 图像处理（可选）"
+        }
+      ]
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:57Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 90000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": true,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-11-03T05:44:40Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "2.4.1",
+      "svn": 241,
+      "tag": "2.4.1",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivOSAIChatAssassin.opk",
+        "size": 154273,
+        "sha256": "2e1f188d186a6d65a207103edf84b6cb0535aaa5d31d407a71f537cea08495cd",
+        "origin_url": "https://github.com/lunzhiPenxil/OlivOSAIChatAssassin/releases/download/2.4.1/OlivOSAIChatAssassin.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-11-03T05:44:40Z",
+      "compatible_svn": 190
+    },
+    {
+      "channel": "stable",
+      "version": "2.4.0",
+      "svn": 240,
+      "tag": "2.4.0",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivOSAIChatAssassin.opk",
+        "size": 154271,
+        "sha256": "84564cae3cd080d98ac92b85a5d85056a047c18040e33adf48eb609aa58bde73",
+        "origin_url": "https://github.com/lunzhiPenxil/OlivOSAIChatAssassin/releases/download/2.4.0/OlivOSAIChatAssassin.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-11-03T05:04:42Z",
+      "compatible_svn": 190
+    },
+    {
+      "channel": "stable",
+      "version": "2.3.9",
+      "svn": 239,
+      "tag": "2.3.9",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivOSAIChatAssassin.opk",
+        "size": 150141,
+        "sha256": "3525a5d3f9724201aecea2bb5c562953ae0a2f553fbad71dabd0c9c0345af7bd",
+        "origin_url": "https://github.com/lunzhiPenxil/OlivOSAIChatAssassin/releases/download/2.3.9/OlivOSAIChatAssassin.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-11-03T03:31:02Z",
+      "compatible_svn": 190
+    }
+  ]
+}

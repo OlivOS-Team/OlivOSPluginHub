@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaDiceManager",
+  "name": "群管功能",
+  "author": "Desom-fu",
+  "summary": "提供群管理功能，包括设置群名、管理员、禁言、踢人、点赞、群名片、群头衔、群公告等功能。具体通过[.help 群管]查看",
+  "description": "详情请查看论坛发布链接：https://forum.olivos.run/d/866-olivadicemanager",
+  "category": "utility",
+  "tags": [
+    "olivadice",
+    "群管理",
+    "实用工具",
+    "管理"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "docs": "https://forum.olivos.run/d/866-olivadicemanager",
+    "issues": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/issues",
+    "forum": "https://forum.olivos.run/d/866-olivadicemanager"
+  },
+  "maintainers": [
+    {
+      "name": "Desom-fu",
+      "github": "Desom-fu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.5",
+    "svn": 4,
+    "tag": "OlivaDiceManager-v1.0.5-svn4",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "OlivaDiceManager.opk",
+      "size": 21418,
+      "sha256": "9bfa0958f979b0131e5499614de3c79a36c68e42fe02d4ee1ec3f8eedf1be70a",
+      "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/OlivaDiceManager-v1.0.5-svn4/OlivaDiceManager.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "optional_plugins": [
+        {
+          "namespace": "OlivaDiceNativeGUI"
+        }
+      ],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:51Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 19990,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-17T02:54:50Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.5",
+      "svn": 4,
+      "tag": "OlivaDiceManager-v1.0.5-svn4",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceManager.opk",
+        "size": 21418,
+        "sha256": "9bfa0958f979b0131e5499614de3c79a36c68e42fe02d4ee1ec3f8eedf1be70a",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/OlivaDiceManager-v1.0.5-svn4/OlivaDiceManager.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-17T02:54:50Z",
+      "compatible_svn": 190,
+      "changelog": "## 群管功能 v1.0.5（svn 4）\n\n提供群管理功能，包括设置群名、管理员、禁言、踢人、点赞、群名片、群头衔、群公告等功能。具体通过[.help 群管]查看\n\n- 详细介绍：详情请查看论坛发布链接：https://forum.olivos.run/d/866-olivadicemanager\n- 标签：olivadice、群管理、实用工具、管理\n- Namespace：`OlivaDiceManager`\n- 插件目录：`实用/OlivaDiceManager`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/866-olivadicemanager\n"
+    }
+  ]
+}

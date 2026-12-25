@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "namespace": "Paranoia",
+  "name": "Paranoia妄想症",
+  "author": "昨夜惊梦",
+  "summary": "Paranoia妄想症",
+  "description": "Paranoia妄想症\n\n原论坛发布帖：https://forum.olivos.run/d/196（作者：昨夜惊梦）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "trpg",
+  "tags": [
+    "跑团",
+    "规则",
+    "妄想症",
+    "角色卡"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/196",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/196"
+  },
+  "maintainers": [
+    {
+      "name": "zyjm"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "Paranoia-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "Paranoia.opk",
+      "size": 9818,
+      "sha256": "daf1253a0c975a3148399ef550d8f2d73169bdd786b7231319fb2a32ff580fb9",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/Paranoia-v0/Paranoia.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:58Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:31:13Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "Paranoia-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "Paranoia.opk",
+        "size": 9818,
+        "sha256": "daf1253a0c975a3148399ef550d8f2d73169bdd786b7231319fb2a32ff580fb9",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/Paranoia-v0/Paranoia.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:31:13Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #196）"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "spotify_controller_plugin",
+  "name": "Spotify播放控制插件",
+  "author": "Codex",
+  "summary": "通过 API 控制 Spotify 播放的 OlivOS 工具插件。",
+  "description": "通过 API 控制 Spotify 播放的 OlivOS 工具插件。\n\n原论坛发布帖：https://forum.olivos.run/d/901（作者：盛世泪痕）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "spotify",
+    "音乐",
+    "播放控制"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/901",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/901"
+  },
+  "maintainers": [
+    {
+      "name": "shengshileihen2"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.0",
+    "svn": 1,
+    "tag": "spotify_controller_plugin-v1.0.0",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "spotify_controller_plugin.opk",
+      "size": 6286,
+      "sha256": "af0a90542f91c5e73b86b57a114e77cce494ef23bf12deab87598a3cec80669b",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/spotify_controller_plugin-v1.0.0/spotify_controller_plugin.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:50:02Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 1,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:33:26Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.0",
+      "svn": 1,
+      "tag": "spotify_controller_plugin-v1.0.0",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "spotify_controller_plugin.opk",
+        "size": 6286,
+        "sha256": "af0a90542f91c5e73b86b57a114e77cce494ef23bf12deab87598a3cec80669b",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/spotify_controller_plugin-v1.0.0/spotify_controller_plugin.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:33:26Z",
+      "compatible_svn": 190,
+      "changelog": "原论坛版本 v1.0.0 归档（论坛帖 #901）"
+    }
+  ]
+}

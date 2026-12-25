@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "script_loader",
+  "name": "ScriptLoader",
+  "author": "RainyZhou",
+  "summary": "[ScriptLoader] - 轻量级脚本插件托盘",
+  "description": "[ScriptLoader] - 轻量级脚本插件托盘\n\n原论坛发布帖：https://forum.olivos.run/d/77（作者：雨舟）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "脚本",
+    "开发",
+    "加载器"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/77",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/77"
+  },
+  "maintainers": [
+    {
+      "name": "RainyZhou"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.2.1",
+    "svn": 3,
+    "tag": "script_loader-v1.2.1",
+    "min_olivos_svn": 95,
+    "asset": {
+      "filename": "script_loader.opk",
+      "size": 20466,
+      "sha256": "d23e0f69d98e4c4c7d3e1f1e8706f6bc0c6548d0e3055495746bedd8f1c0ece5",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/script_loader-v1.2.1/script_loader.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:50:01Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:32:31Z",
+    "compatible_svn": 95
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.2.1",
+      "svn": 3,
+      "tag": "script_loader-v1.2.1",
+      "min_olivos_svn": 95,
+      "asset": {
+        "filename": "script_loader.opk",
+        "size": 20466,
+        "sha256": "d23e0f69d98e4c4c7d3e1f1e8706f6bc0c6548d0e3055495746bedd8f1c0ece5",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/script_loader-v1.2.1/script_loader.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:32:31Z",
+      "compatible_svn": 95,
+      "changelog": "原论坛版本 v1.2.1 归档（论坛帖 #77）"
+    }
+  ]
+}

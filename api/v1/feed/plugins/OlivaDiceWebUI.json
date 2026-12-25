@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaDiceWebUI",
+  "name": "OlivaDice WebUI（官方接入版）",
+  "author": "希亚(ShiaNyaa)",
+  "summary": "接入 OlivOS WebUI 的青果骰管理页面，提供可视化配置与管理功能。",
+  "description": "接入 OlivOS WebUI 的青果骰管理页面。",
+  "category": "webui",
+  "tags": [
+    "olivadice",
+    "webui",
+    "trpg",
+    "official"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "official",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/OlivOS-Team/OlivaDiceWebUI",
+    "repository": "https://github.com/OlivOS-Team/OlivaDiceWebUI",
+    "docs": "https://github.com/OlivOS-Team/OlivaDiceWebUI#readme",
+    "issues": "https://github.com/OlivOS-Team/OlivaDiceWebUI/issues",
+    "forum": ""
+  },
+  "maintainers": [
+    {
+      "name": "OlivOS-Team",
+      "github": "OlivOS-Team",
+      "url": "https://github.com/OlivOS-Team"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "26.1222.01",
+    "svn": 2026122201,
+    "tag": "v26.1222.01",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "OlivaDiceWebUI.opk",
+      "size": 246497,
+      "sha256": "7774ab9b404771912b7bebb93fc342f3f8bbb38fddfd4120db2edfb57c404676",
+      "origin_url": "https://github.com/OlivOS-Team/OlivaDiceWebUI/releases/download/v26.1222.01/OlivaDiceWebUI.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore",
+          "reason": "依赖青果核心的数据与服务接口"
+        },
+        {
+          "namespace": "OlivaDiceMaster",
+          "reason": "提供骰主管理与模块管理页面"
+        },
+        {
+          "namespace": "OlivaDiceOdyssey",
+          "reason": "提供高阶功能配套页面"
+        }
+      ],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": [
+        {
+          "package": "requests",
+          "import_name": "requests",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": "牌堆管理与网络请求"
+        }
+      ]
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:55Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 20060,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": true,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-21T23:31:23Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "26.1222.01",
+      "svn": 2026122201,
+      "tag": "v26.1222.01",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceWebUI.opk",
+        "size": 246497,
+        "sha256": "7774ab9b404771912b7bebb93fc342f3f8bbb38fddfd4120db2edfb57c404676",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceWebUI/releases/download/v26.1222.01/OlivaDiceWebUI.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-21T23:31:23Z",
+      "compatible_svn": 190,
+      "changelog": "## What's Changed\n* feat: 统一牌堆、上传、CCPK 与 JSON 总上限为 100 MiB 并移除 1 MiB 旧兼容 by @Desom-fu in https://github.com/OlivOS-Team/OlivaDiceWebUI/pull/21\n\n\n**Full Changelog**: https://github.com/OlivOS-Team/OlivaDiceWebUI/compare/v26.1221.01...v26.1222.01"
+    },
+    {
+      "channel": "stable",
+      "version": "26.1221.01",
+      "svn": 2026122101,
+      "tag": "v26.1221.01",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceWebUI.opk",
+        "size": 246165,
+        "sha256": "165a3818801b9020452f6143f0c821653dbff0f91927af710854c102983f15b5",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceWebUI/releases/download/v26.1221.01/OlivaDiceWebUI.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-21T15:42:18Z",
+      "compatible_svn": 190,
+      "changelog": "## What's Changed\n* fix(deck): 修复牌堆市场资源包 ZIP 中文文件名乱码 by @Desom-fu in https://github.com/OlivOS-Team/OlivaDiceWebUI/pull/20\n\n\n**Full Changelog**: https://github.com/OlivOS-Team/OlivaDiceWebUI/compare/v26.1220.03...v26.1221.01"
+    },
+    {
+      "channel": "stable",
+      "version": "26.1220.03",
+      "svn": 2026122003,
+      "tag": "v26.1220.03",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceWebUI.opk",
+        "size": 245195,
+        "sha256": "a8c77b7c116b6ca7e09e2954e5dded484eaa57d538198cc581051ceb4df37e98",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceWebUI/releases/download/v26.1220.03/OlivaDiceWebUI.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-20T00:54:43Z",
+      "compatible_svn": 190,
+      "changelog": "## What's Changed\n* fix(webui): 顶部板块切换增加滑动高亮并修复过渡被取消 by @Desom-fu in https://github.com/OlivOS-Team/OlivaDiceWebUI/pull/19\n\n\n**Full Changelog**: https://github.com/OlivOS-Team/OlivaDiceWebUI/compare/v26.1220.02...v26.1220.03"
+    }
+  ]
+}

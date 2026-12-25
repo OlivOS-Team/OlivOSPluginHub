@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "GAYinGLISH",
+  "name": "YinGLISH淫译汉汉译淫插件",
+  "author": "Poothser 妙法莲华白兰菩萨",
+  "summary": "YinGLISH淫译汉/汉译淫翻译插件",
+  "description": "YinGLISH淫译汉/汉译淫翻译插件\n\n原论坛发布帖：https://forum.olivos.run/d/896（作者：妙法莲华白兰菩萨）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "翻译",
+    "文字游戏",
+    "娱乐"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/896",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/896"
+  },
+  "maintainers": [
+    {
+      "name": "Poothser"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "GAYinGLISH-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "GAYinGLISH.opk",
+      "size": 2214,
+      "sha256": "d957c05f34d1d245c88aa5dd2309fac0b59849bbf6f7f255eb7111ff73e0ad6e",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GAYinGLISH-v0/GAYinGLISH.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:41Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 10000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "default"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:26:31Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "GAYinGLISH-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "GAYinGLISH.opk",
+        "size": 2214,
+        "sha256": "d957c05f34d1d245c88aa5dd2309fac0b59849bbf6f7f255eb7111ff73e0ad6e",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/GAYinGLISH-v0/GAYinGLISH.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:26:31Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #896）"
+    }
+  ]
+}

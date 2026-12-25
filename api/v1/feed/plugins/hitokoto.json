@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "hitokoto",
+  "name": "hitokoto一言",
+  "author": "安沃",
+  "summary": "一言插件：调用hitokoto一言api",
+  "description": "一言插件：调用hitokoto一言api\n\n原论坛发布帖：https://forum.olivos.run/d/348（作者：anyono）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "一言",
+    "随机",
+    "文本"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/348",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/348"
+  },
+  "maintainers": [
+    {
+      "name": "anyono"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "hitokoto-v0",
+    "min_olivos_svn": 101,
+    "asset": {
+      "filename": "hitokoto.opk",
+      "size": 1193,
+      "sha256": "e1f7ab97d0c720952e3b2c846612f485c6781a121271d4fcb6efb59861e67088",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/hitokoto-v0/hitokoto.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:42Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 25000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:26:57Z",
+    "compatible_svn": 101
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "hitokoto-v0",
+      "min_olivos_svn": 101,
+      "asset": {
+        "filename": "hitokoto.opk",
+        "size": 1193,
+        "sha256": "e1f7ab97d0c720952e3b2c846612f485c6781a121271d4fcb6efb59861e67088",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/hitokoto-v0/hitokoto.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:26:57Z",
+      "compatible_svn": 101,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #348）"
+    }
+  ]
+}

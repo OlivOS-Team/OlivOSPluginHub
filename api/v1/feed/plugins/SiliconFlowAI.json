@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "namespace": "SiliconFlowAI",
+  "name": "SiliconFlow AI",
+  "author": "makotsu",
+  "summary": "接入 SiliconFlow API 的 OlivOS AI 对话插件。",
+  "description": "接入 SiliconFlow API 的 OlivOS AI 对话插件。\n\n原论坛发布帖：https://forum.olivos.run/d/910（作者：魔骨）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "ai",
+    "聊天",
+    "telegram",
+    "实用工具"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/910",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/910"
+  },
+  "maintainers": [
+    {
+      "name": "makotsu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0.0.01",
+    "svn": 1,
+    "tag": "SiliconFlowAI-v0.0.01",
+    "min_olivos_svn": 199,
+    "asset": {
+      "filename": "SiliconFlowAI.opk",
+      "size": 16646,
+      "sha256": "3a4da7d04acb4628f1252f904a000054de81b878f34e92c44c0ff4cc552ea9c1",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/SiliconFlowAI-v0.0.01/SiliconFlowAI.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:50:01Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "telegram_poll",
+        "platform": "telegram",
+        "model": "default"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:32:55Z",
+    "compatible_svn": 199
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0.0.01",
+      "svn": 1,
+      "tag": "SiliconFlowAI-v0.0.01",
+      "min_olivos_svn": 199,
+      "asset": {
+        "filename": "SiliconFlowAI.opk",
+        "size": 16646,
+        "sha256": "3a4da7d04acb4628f1252f904a000054de81b878f34e92c44c0ff4cc552ea9c1",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/SiliconFlowAI-v0.0.01/SiliconFlowAI.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:32:55Z",
+      "compatible_svn": 199,
+      "changelog": "原论坛版本 v0.0.01 归档（论坛帖 #910）"
+    }
+  ]
+}

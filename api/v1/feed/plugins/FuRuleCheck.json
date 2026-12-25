@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "namespace": "FuRuleCheck",
+  "name": "最终物语检定规则",
+  "author": "羽",
+  "summary": "【规则插件】最终物语模块（最终物语跑团专用插件+人物卡模板）",
+  "description": "【规则插件】最终物语模块（最终物语跑团专用插件+人物卡模板）\n\n原论坛发布帖：https://forum.olivos.run/d/859（作者：GhostFox9102）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "trpg",
+  "tags": [
+    "最终物语",
+    "跑团",
+    "规则",
+    "人物卡"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/859",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/859"
+  },
+  "maintainers": [
+    {
+      "name": "GhostFox9102"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "FuRuleCheck-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "FuRuleCheck.opk",
+      "size": 3713,
+      "sha256": "2d1846716b973c9221d3a9fc93848ffdc2d704fc796af03010009bacdfebe3d0",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/FuRuleCheck-v0/FuRuleCheck.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore"
+        }
+      ],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:39Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 50000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:22:23Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "FuRuleCheck-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "FuRuleCheck.opk",
+        "size": 3713,
+        "sha256": "2d1846716b973c9221d3a9fc93848ffdc2d704fc796af03010009bacdfebe3d0",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/FuRuleCheck-v0/FuRuleCheck.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:22:23Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #859）"
+    }
+  ]
+}

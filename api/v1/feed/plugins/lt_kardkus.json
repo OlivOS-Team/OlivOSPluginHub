@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "lt_kardkus",
+  "name": "lt_kardkus",
+  "author": "Quanxs",
+  "summary": "简单的抽卡插件（OlivOS 插件）",
+  "description": "简单的抽卡插件（OlivOS 插件）\n\n原论坛发布帖：https://forum.olivos.run/d/830（作者：Quanxs）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "抽卡",
+    "卡牌",
+    "游戏"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/830",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/830"
+  },
+  "maintainers": [
+    {
+      "name": "Quanxs"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.5.0",
+    "svn": 1,
+    "tag": "lt_kardkus-v1.5.0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "lt_kardkus.opk",
+      "size": 8893,
+      "sha256": "a17e6405e9299825a37d9911f25e0edb828802f2300e26e626edd8a84f2872a7",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/lt_kardkus-v1.5.0/lt_kardkus.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:44Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 737573,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:28:01Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.5.0",
+      "svn": 1,
+      "tag": "lt_kardkus-v1.5.0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "lt_kardkus.opk",
+        "size": 8893,
+        "sha256": "a17e6405e9299825a37d9911f25e0edb828802f2300e26e626edd8a84f2872a7",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/lt_kardkus-v1.5.0/lt_kardkus.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:28:01Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v1.5.0 归档（论坛帖 #830）"
+    }
+  ]
+}

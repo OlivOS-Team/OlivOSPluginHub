@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "namespace": "setu",
+  "name": "来点色图（",
+  "author": "zyjm",
+  "summary": "来点涩图（ 插件发布",
+  "description": "来点涩图（ 插件发布\n\n原论坛发布帖：https://forum.olivos.run/d/133（作者：zyjm）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "随机图片",
+    "图片",
+    "娱乐"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/133",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/133"
+  },
+  "maintainers": [
+    {
+      "name": "zyjm"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 0,
+    "tag": "setu-v0",
+    "min_olivos_svn": 0,
+    "asset": {
+      "filename": "setu.opk",
+      "size": 1222,
+      "sha256": "c302cf3e4cc62c48bdbbc5e5ce81e4ac625eb98a897c0d80e9a86dcdb640a6a7",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/setu-v0/setu.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:50:01Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "telegram_poll",
+        "platform": "telegram",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:32:39Z",
+    "compatible_svn": 0
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 0,
+      "tag": "setu-v0",
+      "min_olivos_svn": 0,
+      "asset": {
+        "filename": "setu.opk",
+        "size": 1222,
+        "sha256": "c302cf3e4cc62c48bdbbc5e5ce81e4ac625eb98a897c0d80e9a86dcdb640a6a7",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/setu-v0/setu.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:32:39Z",
+      "compatible_svn": 0,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #133）"
+    }
+  ]
+}

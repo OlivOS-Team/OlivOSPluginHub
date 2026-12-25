@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "namespace": "ChanceCustom",
+  "name": "程心自定义",
+  "author": "lunzhiPenxil",
+  "summary": "以自定义回复为核心的综合性插件，提供群管、词库、定时任务、Web 服务等丰富功能。",
+  "description": "以自定义回复为核心，附带群管、监控、词库、语音、图片、调用接口、对接网站、黑白名单、定时任务、网页爬虫、简单编程、入群验证、发言限制、简易QQ、Web服务器、制作接口等功能。交流群661366095",
+  "category": "utility",
+  "tags": [
+    "custom-reply",
+    "admin",
+    "utility",
+    "entertainment",
+    "official"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "official",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/OlivOS-Team/ChanceCustom",
+    "repository": "https://github.com/OlivOS-Team/ChanceCustom",
+    "docs": "https://github.com/OlivOS-Team/ChanceCustom#readme",
+    "issues": "https://github.com/OlivOS-Team/ChanceCustom/issues",
+    "forum": ""
+  },
+  "maintainers": [
+    {
+      "name": "OlivOS-Team",
+      "github": "OlivOS-Team",
+      "url": "https://github.com/OlivOS-Team"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0.2.24",
+    "svn": 39,
+    "tag": "0.2.24",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "ChanceCustom.opk",
+      "size": 63726,
+      "sha256": "c533962c9abb559fde7eebf54b4eac94f4723d86741c796229bd16196e5b5286",
+      "origin_url": "https://github.com/OlivOS-Team/ChanceCustom/releases/download/0.2.24/ChanceCustom.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore",
+          "reason": "复用青果核心的事件与消息处理能力"
+        }
+      ],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": [
+        {
+          "package": "requests",
+          "import_name": "requests",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": "接口调用与网络请求"
+        }
+      ]
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:36Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 40000,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-10-08T06:36:43Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0.2.24",
+      "svn": 39,
+      "tag": "0.2.24",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "ChanceCustom.opk",
+        "size": 63726,
+        "sha256": "c533962c9abb559fde7eebf54b4eac94f4723d86741c796229bd16196e5b5286",
+        "origin_url": "https://github.com/OlivOS-Team/ChanceCustom/releases/download/0.2.24/ChanceCustom.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-10-08T06:36:43Z",
+      "compatible_svn": 190,
+      "changelog": "+ 优化\r\n  + 规则正则匹配对无效正则容错，告警跳过而非中断整条回复链\r\n  + 正则容错补充捕获RecursionError/OverflowError并按规则去重告警防刷屏\r\n  + 撤销无效正则告警去重，保持每次告警以确保用户可见\r\n+ 修复\r\n  + 修复替换存在的问题"
+    },
+    {
+      "channel": "stable",
+      "version": "0.2.20",
+      "svn": 35,
+      "tag": "0.2.20",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "ChanceCustom.opk",
+        "size": 63739,
+        "sha256": "b44e5bd038cdc502ca7bfb36dd40249cb5996e0d4d4644b405c1190b7500449c",
+        "origin_url": "https://github.com/OlivOS-Team/ChanceCustom/releases/download/0.2.20/ChanceCustom.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2025-12-16T17:03:32Z",
+      "compatible_svn": 190,
+      "changelog": "+ 新的低版本 OlivaDice 适配方案 By [Desom-fu](https://github.com/Desom-fu)\r\n+ 新增教程打开按钮 By [Desom-fu](https://github.com/Desom-fu)\r\n"
+    },
+    {
+      "channel": "stable",
+      "version": "0.2.19",
+      "svn": 34,
+      "tag": "0.2.19",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "ChanceCustom.opk",
+        "size": 63033,
+        "sha256": "d0e1631e775024f3bbf0d91a1fefb4207de5635d15965ae760ee9f9435bc9e42",
+        "origin_url": "https://github.com/OlivOS-Team/ChanceCustom/releases/download/0.2.19/ChanceCustom.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2025-12-14T18:00:17Z",
+      "compatible_svn": 190,
+      "changelog": "+ 新增右键提示和程心教学按钮 By [Desom-fu](https://github.com/Desom-fu)\r\n+ 增加 OlivaDiceCore 账号主从关系的重定向 By [Desom-fu](https://github.com/Desom-fu)\r\n+ 适配低版本OlivaDice"
+    }
+  ]
+}

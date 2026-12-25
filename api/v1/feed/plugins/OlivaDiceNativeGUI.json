@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaDiceNativeGUI",
+  "name": "OlivaDice设置面板",
+  "author": "lunzhiPenxil",
+  "summary": "OlivaDice 传统桌面设置面板，提供骰子配置的可视化设置界面。",
+  "description": "本模块为OlivaDice的传统UI模块，可以对骰子进行简单的可视化设置。",
+  "category": "utility",
+  "tags": [
+    "olivadice",
+    "gui",
+    "trpg",
+    "official"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "official",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/OlivOS-Team/OlivaDiceNativeGUI",
+    "repository": "https://github.com/OlivOS-Team/OlivaDiceNativeGUI",
+    "docs": "https://github.com/OlivOS-Team/OlivaDiceNativeGUI#readme",
+    "issues": "https://github.com/OlivOS-Team/OlivaDiceNativeGUI/issues",
+    "forum": ""
+  },
+  "maintainers": [
+    {
+      "name": "OlivOS-Team",
+      "github": "OlivOS-Team",
+      "url": "https://github.com/OlivOS-Team"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "3.0.59",
+    "svn": 60,
+    "tag": "3.0.59",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "OlivaDiceNativeGUI.opk",
+      "size": 255189,
+      "sha256": "b0ebad54e4fa1858fde36d74dc2538f544909c066ccae9d8457d930959668d49",
+      "origin_url": "https://github.com/OlivOS-Team/OlivaDiceNativeGUI/releases/download/3.0.59/OlivaDiceNativeGUI.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore",
+          "reason": "依赖青果核心的消息与配置处理能力"
+        },
+        {
+          "namespace": "OlivaDiceOdyssey",
+          "reason": "提供高阶功能配套设置页面"
+        }
+      ],
+      "optional_plugins": [
+        {
+          "namespace": "OlivaDiceMaster",
+          "reason": "可选联动骰主管理相关设置"
+        }
+      ],
+      "conflicts": [],
+      "python": [
+        {
+          "package": "requests",
+          "import_name": "requests",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": "设置面板相关网络请求"
+        },
+        {
+          "package": "Pillow",
+          "import_name": "PIL",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": "界面图片资源处理"
+        }
+      ]
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:52Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 20050,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-10-08T06:45:29Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "3.0.59",
+      "svn": 60,
+      "tag": "3.0.59",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceNativeGUI.opk",
+        "size": 255189,
+        "sha256": "b0ebad54e4fa1858fde36d74dc2538f544909c066ccae9d8457d930959668d49",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceNativeGUI/releases/download/3.0.59/OlivaDiceNativeGUI.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-10-08T06:45:29Z",
+      "compatible_svn": 190,
+      "changelog": "* **新增**\r\n  * 增加条目的默认设置，对GUI进行增强\r\n  * 新增神话淬炼相关功能\r\n  * 新增 log stat 相关条目\r\n  * 新增账号链接部分：GUI部分\r\n  * 新增模糊搜索条目\r\n  * 新增备份系统相关 GUI\r\n  * 新增 `.hiy` 指令相关文本\r\n  * 新增 jrrp mode 开关文本\r\n  * 新增 log quote 文案\r\n  * 新增 `.team` 相关条目\r\n  * 新增 `.st export` 对应词条\r\n  * 新增 `.st blockrm` 对应条目\r\n  * 新增条目 strLoggerLogActiveSwitch\r\n  * 新增条目 strPcNewAtOther\r\n  * 新增条目 strPcExportCardNone\r\n  * 新增小队技能检定相关条目\r\n  * 新增 `.team st` 指令相关条目\r\n  * 新增 sort 和 rename 功能条目\r\n  * 初步实现 team 功能\r\n  * 实现 OlivaDiceLogger 新字段的适配\r\n\r\n* **优化**\r\n  * 配套新增文案条目\r\n  * 优化断开连接的判断机制\r\n  * 优化抛出错误机制\r\n  * 优化默认文本\r\n  * 优化导入和刷新，按照模块列表顺序重排\r\n  * 优化文本显示\r\n  * 新增自定义恢复默认模块的按钮\r\n  * 增加 show 多个技能的列表\r\n  * 回复词导入修改为覆盖导入，而非直接替换\r\n  * 添加 `.sn auto on/off` 指令对应的条目\r\n  * 增加 `.team sc` 条目\r\n  * 增加 `.team st` 指令相关条目\r\n  * 优化 log 相关指令条目\r\n  * 优化导入控制台配置函数\r\n  * 增加禁用私聊描述\r\n  * 优化 dictConsoleSwitchNote 的提示词\r\n  * 更新 'strPcExportCardNone'"
+    },
+    {
+      "channel": "stable",
+      "version": "3.0.45",
+      "svn": 46,
+      "tag": "3.0.45",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceNativeGUI.opk",
+        "size": 253561,
+        "sha256": "87d66e81e6244eeebb61c3a392237e8c55776b5814b67a769a138c3f407e4d45",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceNativeGUI/releases/download/3.0.45/OlivaDiceNativeGUI.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2025-12-28T17:11:21Z",
+      "compatible_svn": 190,
+      "changelog": "* **新增**\r\n  * 增加条目的默认设置，对GUI进行增强\r\n  * 新增神话淬炼相关功能\r\n  * 新增 log stat 相关条目\r\n  * 新增账号链接部分：GUI部分\r\n  * 新增模糊搜索条目\r\n  * 新增备份系统相关 GUI\r\n  * 新增 .hiy 指令相关文本\r\n  * 新增 jrrp mode 开关文本\r\n  * 新增 log quote 文案\r\n  * 新增 .team 相关条目\r\n  * 新增 .st export 对应词条\r\n  * 新增 .st blockrm 对应条目\r\n  * 新增条目 strLoggerLogActiveSwitch\r\n  * 新增条目 strPcNewAtOther\r\n  * 新增条目 strPcExportCardNone\r\n  * 新增条目 .st export 对应的词条\r\n  * 新增条目 .st blockrm 对应的三个条目\r\n  * 新增条目 .team sc 条目\r\n  * 新增小队技能检定相关条目\r\n  * 新增 .team st 指令相关条目\r\n  * 新增 sort 和 rename 功能条目\r\n  * 初步实现 team 功能\r\n  * 优化 log 相关指令条目\r\n  * 增加禁用私聊描述\r\n  * 优化描述\r\n  * 优化 dictConsoleSwitchNote 的提示词\r\n  * 更新 'strPcExportCardNone'\r\n  * 新增条目 .st export 对应的词条\r\n\r\n* **优化**\r\n  * 配套新增文案条目\r\n  * 优化断开连接的判断机制\r\n  * 优化抛出错误机制\r\n  * 优化默认文本\r\n  * 优化导入和刷新，按照模块列表顺序重排\r\n  * 优化文本显示\r\n  * 新增自定义恢复默认模块的按钮\r\n  * 新增条目\r\n  * 增加 show 多个技能的列表\r\n  * 回复词导入修改为覆盖导入，而非直接替换\r\n  * 添加 .sn auto on/off 指令对应的条目\r\n  * 增加 .team sc 条目\r\n  * 增加 .team st 指令相关条目\r\n  * 增加 sort 和 rename 功能条目\r\n  * 初步实现 team 功能\r\n  * 优化 log 相关指令条目\r\n  * 优化导入控制台配置函数\r\n  * 增加禁用私聊描述\r\n  * 优化 dictConsoleSwitchNote 的提示词\r\n  * 更新 'strPcExportCardNone'"
+    },
+    {
+      "channel": "stable",
+      "version": "3.0.19",
+      "svn": 20,
+      "tag": "3.0.19",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceNativeGUI.opk",
+        "size": 236648,
+        "sha256": "98b4d010bcb7eb1faa817538e11eef60f5c0f4c229b2997da8af9eefda0ff340",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceNativeGUI/releases/download/3.0.19/OlivaDiceNativeGUI.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2025-06-19T02:35:51Z",
+      "compatible_svn": 101,
+      "changelog": "+ 配套新增文案条目 by [Desom-fu](https://github.com/Desom-fu)\r\n+ 增加条目的默认设置，对GUI进行增强 by [Desom-fu](https://github.com/Desom-fu)\r\n\r\n相关依赖：\r\n[OlivOS](https://github.com/OlivOS-Team/OlivOS)\r\n[OlivaDiceCore](https://github.com/OlivOS-Team/OlivaDiceCore)"
+    }
+  ]
+}

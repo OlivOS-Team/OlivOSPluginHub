@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "CheckOlivOS",
+  "name": "检测OlivOS更新（您的OlivOS提醒更新小助手，你不更新就喊你喊到死的那种）",
+  "author": "HideUsSaveUs",
+  "summary": "CheckOlivOS插件发布",
+  "description": "CheckOlivOS插件发布\n\n原论坛发布帖：https://forum.olivos.run/d/47（作者：无言HideUsSaveUs）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "olivos",
+    "更新",
+    "检测"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/47",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/47"
+  },
+  "maintainers": [
+    {
+      "name": "HideUsSaveUs"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.0",
+    "svn": 1,
+    "tag": "CheckOlivOS-v1.0.0",
+    "min_olivos_svn": 81,
+    "asset": {
+      "filename": "CheckOlivOS.opk",
+      "size": 1675,
+      "sha256": "be5e0e4464fe7cf76b5f77bd1f25f5193053bb6b7d4ce6947951ccfae24c84c7",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/CheckOlivOS-v1.0.0/CheckOlivOS.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:36Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30020,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:19:22Z",
+    "compatible_svn": 81
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.0",
+      "svn": 1,
+      "tag": "CheckOlivOS-v1.0.0",
+      "min_olivos_svn": 81,
+      "asset": {
+        "filename": "CheckOlivOS.opk",
+        "size": 1675,
+        "sha256": "be5e0e4464fe7cf76b5f77bd1f25f5193053bb6b7d4ce6947951ccfae24c84c7",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/CheckOlivOS-v1.0.0/CheckOlivOS.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:19:22Z",
+      "compatible_svn": 81,
+      "changelog": "原论坛版本 v1.0.0 归档（论坛帖 #47）"
+    }
+  ]
+}

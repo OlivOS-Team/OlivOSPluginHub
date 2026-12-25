@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivOSPingTi",
+  "name": "查询平替",
+  "author": "lunzhiPenxil",
+  "summary": "最佳平替 - OlivOSPingTi",
+  "description": "最佳平替 - OlivOSPingTi\n\n原论坛发布帖：https://forum.olivos.run/d/569（作者：仑质）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "utility",
+  "tags": [
+    "平替",
+    "查询"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/569",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/569"
+  },
+  "maintainers": [
+    {
+      "name": "BenzenPenxil"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 1,
+    "tag": "OlivOSPingTi-v0",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "OlivOSPingTi.opk",
+      "size": 13279,
+      "sha256": "0a62a7edff86a82b78b555e1923c65b629448095fbdfb719a58a7b90723a74b2",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/OlivOSPingTi-v0/OlivOSPingTi.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:58Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 50000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:30:36Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 1,
+      "tag": "OlivOSPingTi-v0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "OlivOSPingTi.opk",
+        "size": 13279,
+        "sha256": "0a62a7edff86a82b78b555e1923c65b629448095fbdfb719a58a7b90723a74b2",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/OlivOSPingTi-v0/OlivOSPingTi.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:30:36Z",
+      "compatible_svn": 100,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #569）"
+    }
+  ]
+}

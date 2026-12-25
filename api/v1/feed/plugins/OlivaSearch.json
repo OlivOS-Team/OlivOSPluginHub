@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaSearch",
+  "name": "OlivaSearch",
+  "author": "Fitz161",
+  "summary": "OlivaSearch百科搜索",
+  "description": "OlivaSearch百科搜索\n\n原论坛发布帖：https://forum.olivos.run/d/55（作者：Fitz161）。本条目为 OlivOS 论坛插件市场版块的延伸归档；已修正打包时的 namespace 命名错误，其余 OPK 内容保持原样。",
+  "category": "utility",
+  "tags": [
+    "搜索",
+    "百科",
+    "查询"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/55",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/55"
+  },
+  "maintainers": [
+    {
+      "name": "Fitz161"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "0",
+    "svn": 0,
+    "tag": "OlivaSearch-v0",
+    "min_olivos_svn": 0,
+    "asset": {
+      "filename": "OlivaSearch.opk",
+      "size": 3005,
+      "sha256": "76ab4b431cde58060689eabb48373beb480968ed279f7d08bb6b772b64594080",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/OlivaSearch-v0/OlivaSearch.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:56Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 10000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T12:28:58Z",
+    "compatible_svn": 0
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "0",
+      "svn": 0,
+      "tag": "OlivaSearch-v0",
+      "min_olivos_svn": 0,
+      "asset": {
+        "filename": "OlivaSearch.opk",
+        "size": 3005,
+        "sha256": "76ab4b431cde58060689eabb48373beb480968ed279f7d08bb6b772b64594080",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/OlivaSearch-v0/OlivaSearch.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T12:28:58Z",
+      "compatible_svn": 0,
+      "changelog": "原论坛版本 v0 归档（论坛帖 #55，已修正 namespace 命名）"
+    }
+  ]
+}

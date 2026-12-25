@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "DriftBottle",
+  "name": "漂流瓶",
+  "author": "MICRSKY-Lir",
+  "summary": "DriftBottle - 简易漂流瓶 插件",
+  "description": "DriftBottle - 简易漂流瓶 插件\n\n原论坛发布帖：https://forum.olivos.run/d/153（作者：Lirvis）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "漂流瓶",
+    "互动",
+    "群聊"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/153",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/153"
+  },
+  "maintainers": [
+    {
+      "name": "Lirvis"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1",
+    "svn": 1,
+    "tag": "DriftBottle-v1",
+    "min_olivos_svn": 101,
+    "asset": {
+      "filename": "DriftBottle.opk",
+      "size": 2566,
+      "sha256": "a2206af4dc674f98bf0a81f7052c6fcb442788db99ad2effc47ccc687508ebf7",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/DriftBottle-v1/DriftBottle.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:39Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:21:22Z",
+    "compatible_svn": 101
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1",
+      "svn": 1,
+      "tag": "DriftBottle-v1",
+      "min_olivos_svn": 101,
+      "asset": {
+        "filename": "DriftBottle.opk",
+        "size": 2566,
+        "sha256": "a2206af4dc674f98bf0a81f7052c6fcb442788db99ad2effc47ccc687508ebf7",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/DriftBottle-v1/DriftBottle.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:21:22Z",
+      "compatible_svn": 101,
+      "changelog": "原论坛版本 v1 归档（论坛帖 #153）"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivOSOnebotV11",
+  "name": "OlivOSOnebotV11协议端",
+  "author": "lunzhiPenxil",
+  "summary": "基于 OlivOS 的 OneBot V11 协议端，支持多后端对多账号、多平台的连接。",
+  "description": "基于 OlivOS 的 OneBot V11 协议端，采用分端口与无扩展实现方式，支持多账号、多后端、多平台接入，并提供 ID 映射与群组映射能力。",
+  "category": "protocol",
+  "tags": [
+    "olivos",
+    "onebot",
+    "protocol",
+    "official"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "official",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/lunzhiPenxil/OlivOSOnebotV11",
+    "repository": "https://github.com/lunzhiPenxil/OlivOSOnebotV11",
+    "docs": "https://github.com/lunzhiPenxil/OlivOSOnebotV11#readme",
+    "issues": "https://github.com/lunzhiPenxil/OlivOSOnebotV11/issues",
+    "forum": ""
+  },
+  "maintainers": [
+    {
+      "name": "lunzhiPenxil",
+      "github": "lunzhiPenxil",
+      "url": "https://github.com/lunzhiPenxil"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.1",
+    "svn": 23,
+    "tag": "1.0.1",
+    "min_olivos_svn": 100,
+    "asset": {
+      "filename": "OlivOSOnebotV11.opk",
+      "size": 50683,
+      "sha256": "2627d21d05f80d2b856178a95b0fdbb56696aa472ee388006118299b940348cb",
+      "origin_url": "https://github.com/lunzhiPenxil/OlivOSOnebotV11/releases/download/1.0.1/OlivOSOnebotV11.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": [
+        {
+          "package": "websocket-client",
+          "import_name": "websocket",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": "OneBot WebSocket 连接"
+        },
+        {
+          "package": "websockets",
+          "import_name": "websockets",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": "新版本正向 WebSocket 服务端"
+        }
+      ]
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:58Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 50000,
+    "message_mode": "olivos_para",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": true,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-25T21:59:47Z",
+    "compatible_svn": 100
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.1",
+      "svn": 23,
+      "tag": "1.0.1",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "OlivOSOnebotV11.opk",
+        "size": 50683,
+        "sha256": "2627d21d05f80d2b856178a95b0fdbb56696aa472ee388006118299b940348cb",
+        "origin_url": "https://github.com/lunzhiPenxil/OlivOSOnebotV11/releases/download/1.0.1/OlivOSOnebotV11.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-25T21:59:47Z",
+      "compatible_svn": 100,
+      "changelog": "+ 优化 WebUI 移动端布局：分类标签改为两行网格展示，不再横向截断或需要左右滑动\r\n+ 移动端操作按钮固定在屏幕底部，修改长表单后无需滚动回顶部保存\r\n+ 移动端输入框与按钮放大至 44px 触控高度，输入框字号 16px 避免聚焦时页面被放大\r\n+ 收紧移动端头部、卡片与字段间距，修复窄屏横向溢出并适配底部安全区域"
+    },
+    {
+      "channel": "stable",
+      "version": "1.0.0",
+      "svn": 22,
+      "tag": "1.0.0",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "OlivOSOnebotV11.opk",
+        "size": 50203,
+        "sha256": "9ce5ce8f993a582ebac709d435515b401a02a0ed6f2c9ae418206701fb795e65",
+        "origin_url": "https://github.com/lunzhiPenxil/OlivOSOnebotV11/releases/download/1.0.0/OlivOSOnebotV11.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-24T19:03:27Z",
+      "compatible_svn": 100,
+      "changelog": "+ 规范化消息事件 sub_type：群消息限定为 normal / anonymous / notice（平台返回 group 等其他值时统一归为 normal），私聊消息限定为 friend / group / other\r\n+ 修复下游 OneBot V11 适配器因 sub_type 不为 normal 而丢弃群消息、表现为连接正常但收不到消息的问题\r\n+ 消息事件中的 message 与 raw_message（CQ 码字符串及 array 消息段）按插件 ID 映射规则转换 at / reply / forward / node / poke / contact 等 ID，与事件中的用户/群/消息 ID 保持一致\r\n+ 下游调用动作发送消息时，字符串 CQ 码与消息段数组中的映射 ID 自动还原为平台原始 ID；get_msg / delete_msg 的 message_id 及 get_msg 返回内容同步转换\r\n+ 统一机器人自身 ID：@本机时映射为事件 self_id，下游 @ 本机时还原为平台 openid，解决 @ 本机 ID 与 self_id 不一致的问题\r\n+ 兼容 0.10.x 的配置文件与 WebUI 配置项"
+    },
+    {
+      "channel": "stable",
+      "version": "0.10.1",
+      "svn": 21,
+      "tag": "0.10.1",
+      "min_olivos_svn": 100,
+      "asset": {
+        "filename": "OlivOSOnebotV11.opk",
+        "size": 48743,
+        "sha256": "6ded73a1c847f9f10f75142c9ad0da2e2df26bd478d438e6cadf9f4d3219b176",
+        "origin_url": "https://github.com/lunzhiPenxil/OlivOSOnebotV11/releases/download/0.10.1/OlivOSOnebotV11.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-24T19:02:24Z",
+      "compatible_svn": 100,
+      "changelog": "+ 新增 WebUI 配置界面，支持正向 WS、反向 WS、正向 HTTP、反向 HTTP 与通用设置\r\n+ 移除原生 GUI，统一使用 WebUI / config.json 配置\r\n+ 正向 WS 与正向 HTTP 支持配置监听地址 host 与 access_token 鉴权\r\n+ 正向 WS 支持 /、/api、/event 路径及对应的事件与 API 角色\r\n+ 反向 WS 支持配置 access_token 与重连间隔 reconnect_interval\r\n+ 补齐 OneBot V11 心跳与生命周期元事件、通知事件、请求事件及动作响应格式\r\n+ 支持消息上报格式切换：字符串 CQ 码或消息段数组 array\r\n+ 反向 HTTP 快速操作支持请求事件审批（approve / remark / reason）\r\n+ 修复反向 WS 断线后残留连接导致的 Connection is already closed 报错\r\n+ 完善配置校验与测试，接入 CI 覆盖率流程"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaStoryCore",
+  "name": "OlivaStory核心模块",
+  "author": "lunzhiPenxil",
+  "summary": "OlivaStory 核心模块，实现文字游戏（文游）引擎的主要功能。",
+  "description": "本模块为OlivaStory的核心模块，实现了文游引擎的主要功能。",
+  "category": "trpg",
+  "tags": [
+    "olivastory",
+    "trpg",
+    "official"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "official",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/OlivOS-Team/OlivaStoryCore",
+    "repository": "https://github.com/OlivOS-Team/OlivaStoryCore",
+    "docs": "https://github.com/OlivOS-Team/OlivaStoryCore#readme",
+    "issues": "https://github.com/OlivOS-Team/OlivaStoryCore/issues",
+    "forum": ""
+  },
+  "maintainers": [
+    {
+      "name": "OlivOS-Team",
+      "github": "OlivOS-Team",
+      "url": "https://github.com/OlivOS-Team"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "3.0.6",
+    "svn": 7,
+    "tag": "3.0.6",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "OlivaStoryCore.opk",
+      "size": 23713,
+      "sha256": "9b1f77f4464adc8b04abb1e0e7502fbcfcc14f73decefda143295c94c7236aef",
+      "origin_url": "https://github.com/OlivOS-Team/OlivaStoryCore/releases/download/3.0.6/OlivaStoryCore.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [
+        {
+          "namespace": "OlivaDiceCore",
+          "reason": "依赖青果核心的消息与配置处理能力"
+        }
+      ],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": [
+        {
+          "package": "pyjson5",
+          "import_name": "pyjson5",
+          "specifier": "",
+          "optional": true,
+          "builtin_expected": true,
+          "reason": "JSON5 文游剧本解析（可选）"
+        }
+      ]
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:56Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 20045,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-10-08T06:39:30Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "3.0.6",
+      "svn": 7,
+      "tag": "3.0.6",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaStoryCore.opk",
+        "size": 23713,
+        "sha256": "9b1f77f4464adc8b04abb1e0e7502fbcfcc14f73decefda143295c94c7236aef",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaStoryCore/releases/download/3.0.6/OlivaStoryCore.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-10-08T06:39:30Z",
+      "compatible_svn": 190,
+      "changelog": "* **新增**\r\n  * 新增 tUserName 条目\r\n\r\n* **优化**\r\n  * 将 at 判断逻辑优化成 core 一样\r\n  * 更新 `.gitignore`"
+    },
+    {
+      "channel": "stable",
+      "version": "3.0.5",
+      "svn": 6,
+      "tag": "3.0.5",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaStoryCore.opk",
+        "size": 23560,
+        "sha256": "d1c7bf876172fa0e1f55d2b96455583de193d66a5b014badb05d94f28074ea58",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaStoryCore/releases/download/3.0.5/OlivaStoryCore.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2025-12-28T17:11:16Z",
+      "compatible_svn": 190,
+      "changelog": "* **新增**\r\n  * 新增 tUserName 条目\r\n\r\n* **优化**\r\n  * 将 at 判断逻辑优化成 core 一样"
+    },
+    {
+      "channel": "stable",
+      "version": "3.0.1",
+      "svn": 2,
+      "tag": "3.0.1",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaStoryCore.opk",
+        "size": 23448,
+        "sha256": "6bff03fadcf8a17ded2727a69159358f49225721720e298555b2a804a814ca73",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaStoryCore/releases/download/3.0.1/OlivaStoryCore.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2024-05-29T06:17:43Z",
+      "compatible_svn": 101,
+      "changelog": "+ 新增米游社通过按钮进行选项\r\n+ KOOK新增通过按钮进行选项\r\n+ 故事引擎接入模糊搜索，提供缺省帮助\r\n\r\n相关依赖：\r\n[OlivOS](https://github.com/OlivOS-Team/OlivOS)\r\n[OlivaDiceCore](https://github.com/OlivOS-Team/OlivaDiceCore)"
+    }
+  ]
+}

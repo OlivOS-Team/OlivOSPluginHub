@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "namespace": "DailySignIn",
+  "name": "每日签到与运势",
+  "author": "妙法莲华白兰菩萨",
+  "summary": "提供每日签到与运势功能的 OlivOS 插件。",
+  "description": "提供每日签到与运势功能的 OlivOS 插件。\n\n原论坛发布帖：https://forum.olivos.run/d/936（作者：妙法莲华白兰菩萨）。本条目为 OlivOS 论坛插件市场版块的延伸归档，OPK 保持原样。",
+  "category": "entertainment",
+  "tags": [
+    "签到",
+    "jrrp",
+    "积分"
+  ],
+  "license": "NOASSERTION",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://forum.olivos.run/d/936",
+    "repository": "https://github.com/OlivOS-Team/OlivOSPluginArchive",
+    "docs": "",
+    "issues": "",
+    "forum": "https://forum.olivos.run/d/936"
+  },
+  "maintainers": [
+    {
+      "name": "Poothser"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2026-12-25T23:49:34Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.0",
+    "svn": 1,
+    "tag": "DailySignIn-v1.0.0",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "DailySignIn.opk",
+      "size": 7181,
+      "sha256": "7a389f7d159758f5e06c2e8d4ffdd4d15adcd485989ed8e6214738ce2f0752dc",
+      "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/DailySignIn-v1.0.0/DailySignIn.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": []
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2026-12-25T23:49:38Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 20005,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-19T11:20:30Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.0",
+      "svn": 1,
+      "tag": "DailySignIn-v1.0.0",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "DailySignIn.opk",
+        "size": 7181,
+        "sha256": "7a389f7d159758f5e06c2e8d4ffdd4d15adcd485989ed8e6214738ce2f0752dc",
+        "origin_url": "https://github.com/OlivOS-Team/OlivOSPluginArchive/releases/download/DailySignIn-v1.0.0/DailySignIn.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-19T11:20:30Z",
+      "compatible_svn": 190,
+      "changelog": "原论坛版本 v1.0.0 归档（论坛帖 #936）"
+    }
+  ]
+}
