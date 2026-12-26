@@ -5,7 +5,7 @@
   "repository": "https://github.com/lunzhiPenxil/OlivOSArknightsAssistant",
   "manifest_path": "olivos-plugin.json",
   "manifest_ref": "main",
-  "trust_tier": "official",
+  "trust_tier": "verified",
   "sync_policy": "auto_release",
   "status": "active",
   "default_channel": "stable",
