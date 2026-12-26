@@ -4,25 +4,16 @@
   "namespace": "OlivOSArknightsAssistant",
   "repository": "https://github.com/lunzhiPenxil/OlivOSArknightsAssistant",
   "manifest_path": "olivos-plugin.json",
-  "manifest_ref": "v0.8.0",
-  "trust_tier": "community",
-  "sync_policy": "pinned",
+  "manifest_ref": "main",
+  "trust_tier": "official",
+  "sync_policy": "auto_release",
   "status": "active",
   "default_channel": "stable",
-  "releases": [
-    {
-      "channel": "stable",
-      "tag": "v0.8.0",
-      "version": "0.8.0",
-      "svn": 15,
-      "asset_name": "OlivOSArknightsAssistant.opk",
-      "download_url": "https://github.com/lunzhiPenxil/OlivOSArknightsAssistant/releases/download/v0.8.0/OlivOSArknightsAssistant.opk",
-      "size": 2284484,
-      "sha256": "337cf3b8eadee4f39c1a3aa31b32d22f1069f123ab6860ad22f48bb07add32a9",
-      "changelog": "首个插件市场版本：模拟寻访（单抽/十连）、多卡池与抽卡记录/统计/Box、干员档案/培养材料与公招计算、理智/合成玉计算与提醒、猜干员（图片对比/结算图）、WebUI 管理与 KOOK/QQ 官方机器人交互按钮；干员数据运行期联网同步。",
-      "published_at": "2026-12-26T19:46:34Z"
-    }
-  ],
+  "auto_release": {
+    "asset_name": "OlivOSArknightsAssistant.opk",
+    "include_prerelease": false,
+    "keep_history": 3
+  },
   "override": {
     "direct_mirrors": []
   },
