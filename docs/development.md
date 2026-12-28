@@ -9,7 +9,8 @@
 ├── .github/
 │   ├── CODEOWNERS
 │   └── workflows/
-│       ├── pr-check.yml          # PR 准入校验 + 可选的审阅报告评论
+│       ├── pr-check.yml          # PR 准入校验（validate + frontend）
+│       ├── ai-review.yml         # 可选的审阅报告评论（pull_request_target，覆盖 fork PR）
 │       ├── publish-index.yml     # 合并后构建 dist/ 并发布 GitHub Pages（可选同步 COS）
 │       └── health-check.yml      # 每日巡检资产可达性与 SHA-256
 ├── config/

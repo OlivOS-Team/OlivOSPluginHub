@@ -1,0 +1,91 @@
+name: AI Review
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "plugins/*/entry.json"
+
+permissions:
+  contents: read
+
+jobs:
+  ai-review:
+    runs-on: ubuntu-latest
+    # fork PR 在 pull_request 事件下拿不到仓库 Variables/Secrets，且 GITHUB_TOKEN 只读；
+    # 因此审阅使用 pull_request_target 在 base 仓库上下文运行（可读取 vars/secrets 并评论 PR）。
+    # 仓库 Variable AI_REVIEW_ENABLED 设为 true 时启用审阅；未设置时默认关闭（不运行、不发 PR 评论）
+    if: ${{ vars.AI_REVIEW_ENABLED == 'true' }}
+    # 只读权限 + PR 评论权限：禁止 AI Job 写入仓库或合并 PR
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout base repository (trusted code)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Read changed entry.json from PR head (data only)
+        id: changed
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          echo "found=false" >> "$GITHUB_OUTPUT"
+          git fetch --no-tags origin "refs/pull/${PR_NUMBER}/head:refs/remotes/pr/head"
+          head_rev=$(git rev-parse refs/remotes/pr/head)
+          if [ "$head_rev" != "$HEAD_SHA" ]; then
+            echo "PR head moved (${HEAD_SHA} -> ${head_rev}); this run is superseded, skipping."
+            exit 0
+          fi
+          mapfile -d '' -t changed < <(
+            git diff -z --name-only --diff-filter=ACMR "${BASE_SHA}...refs/remotes/pr/head" -- plugins \
+              | grep -zE '^plugins/[^/]+/entry\.json$' || true
+          )
+          if [ "${#changed[@]}" -eq 0 ]; then
+            echo "No plugins/<namespace>/entry.json changes; skipping review."
+            exit 0
+          fi
+          # 安全约定：只读取 PR 的 entry.json 作为纯数据，绝不 checkout/执行 PR 中的任何脚本或工作流
+          : > changed_entries.txt
+          for path in "${changed[@]}"; do
+            mode=$(git ls-tree refs/remotes/pr/head -- "$path" | awk '{print $1}')
+            if [ "$mode" != "100644" ] && [ "$mode" != "100755" ]; then
+              echo "Skip non-regular file: ${path} (${mode:-missing})"
+              continue
+            fi
+            mkdir -p "$(dirname "$path")"
+            git show "refs/remotes/pr/head:${path}" > "$path"
+            printf '%s\n' "$path" >> changed_entries.txt
+          done
+          if [ ! -s changed_entries.txt ]; then
+            echo "No reviewable entry.json files; skipping review."
+            exit 0
+          fi
+          echo "found=true" >> "$GITHUB_OUTPUT"
+          cat changed_entries.txt
+      - name: Generate review report
+        if: steps.changed.outputs.found == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AI_REVIEW_API_KEY: ${{ secrets.AI_REVIEW_API_KEY }}
+          AI_REVIEW_BASE_URL: ${{ vars.AI_REVIEW_BASE_URL }}
+          AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
+        run: |
+          mapfile -t changed < changed_entries.txt
+          python scripts/ai_review.py "${changed[@]}" > ai_review.md || true
+          cat ai_review.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment review on PR
+        if: steps.changed.outputs.found == 'true' && hashFiles('ai_review.md') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -s ai_review.md ]; then
+            gh pr comment "${{ github.event.pull_request.number }}" --body-file ai_review.md
+          fi
