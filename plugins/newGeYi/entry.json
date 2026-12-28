@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/registry-entry.schema.json",
+  "schema_version": 1,
+  "namespace": "newGeYi",
+  "repository": "https://github.com/2332239652/newGeYi",
+  "manifest_path": "olivos-plugin.json",
+  "manifest_ref": "v2.28.3",
+  "trust_tier": "community",
+  "sync_policy": "pinned",
+  "status": "active",
+  "default_channel": "stable",
+  "releases": [
+    {
+      "channel": "stable",
+      "tag": "v2.28.3",
+      "version": "2.28.3",
+      "svn": 22803,
+      "asset_name": "newGeYi.opk",
+      "download_url": "https://github.com/2332239652/newGeYi/releases/download/v2.28.3/newGeYi.opk",
+      "size": 3804791,
+      "sha256": "6311e76dcfb4e43df7f584adcac8fc5b17be2f4de48468bc364e09cf8b350dfb",
+      "changelog": "v2.28.3（2026-12-28）跨语言环境兼容与 OPK 首发"
+    }
+  ]
+}
