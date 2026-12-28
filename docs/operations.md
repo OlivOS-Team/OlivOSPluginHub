@@ -7,7 +7,7 @@
 | 工作流 | 触发条件 | 作用 |
 | --- | --- | --- |
 | `pr-check.yml` | Pull Request 修改 `plugins/**`、`bundles/**`、`schemas/**`、`config/**`、`scripts/**`、`site/**` 或工作流自身 | 校验变更条目/组合包与配置、构建 Vite + React 前端 |
-| `ai-review.yml` | `pull_request_target` 修改 `plugins/*/entry.json`（含 fork PR） | 在 base 仓库上下文可选生成确定性扫描报告与 AI 初审并评论到 PR |
+| `ai-review.yml` | `PR Check` 工作流成功完成后（`workflow_run`，含 fork PR） | 在 base 仓库上下文可选生成确定性扫描报告与 AI 初审并评论到 PR |
 | `publish-index.yml` | push 到 `main` 且修改上述路径、每天北京时间 04:00（UTC 20:00）定时、`repository_dispatch` 类型 `plugin-release`、手动 `workflow_dispatch` | 构建前端、全量校验、构建 `dist/`、可选同步 COS，并部署到 GitHub Pages |
 | `health-check.yml` | 每日定时（UTC 03:17）及手动 `workflow_dispatch` | 巡检已发布插件市场聚合索引中 active 插件资产的可达性与 SHA-256 |
 
@@ -30,8 +30,9 @@
 
 ## `ai-review.yml`
 
-- 触发：来自任意来源（包括 fork）的 Pull Request 通过 `pull_request_target`（`opened` / `synchronize` / `reopened`）修改 `plugins/*/entry.json`。fork PR 在普通 `pull_request` 事件下无法读取仓库 Variables/Secrets 且 `GITHUB_TOKEN` 只读，因此审阅改在 base 仓库上下文运行。
-- **显式开关**：仅当仓库 Variable `AI_REVIEW_ENABLED` 等于 `true` 时运行；未设置或设为其他值默认关闭（不运行、不生成/不评论报告）。
+- 触发：`PR Check` 工作流成功完成后，通过 `workflow_run` 在 base 仓库默认分支上下文运行（覆盖 fork PR）。fork PR 在普通 `pull_request` 事件下无法读取仓库 Variables/Secrets 且 `GITHUB_TOKEN` 只读；`pull_request_target` 在公开仓库默认被 GitHub 限制，因此改用 `workflow_run`。
+- 通过 GitHub API 按 `workflow_run.head_repository` + `head_branch` 查找仍在打开的 PR，核对 `head_sha` 并读取 `base.sha` / `head.sha`；PR 头提交已变化时跳过（由新的运行处理）。仅当变更包含 `plugins/*/entry.json` 时继续。
+- **显式开关**：仅当仓库 Variable `AI_REVIEW_ENABLED` 等于 `true` 且触发运行为 `pull_request` 事件、成功完成时运行；未设置或设为其他值默认关闭（不运行、不生成/不评论报告）。
 - 权限仅 `contents: read` + `pull-requests: write`，AI 审阅不能写仓库或合并 PR；最终合并权始终归人类维护者。
 - **安全约定**：只在 base 分支 checkout 可信代码并运行其 `scripts/ai_review.py`；通过 `refs/pull/<number>/head` 获取 PR 变更列表后，只把变更的 `plugins/*/entry.json`（普通文件）作为纯数据写入工作区，绝不 checkout/执行 PR 中的脚本、工作流或其他代码。
 - 对变更条目运行 `scripts/ai_review.py`：
@@ -203,7 +204,7 @@ python scripts/sync_cos.py --dist-dir dist --dry-run
 
 | 名称 | 类型 | 默认 | 用途 |
 | --- | --- | --- | --- |
-| `AI_REVIEW_ENABLED` | Variable | 关闭 | 审阅总开关：仅当设为 `true` 时运行 `ai-review.yml`（`pull_request_target`，对 fork PR 同样生效）；未设置或设为其他值默认关闭 |
+| `AI_REVIEW_ENABLED` | Variable | 关闭 | 审阅总开关：仅当设为 `true` 时运行 `ai-review.yml`（`workflow_run`，对 fork PR 同样生效）；未设置或设为其他值默认关闭 |
 | `AI_REVIEW_API_KEY` | Secret | 无 | 可选，OpenAI 兼容接口 Key；未配置则跳过 AI 初审，仅保留确定性报告 |
 | `AI_REVIEW_BASE_URL` | Variable | `https://api.openai.com/v1` | 可选，AI 接口基地址 |
 | `AI_REVIEW_MODEL` | Variable | `gpt-4o-mini` | 可选，AI 模型名 |
