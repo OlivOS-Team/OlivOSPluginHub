@@ -1,10 +1,9 @@
 name: AI Review
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
-    paths:
-      - "plugins/*/entry.json"
+  workflow_run:
+    workflows: ["PR Check"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -13,9 +12,10 @@ jobs:
   ai-review:
     runs-on: ubuntu-latest
     # fork PR 在 pull_request 事件下拿不到仓库 Variables/Secrets，且 GITHUB_TOKEN 只读；
-    # 因此审阅使用 pull_request_target 在 base 仓库上下文运行（可读取 vars/secrets 并评论 PR）。
+    # 公开仓库对 pull_request_target 默认限制，因此由 PR Check 完成后用 workflow_run 在 base 仓库上下文运行
+    # （workflow 定义固定来自默认分支，可读取 vars/secrets 并向 PR 评论）。
     # 仓库 Variable AI_REVIEW_ENABLED 设为 true 时启用审阅；未设置时默认关闭（不运行、不发 PR 评论）
-    if: ${{ vars.AI_REVIEW_ENABLED == 'true' }}
+    if: ${{ vars.AI_REVIEW_ENABLED == 'true' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' }}
     # 只读权限 + PR 评论权限：禁止 AI Job 写入仓库或合并 PR
     permissions:
       contents: read
@@ -33,15 +33,31 @@ jobs:
       - name: Read changed entry.json from PR head (data only)
         id: changed
         env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
         run: |
           echo "found=false" >> "$GITHUB_OUTPUT"
+          head_owner="${HEAD_REPO%%/*}"
+          # workflow_run.pull_requests 对 fork PR 可能为空，按 head 仓库与分支查询仍在打开的 PR
+          PR_NUMBER=$(gh api "repos/${GITHUB_REPOSITORY}/pulls" \
+            -f state=open -f head="${head_owner}:${HEAD_BRANCH}" \
+            --jq '.[0].number // empty' || true)
+          if [ -z "$PR_NUMBER" ]; then
+            echo "No open PR found for ${HEAD_REPO}:${HEAD_BRANCH}; skipping."
+            exit 0
+          fi
+          PR_INFO=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '[.base.sha, .head.sha] | @tsv')
+          IFS=$'\t' read -r BASE_SHA PR_HEAD_SHA <<< "$PR_INFO"
+          if [ "$PR_HEAD_SHA" != "$HEAD_SHA" ]; then
+            echo "PR head moved (${HEAD_SHA} -> ${PR_HEAD_SHA}); this run is superseded, skipping."
+            exit 0
+          fi
           git fetch --no-tags origin "refs/pull/${PR_NUMBER}/head:refs/remotes/pr/head"
           head_rev=$(git rev-parse refs/remotes/pr/head)
           if [ "$head_rev" != "$HEAD_SHA" ]; then
-            echo "PR head moved (${HEAD_SHA} -> ${head_rev}); this run is superseded, skipping."
+            echo "Fetched PR head mismatch (${HEAD_SHA} -> ${head_rev}); skipping."
             exit 0
           fi
           mapfile -d '' -t changed < <(
@@ -68,6 +84,7 @@ jobs:
             echo "No reviewable entry.json files; skipping review."
             exit 0
           fi
+          echo "pr_number=${PR_NUMBER}" >> "$GITHUB_OUTPUT"
           echo "found=true" >> "$GITHUB_OUTPUT"
           cat changed_entries.txt
       - name: Generate review report
@@ -87,5 +104,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -s ai_review.md ]; then
-            gh pr comment "${{ github.event.pull_request.number }}" --body-file ai_review.md
+            gh pr comment "${{ steps.changed.outputs.pr_number }}" --body-file ai_review.md
           fi
