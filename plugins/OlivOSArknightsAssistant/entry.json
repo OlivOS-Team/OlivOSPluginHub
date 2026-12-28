@@ -6,14 +6,23 @@
   "manifest_path": "olivos-plugin.json",
   "manifest_ref": "main",
   "trust_tier": "verified",
-  "sync_policy": "auto_release",
+  "sync_policy": "pinned",
   "status": "active",
   "default_channel": "stable",
-  "auto_release": {
-    "asset_name": "OlivOSArknightsAssistant.opk",
-    "include_prerelease": false,
-    "keep_history": 3
-  },
+  "releases": [
+    {
+      "channel": "stable",
+      "tag": "v1.0.3",
+      "version": "1.0.3",
+      "svn": 21,
+      "asset_name": "OlivOSArknightsAssistant.opk",
+      "download_url": "https://github.com/lunzhiPenxil/OlivOSArknightsAssistant/releases/download/v1.0.3/OlivOSArknightsAssistant.opk",
+      "size": 2302825,
+      "sha256": "1dac0313b814b053117c02584055767fa5b4be73bdc74055c3cd34434a3861c5",
+      "changelog": "v1.0.3 更新：\n- 放弃猜干员时与猜中一样展示干员立绘结算图片\n- 结算图片复用单抽「获得干员」画面与头像/立绘缓存，文字模式下不发送图片，生成失败回退纯文字\n- 版本 1.0.3 / svn 21 / compatible_svn 190",
+      "published_at": "2026-12-27T17:36:31Z"
+    }
+  ],
   "override": {
     "direct_mirrors": []
   },
