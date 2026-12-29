@@ -425,6 +425,35 @@ export function resolveBundleMembers(bundle, pluginsByNamespace = new Map()) {
   }));
 }
 
+export const BUNDLE_SCREENSHOT_LIMIT = 24;
+
+export function collectBundleScreenshots(members, { limit = BUNDLE_SCREENSHOT_LIMIT } = {}) {
+  const max =
+    typeof limit === "number" && Number.isFinite(limit) && limit > 0
+      ? Math.floor(limit)
+      : BUNDLE_SCREENSHOT_LIMIT;
+  const seenUrls = new Set();
+  const items = [];
+  for (const member of Array.isArray(members) ? members : []) {
+    if (items.length >= max) break;
+    if (!member || typeof member !== "object") continue;
+    const namespace = str(member.namespace);
+    const name = str(member.name) || namespace || "成员插件";
+    const screenshots = Array.isArray(member.screenshots) ? member.screenshots : [];
+    let imageNo = 0;
+    for (const rawUrl of screenshots) {
+      if (items.length >= max) break;
+      const url = safeUrl(rawUrl);
+      if (!url || seenUrls.has(url)) continue;
+      seenUrls.add(url);
+      imageNo += 1;
+      const label = `${name} 预览图 ${imageNo}`;
+      items.push({ url, alt: label, caption: label });
+    }
+  }
+  return items;
+}
+
 export function buildBundleSearchText(bundle, pluginsByNamespace = new Map()) {
   const memberText = (bundle.plugins || []).flatMap((ref) => {
     const plugin = pluginsByNamespace.get(ref.namespace);
