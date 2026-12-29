@@ -16,24 +16,9 @@ import { ExternalLink, TrustBadge } from "../components/Common.jsx";
 import Markdown from "../components/Markdown.jsx";
 import StarMapTrigger from "../components/StarMapTrigger.jsx";
 import StarMapModal from "../components/StarMapModal.jsx";
+import ScreenshotGallery from "../components/ScreenshotGallery.jsx";
 
 const detailCache = new Map();
-
-function Screenshot({ url, alt }) {
-  const [failed, setFailed] = useState(false);
-  if (failed) return null;
-  return (
-    <figure>
-      <img
-        src={url}
-        alt={alt}
-        loading="lazy"
-        referrerPolicy="no-referrer"
-        onError={() => setFailed(true)}
-      />
-    </figure>
-  );
-}
 
 function DetailSection({ title, children }) {
   return (
@@ -313,17 +298,13 @@ export default function DetailPage({ index, namespace, backHash }) {
         ? (() => {
             const screenshots = detail.screenshots.map(safeUrl).filter(Boolean);
             if (!screenshots.length) return null;
+            const items = screenshots.map((url, indexNo) => {
+              const label = `${plugin.name} 预览图 ${indexNo + 1}`;
+              return { url, alt: label, caption: label };
+            });
             return (
               <DetailSection title="预览图">
-                <div className="screenshot-grid">
-                  {screenshots.map((url, indexNo) => (
-                    <Screenshot
-                      key={url}
-                      url={url}
-                      alt={`${plugin.name} 预览图 ${indexNo + 1}`}
-                    />
-                  ))}
-                </div>
+                <ScreenshotGallery items={items} />
               </DetailSection>
             );
           })()

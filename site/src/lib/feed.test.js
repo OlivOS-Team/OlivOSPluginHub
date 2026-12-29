@@ -2,12 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  BUNDLE_SCREENSHOT_LIMIT,
   CATEGORIES,
   CATEGORY_LABELS,
   DEFAULT_SORT,
   SORT_OPTIONS,
   TAG_LABELS,
   buildSearchText,
+  collectBundleScreenshots,
   filterPlugins,
   formatDate,
   formatDateTime,
@@ -175,4 +177,60 @@ test("sort options default to published_at and include namespace sort", () => {
   assert.deepEqual(sortPlugins(plugins, "namespace").map((item) => item.namespace), ["Alpha", "Beta", "Zeta"]);
   assert.deepEqual(sortPlugins(plugins, "name").map((item) => item.name), ["Alpha", "Beta", "Zeta"]);
   assert.deepEqual(sortPlugins(plugins, "trust").map((item) => item.namespace), ["Alpha", "Beta", "Zeta"]);
+});
+
+test("collectBundleScreenshots aggregates member screenshots in order", () => {
+  const items = collectBundleScreenshots(
+    [
+      {
+        namespace: "Alpha",
+        name: "插件 A",
+        screenshots: [
+          "https://example.com/a1.png",
+          "javascript:alert(1)",
+          "https://example.com/a2.png",
+        ],
+      },
+      {
+        namespace: "Beta",
+        name: "插件 B",
+        screenshots: [
+          "https://example.com/a1.png",
+          "http://example.com/b0.png",
+          "https://example.com/b1.png",
+        ],
+      },
+      { namespace: "Gamma", name: "", screenshots: null },
+      null,
+    ],
+    { limit: 10 }
+  );
+  assert.deepEqual(items, [
+    { url: "https://example.com/a1.png", alt: "插件 A 预览图 1", caption: "插件 A 预览图 1" },
+    { url: "https://example.com/a2.png", alt: "插件 A 预览图 2", caption: "插件 A 预览图 2" },
+    { url: "https://example.com/b1.png", alt: "插件 B 预览图 1", caption: "插件 B 预览图 1" },
+  ]);
+});
+
+test("collectBundleScreenshots applies the default limit and tolerates invalid input", () => {
+  const screenshots = Array.from(
+    { length: BUNDLE_SCREENSHOT_LIMIT + 6 },
+    (_, indexNo) => `https://example.com/${indexNo}.png`
+  );
+  const items = collectBundleScreenshots([{ namespace: "Big", name: "大插件", screenshots }]);
+  assert.equal(items.length, BUNDLE_SCREENSHOT_LIMIT);
+  assert.equal(items[0].alt, "大插件 预览图 1");
+  assert.equal(items[items.length - 1].alt, `大插件 预览图 ${BUNDLE_SCREENSHOT_LIMIT}`);
+  assert.deepEqual(collectBundleScreenshots(null), []);
+  assert.deepEqual(collectBundleScreenshots([{ name: "Empty", screenshots: [] }]), []);
+  assert.deepEqual(
+    collectBundleScreenshots([{ namespace: "FallbackName", screenshots: ["https://example.com/x.png"] }]),
+    [
+      {
+        url: "https://example.com/x.png",
+        alt: "FallbackName 预览图 1",
+        caption: "FallbackName 预览图 1",
+      },
+    ]
+  );
 });

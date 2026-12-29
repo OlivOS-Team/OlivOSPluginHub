@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import {
+  BUNDLE_SCREENSHOT_LIMIT,
   CATEGORY_LABELS,
   DEFAULT_SORT,
   STATUS_LABELS,
+  collectBundleScreenshots,
   formatTagLabel,
   isCategoryTag,
   resolveBundleMembers,
@@ -14,8 +16,11 @@ import { useMarketNetwork } from "../lib/MarketNetworkContext.jsx";
 import { ExternalLink, StateBox, TrustBadge } from "../components/Common.jsx";
 import StarMapTrigger from "../components/StarMapTrigger.jsx";
 import StarMapModal from "../components/StarMapModal.jsx";
+import ScreenshotGallery from "../components/ScreenshotGallery.jsx";
 
 const bundleDetailCache = new Map();
+const memberDetailCache = new Map();
+const bundleScreenshotCache = new Map();
 
 function filterHref(overrides) {
   return hashForFilters({
@@ -40,15 +45,26 @@ function BundleSection({ title, children }) {
 }
 
 export default function BundleDetailPage({ index, bundleId }) {
-  const { fetchBundleDetail, resolveDownloadAsset, activeSourceId } = useMarketNetwork();
+  const { fetchBundleDetail, fetchDetail, resolveDownloadAsset, activeSourceId } = useMarketNetwork();
   const summary = index.bundles.find((item) => item.bundle_id === bundleId) || null;
   const pluginsByNamespace = useMemo(
     () => new Map(index.plugins.map((plugin) => [plugin.namespace, plugin])),
     [index.plugins]
   );
+  const memberNamespaces = useMemo(
+    () =>
+      summary && Array.isArray(summary.plugins)
+        ? summary.plugins
+            .map((ref) => (typeof ref === "string" ? ref : ref && ref.namespace))
+            .filter((namespace) => typeof namespace === "string" && namespace)
+        : [],
+    [summary]
+  );
+  const memberNamespaceKey = memberNamespaces.join(",");
   const [state, setState] = useState({ status: "idle", detail: null, error: "" });
   const [reloadKey, setReloadKey] = useState(0);
   const [starMapOpen, setStarMapOpen] = useState(false);
+  const [memberScreenshots, setMemberScreenshots] = useState([]);
   const cacheKey = `${activeSourceId || "default"}:${bundleId}`;
 
   useEffect(() => {
@@ -78,6 +94,60 @@ export default function BundleDetailPage({ index, bundleId }) {
       cancelled = true;
     };
   }, [bundleId, cacheKey, fetchBundleDetail, summary, reloadKey]);
+
+  useEffect(() => {
+    if (!summary || !memberNamespaceKey) {
+      setMemberScreenshots([]);
+      return undefined;
+    }
+    const cachedItems = bundleScreenshotCache.get(cacheKey);
+    if (cachedItems) {
+      setMemberScreenshots(cachedItems);
+      return undefined;
+    }
+    let cancelled = false;
+    setMemberScreenshots([]);
+    const sourceKey = activeSourceId || "default";
+    const requests = memberNamespaces.map((namespace) => {
+      const key = `${sourceKey}:${namespace}`;
+      const cachedDetail = memberDetailCache.get(key);
+      if (cachedDetail) return Promise.resolve(cachedDetail);
+      return fetchDetail(namespace).then((data) => {
+        memberDetailCache.set(key, data);
+        return data;
+      });
+    });
+    Promise.allSettled(requests).then((results) => {
+      if (cancelled) return;
+      const entries = results.map((result, position) => {
+        const namespace = memberNamespaces[position];
+        const plugin = pluginsByNamespace.get(namespace);
+        const detailData = result.status === "fulfilled" ? result.value : null;
+        return {
+          namespace,
+          name: (plugin && plugin.name) || (detailData && detailData.name) || namespace,
+          screenshots:
+            detailData && Array.isArray(detailData.screenshots) ? detailData.screenshots : [],
+        };
+      });
+      const items = collectBundleScreenshots(entries);
+      if (results.every((result) => result.status === "fulfilled")) {
+        bundleScreenshotCache.set(cacheKey, items);
+      }
+      setMemberScreenshots(items);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    activeSourceId,
+    cacheKey,
+    fetchDetail,
+    memberNamespaceKey,
+    memberNamespaces,
+    pluginsByNamespace,
+    summary,
+  ]);
 
   if (!summary) {
     return (
@@ -228,6 +298,19 @@ export default function BundleDetailPage({ index, bundleId }) {
         label="打开星图 - 组合包插件关系可视化"
         onClick={() => setStarMapOpen(true)}
       />
+
+      {memberScreenshots.length ? (
+        <BundleSection title="预览图">
+          <p className="screenshot-source-note">
+            以下预览图自动汇总自组合包成员插件
+            {memberScreenshots.length >= BUNDLE_SCREENSHOT_LIMIT
+              ? `（最多展示 ${BUNDLE_SCREENSHOT_LIMIT} 张）`
+              : ""}
+            。
+          </p>
+          <ScreenshotGallery items={memberScreenshots} />
+        </BundleSection>
+      ) : null}
 
       <BundleSection title={`包含插件（${members.length}）`}>
         <div className="bundle-plugin-list">
