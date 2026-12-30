@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/registry-entry.schema.json",
+  "schema_version": 1,
+  "namespace": "OlivaDiceLogExporter",
+  "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+  "manifest_path": "market/OlivaDiceLogExporter/olivos-plugin.json",
+  "manifest_ref": "main",
+  "trust_tier": "verified",
+  "sync_policy": "auto_release",
+  "status": "active",
+  "default_channel": "stable",
+  "override": {
+    "direct_mirrors": []
+  },
+  "review_note": "",
+  "auto_release": {
+    "asset_name": "OlivaDiceLogExporter.opk",
+    "include_prerelease": false,
+    "keep_history": 3
+  }
+}
