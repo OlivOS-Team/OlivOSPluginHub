@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivOSArknightsAssistant",
+  "name": "明日方舟助手",
+  "author": "仑质",
+  "summary": "明日方舟助手：寻访模拟、卡池与记录、干员图鉴与公招计算、理智工具、提醒、猜干员与 WebUI 管理",
+  "description": "明日方舟助手机器人插件：\n- 模拟寻访：单抽/十连，支持图片/文字模式，图片贴近游戏原版寻访结果与单抽获得干员结算画面\n- 多卡池切换、卡池数据在线与定时自动更新、抽卡记录、统计与 Box 查询\n- 干员档案/技能/培养材料查询、公招标签组合计算（干员数据运行期联网同步，不内置进 OPK）\n- 理智与合成玉计算、理智回满提醒与每日签到提醒、猜干员对比小游戏\n- WebUI 管理页面：全局设置、缓存浏览、手动刷新缓存与更新指令开关\n- KOOK / QQ 官方机器人交互按钮与图片合成适配",
+  "category": "utility",
+  "tags": [
+    "明日方舟",
+    "寻访模拟",
+    "抽卡记录",
+    "干员图鉴",
+    "公招计算",
+    "游戏助手"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/lunzhiPenxil/OlivOSArknightsAssistant",
+    "repository": "https://github.com/lunzhiPenxil/OlivOSArknightsAssistant",
+    "docs": "https://github.com/lunzhiPenxil/OlivOSArknightsAssistant#readme",
+    "issues": "https://github.com/lunzhiPenxil/OlivOSArknightsAssistant/issues",
+    "forum": ""
+  },
+  "maintainers": [
+    {
+      "name": "仑质",
+      "github": "lunzhiPenxil"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2027-01-02T01:09:41Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.3",
+    "svn": 21,
+    "tag": "v1.0.3",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "OlivOSArknightsAssistant.opk",
+      "size": 2302825,
+      "sha256": "1dac0313b814b053117c02584055767fa5b4be73bdc74055c3cd34434a3861c5",
+      "origin_url": "https://github.com/lunzhiPenxil/OlivOSArknightsAssistant/releases/download/v1.0.3/OlivOSArknightsAssistant.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": [
+        {
+          "package": "Pillow",
+          "import_name": "PIL",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": ""
+        },
+        {
+          "package": "requests",
+          "import_name": "requests",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": ""
+        }
+      ]
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2027-01-02T01:10:19Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": true,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-27T17:36:31Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.3",
+      "svn": 21,
+      "tag": "v1.0.3",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivOSArknightsAssistant.opk",
+        "size": 2302825,
+        "sha256": "1dac0313b814b053117c02584055767fa5b4be73bdc74055c3cd34434a3861c5",
+        "origin_url": "https://github.com/lunzhiPenxil/OlivOSArknightsAssistant/releases/download/v1.0.3/OlivOSArknightsAssistant.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-27T17:36:31Z",
+      "compatible_svn": 190,
+      "changelog": "v1.0.3 更新：\n- 放弃猜干员时与猜中一样展示干员立绘结算图片\n- 结算图片复用单抽「获得干员」画面与头像/立绘缓存，文字模式下不发送图片，生成失败回退纯文字\n- 版本 1.0.3 / svn 21 / compatible_svn 190"
+    },
+    {
+      "channel": "stable",
+      "version": "1.0.2",
+      "svn": 20,
+      "tag": "v1.0.2",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivOSArknightsAssistant.opk",
+        "size": 2302768,
+        "sha256": "67113f3f9ab2676303b7cc06c32bd9ed49380e35dc315fe7624b517126a25255",
+        "origin_url": "https://github.com/lunzhiPenxil/OlivOSArknightsAssistant/releases/download/v1.0.2/OlivOSArknightsAssistant.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-27T17:03:19Z",
+      "compatible_svn": 190,
+      "changelog": "v1.0.2 更新：\n- 猜干员提高难度：开局不再直接透露分支或其他属性\n- 提示次数缩减为 2 次，每次只给一个信息，并且仅限「位置」和「星级」\n- 移除特性、名称遮罩等提示；分支/阵营/位置等信息通过猜错后的对比反馈获得\n- 版本 1.0.2 / svn 20 / compatible_svn 190"
+    },
+    {
+      "channel": "stable",
+      "version": "1.0.1",
+      "svn": 19,
+      "tag": "v1.0.1",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivOSArknightsAssistant.opk",
+        "size": 2302997,
+        "sha256": "1f8fc12403eec8cede588a08143ebe4d6416f07879e5808c82463125f4dfe057",
+        "origin_url": "https://github.com/lunzhiPenxil/OlivOSArknightsAssistant/releases/download/v1.0.1/OlivOSArknightsAssistant.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-26T22:10:01Z",
+      "compatible_svn": 190,
+      "changelog": "v1.0.1 更新：\n- 修正猜干员指令引导：提示/放弃使用完整 `/方舟 猜干员 ...` 指令，并按剩余提示数量动态提示\n- 调整所有交互按钮布局：主要操作（十连、我猜是…、再来）放在下排作为大按钮，上排放置次要操作\n- 修复按钮标签截断与「结束」歧义（改为「放弃」），避免误导\n- 干员数据未载入时不再引导发送默认关闭的更新指令\n- 版本 1.0.1 / svn 19 / compatible_svn 190"
+    }
+  ]
+}

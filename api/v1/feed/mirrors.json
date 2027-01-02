@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-22T00:00:00Z",
+  "probe": {
+    "github_raw_target": "https://raw.githubusercontent.com/OlivOS-Team/OlivOSPluginHub/main/config/probe.txt",
+    "github_release_target": "https://github.com/OlivOS-Team/OlivOSPluginHub/releases/download/probe/probe.bin",
+    "expected_sha256": "713fd58301a5836f9247ee80baecb554f844c097f942810591c3722c40d925fc",
+    "max_bytes": 32768,
+    "timeout_ms": 4000
+  },
+  "mirrors": [
+    {
+      "id": "direct",
+      "name": "GitHub 直连",
+      "type": "direct",
+      "applies_to": [
+        "github.com",
+        "raw.githubusercontent.com"
+      ],
+      "cors_hint": "raw_only",
+      "region": "global",
+      "priority": 100,
+      "enabled": true,
+      "note": "海外网络或本地已开启全局代理时推荐"
+    },
+    {
+      "id": "gh-proxy-com",
+      "name": "GH-Proxy (gh-proxy.com)",
+      "type": "prefix",
+      "base_url": "https://gh-proxy.com/",
+      "applies_to": [
+        "github.com",
+        "raw.githubusercontent.com"
+      ],
+      "cors_hint": "supported",
+      "region": "cn",
+      "priority": 10,
+      "enabled": true,
+      "note": "公共加速节点，由客户端按 SHA-256 强制验签防篡改"
+    },
+    {
+      "id": "ghfast-top",
+      "name": "GHFast (ghfast.top)",
+      "type": "prefix",
+      "base_url": "https://ghfast.top/",
+      "applies_to": [
+        "github.com",
+        "raw.githubusercontent.com"
+      ],
+      "cors_hint": "supported",
+      "region": "cn",
+      "priority": 20,
+      "enabled": true,
+      "note": "公共加速节点"
+    },
+    {
+      "id": "gh-proxy-org",
+      "name": "GH-Proxy (gh-proxy.org)",
+      "type": "prefix",
+      "base_url": "https://gh-proxy.org/",
+      "applies_to": [
+        "github.com",
+        "raw.githubusercontent.com"
+      ],
+      "cors_hint": "supported",
+      "region": "cn",
+      "priority": 30,
+      "enabled": true,
+      "note": "公共加速节点，由客户端按 SHA-256 强制验签防篡改"
+    },
+    {
+      "id": "fastgit-cc",
+      "name": "FastGit (fastgit.cc)",
+      "type": "prefix",
+      "base_url": "https://fastgit.cc/",
+      "applies_to": [
+        "github.com",
+        "raw.githubusercontent.com"
+      ],
+      "cors_hint": "supported",
+      "region": "cn",
+      "priority": 40,
+      "enabled": true,
+      "note": "公共加速节点"
+    },
+    {
+      "id": "hub-ddayh",
+      "name": "Hub Ddayh (hub.ddayh.com)",
+      "type": "prefix",
+      "base_url": "https://hub.ddayh.com/",
+      "applies_to": [
+        "github.com",
+        "raw.githubusercontent.com"
+      ],
+      "cors_hint": "supported",
+      "region": "cn",
+      "priority": 50,
+      "enabled": true,
+      "note": "公共加速节点"
+    },
+    {
+      "id": "gh-monlor",
+      "name": "GH Monlor (gh.monlor.com)",
+      "type": "prefix",
+      "base_url": "https://gh.monlor.com/",
+      "applies_to": [
+        "github.com",
+        "raw.githubusercontent.com"
+      ],
+      "cors_hint": "supported",
+      "region": "cn",
+      "priority": 60,
+      "enabled": true,
+      "note": "公共加速节点"
+    },
+    {
+      "id": "xsadwsd-kdns-fr",
+      "name": "KDNS (xsadwsd.kdns.fr)",
+      "type": "prefix",
+      "base_url": "https://xsadwsd.kdns.fr/",
+      "applies_to": [
+        "github.com",
+        "raw.githubusercontent.com"
+      ],
+      "cors_hint": "supported",
+      "region": "cn",
+      "priority": 70,
+      "enabled": true,
+      "note": "公共加速节点"
+    }
+  ]
+}

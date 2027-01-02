@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "namespace": "newGeYi",
+  "name": "歌伊",
+  "author": "newGeYi",
+  "summary": "通用 AI 对话框架，支持多人群聊、长期记忆、私聊 GAL 剧情存档、自拍与语音。",
+  "description": "newGeYi 是为 OlivOS 打造的通用 AI 对话框架。 歌伊是随附的示例角色。换上你的人设和世界书，接入一个模型渠道，就能让同一个角色在群里接话、在私聊里陪你续写故事。群聊按发言人衔接追问，私聊可切换日常与剧情共演，支持好感度、旁白和独立存档。可选图片理解、自拍和语音。可视化面板支持多渠道路由与故障转移。\n\n使用前请配置自己的模型服务和管理员。聊天会保存到本地数据库，相关上下文可能发送到你配置的第三方服务，请告知群成员。插件支持主动消息和后台整理，建议先在测试群检查权限与用量。生图需自行提供立绘和服务凭据，联网问答可选装漫游插件。图片卡片需要中文字体，不可用时回退文字。\n\n安装后发「歌伊菜单」，私聊发「歌伊私聊菜单」。升级前请备份状态目录，目录版与 OPK 不要同时启用。授权条款请阅读仓库 LICENSE。",
+  "category": "entertainment",
+  "tags": [
+    "ai",
+    "群聊",
+    "记忆",
+    "角色扮演",
+    "剧情",
+    "webui"
+  ],
+  "license": "LicenseRef-MITNC-1.0",
+  "trust_tier": "community",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "https://raw.githubusercontent.com/2332239652/newGeYi/v2.28.3/webui/assets/geyi-avatar.webp",
+  "links": {
+    "homepage": "https://github.com/2332239652/newGeYi",
+    "repository": "https://github.com/2332239652/newGeYi",
+    "docs": "https://github.com/2332239652/newGeYi/blob/main/README.md",
+    "issues": "https://github.com/2332239652/newGeYi/issues",
+    "forum": ""
+  },
+  "maintainers": [
+    {
+      "name": "newGeYi"
+    }
+  ],
+  "screenshots": [
+    "https://raw.githubusercontent.com/2332239652/newGeYi/v2.28.3/market/menu.png",
+    "https://raw.githubusercontent.com/2332239652/newGeYi/v2.28.3/market/story.png",
+    "https://raw.githubusercontent.com/2332239652/newGeYi/v2.28.3/market/guess.png"
+  ],
+  "generated_at": "2027-01-02T01:09:41Z",
+  "latest": {
+    "channel": "stable",
+    "version": "2.28.3",
+    "svn": 22803,
+    "tag": "v2.28.3",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "newGeYi.opk",
+      "size": 3804791,
+      "sha256": "6311e76dcfb4e43df7f584adcac8fc5b17be2f4de48468bc364e09cf8b350dfb",
+      "origin_url": "https://github.com/2332239652/newGeYi/releases/download/v2.28.3/newGeYi.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [
+        {
+          "namespace": "geyi_bili_wanderer"
+        },
+        {
+          "namespace": "OlivaDiceCore"
+        },
+        {
+          "namespace": "OlivOSOnebotV11"
+        }
+      ],
+      "conflicts": [],
+      "python": [
+        {
+          "package": "requests",
+          "import_name": "requests",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": ""
+        },
+        {
+          "package": "urllib3",
+          "import_name": "urllib3",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": ""
+        },
+        {
+          "package": "Pillow",
+          "import_name": "PIL",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": "图片卡片与生图参考处理"
+        },
+        {
+          "package": "OlivaDiceCore",
+          "import_name": "OlivaDiceCore",
+          "specifier": "",
+          "optional": true,
+          "builtin_expected": false,
+          "reason": "可选宿主插件提供的联动接口，不需要用 pip 安装"
+        },
+        {
+          "package": "OlivOSOnebotV11",
+          "import_name": "OlivOSOnebotV11",
+          "specifier": "",
+          "optional": true,
+          "builtin_expected": false,
+          "reason": "可选宿主插件提供的联动接口，不需要用 pip 安装"
+        }
+      ]
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2027-01-02T01:10:00Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 10000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "onebot",
+        "platform": "qq",
+        "model": "all"
+      },
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": true,
+      "has_menu": true,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-28T01:29:59Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "2.28.3",
+      "svn": 22803,
+      "tag": "v2.28.3",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "newGeYi.opk",
+        "size": 3804791,
+        "sha256": "6311e76dcfb4e43df7f584adcac8fc5b17be2f4de48468bc364e09cf8b350dfb",
+        "origin_url": "https://github.com/2332239652/newGeYi/releases/download/v2.28.3/newGeYi.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-28T01:29:59Z",
+      "compatible_svn": 190,
+      "changelog": "v2.28.3（2026-12-28）跨语言环境兼容与 OPK 首发"
+    }
+  ]
+}

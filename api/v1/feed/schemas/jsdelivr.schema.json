@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plugin.olivos.run/api/v1/feed/schemas/jsdelivr.schema.json",
+  "title": "OlivOS Plugin Market jsDelivr Mirrors Configuration (jsdelivr.json)",
+  "description": "jsDelivr 备用接口的专用域名镜像与探针配置，与 mirrors.json 同级但相互独立。",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "updated_at",
+    "feed_base_template",
+    "probe",
+    "mirrors"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "feed_base_template": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 512,
+      "pattern": "^https://[^\\s]*\\{host\\}[^\\s]*$"
+    },
+    "probe": {
+      "type": "object",
+      "required": [
+        "url_template",
+        "expected_sha256",
+        "max_bytes",
+        "timeout_ms"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "url_template": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 512,
+          "pattern": "^https://[^\\s]*\\{host\\}[^\\s]*$"
+        },
+        "expected_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 65536
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 30000
+        }
+      }
+    },
+    "mirrors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "host",
+          "region",
+          "priority",
+          "enabled"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "host": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 255,
+            "pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$"
+          },
+          "region": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    }
+  }
+}

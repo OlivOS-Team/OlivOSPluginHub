@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaDiceCore",
+  "name": "OlivaDice核心模块",
+  "author": "lunzhiPenxil",
+  "summary": "OlivaDice 核心模块，提供骰子功能与基础管理支持，是绝大多数其他模块的前置依赖。",
+  "description": "本模块为OlivaDice的核心模块，提供了所有必须的骰子功能以及基础的管理支持，几乎所有的其它模块都依赖这个模块。",
+  "category": "core",
+  "tags": [
+    "olivadice",
+    "dice",
+    "trpg",
+    "core",
+    "official"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "official",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/OlivOS-Team/OlivaDiceCore",
+    "repository": "https://github.com/OlivOS-Team/OlivaDiceCore",
+    "docs": "https://github.com/OlivOS-Team/OlivaDiceCore#readme",
+    "issues": "https://github.com/OlivOS-Team/OlivaDiceCore/issues",
+    "forum": ""
+  },
+  "maintainers": [
+    {
+      "name": "OlivOS-Team",
+      "github": "OlivOS-Team",
+      "url": "https://github.com/OlivOS-Team"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2027-01-02T01:09:41Z",
+  "latest": {
+    "channel": "stable",
+    "version": "3.5.38",
+    "svn": 1238,
+    "tag": "3.5.38",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "OlivaDiceCore.opk",
+      "size": 312923,
+      "sha256": "91d723528300474c34df0b33f65fe0d7d356336143d6a54bcd2b64041f7130e5",
+      "origin_url": "https://github.com/OlivOS-Team/OlivaDiceCore/releases/download/3.5.38/OlivaDiceCore.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": [
+        {
+          "package": "psutil",
+          "import_name": "psutil",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": "系统状态监控"
+        },
+        {
+          "package": "requests",
+          "import_name": "requests",
+          "specifier": "",
+          "optional": false,
+          "builtin_expected": true,
+          "reason": "网络请求"
+        },
+        {
+          "package": "openpyxl",
+          "import_name": "openpyxl",
+          "specifier": "",
+          "optional": true,
+          "builtin_expected": true,
+          "reason": "Excel 角色卡导入导出（可选）"
+        },
+        {
+          "package": "pyyaml",
+          "import_name": "yaml",
+          "specifier": "",
+          "optional": true,
+          "builtin_expected": true,
+          "reason": "YAML 配置解析（可选）"
+        },
+        {
+          "package": "pyjson5",
+          "import_name": "pyjson5",
+          "specifier": "",
+          "optional": true,
+          "builtin_expected": true,
+          "reason": "JSON5 配置解析（可选）"
+        }
+      ]
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2027-01-02T01:10:03Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 20000,
+    "message_mode": "old_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": false,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-29T11:09:12Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "3.5.38",
+      "svn": 1238,
+      "tag": "3.5.38",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceCore.opk",
+        "size": 312923,
+        "sha256": "91d723528300474c34df0b33f65fe0d7d356336143d6a54bcd2b64041f7130e5",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceCore/releases/download/3.5.38/OlivaDiceCore.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-29T11:09:12Z",
+      "compatible_svn": 190,
+      "changelog": "+ 掷骰与检定|完善 OneDice 运算与检定详情配置，新增检定表达式与映射导出 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 掷骰与检定|新增科学表达式显示、录入条数、指定骰点与 Markdown 回复开关 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 掷骰与检定|SC、成长及对抗检定支持指定骰点，检定理由改为带理由回复词 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 掷骰与检定|指定骰点显示优化为括号整数，统一检定骰点详情显示限制 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 掷骰与检定|检定优先使用同名技能值，修复群模板检定表达式解析 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 掷骰与检定|修复 OneDice 三元表达式详情格式化 TypeError、减法右侧括号过程显示与嵌套掷骰预算 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 掷骰与检定|修复 ra/teamra 指定数值后跟运算表达式被丢弃的问题 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 人物卡|新增 COC7R 人物卡模板、安抚/宗教技能与随机属性车卡 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 人物卡|COC7 知识与灵感改为教育与智力的同值别名 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 人物卡|人物卡模板补充繁体别名并支持跨模板切换自动迁移 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 人物卡|修复 `.st export` 导出模板非零默认值并优化批量录卡重复写盘耗时 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 人物卡|修复删卡后选中项与锁定项没被一起清掉的问题 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 先攻与小队|修复 `.ri` 空参数不录入先攻、先攻空条目重复录入、先攻列表在图文消息中整行消失与小队 SC 无判定结果时的损失计算 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 敏感词|敏感词支持全量写入与从文件重载，批量添加给出逐条判定，刷新同时重读文本库 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 消息与平台|支持 Markdown 骰点保护和图文回复，QQ 图文混排回复支持图片 width/height 显示尺寸 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 消息与平台|修复私聊 Markdown 重复发送与超长指定骰点中断，技能更新明细在 Markdown 里不再被方括号吃掉 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 消息与平台|导出指令在 qqGuildv2 统一支持代码框与自定义模板，同骰引继码支持 qqGuildv2 代码框拉取命令 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 消息与平台|官方 bot 用户记录明确显示 OpenID by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 消息与平台|修复关闭状态下指名消息被重复拦截，入群邀请仅按接收账号的开关自动同意 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 消息与平台|保留戳一戳转群聊与私聊消息时的回复上下文 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 缓存与性能|人物卡与用户记录改用快照缓存与按需加载，启动与重载耗时大幅缩短，配置与数据文件支持动态刷新 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n+ 缓存与性能|修复用户配置并发写入可能导致文件损坏、技能检定统计重启后丢失的问题 by [Desom-fu](https://github.com/OlivOS-Team/OlivaDiceCore/commits?author=Desom-fu)\n\n## 相关依赖\n\n[OlivOS](https://github.com/OlivOS-Team/OlivOS)\n[OlivaDiceJoy](https://github.com/OlivOS-Team/OlivaDiceJoy)\n[OlivaDiceLogger](https://github.com/OlivOS-Team/OlivaDiceLogger)\n[OlivaDiceMaster](https://github.com/OlivOS-Team/OlivaDiceMaster)\n[OlivaDiceOdyssey](https://github.com/OlivOS-Team/OlivaDiceOdyssey)\n[OlivaStoryCore](https://github.com/OlivOS-Team/OlivaStoryCore)\n[OlivaDiceNativeGUI](https://github.com/OlivOS-Team/OlivaDiceNativeGUI)\n[OlivaDiceWebUI](https://github.com/OlivOS-Team/OlivaDiceWebUI)\n[ChanceCustom](https://github.com/OlivOS-Team/ChanceCustom)\n\n## 特别鸣谢\n\n本次大量更新由 [Desom-fu](https://github.com/Desom-fu) 完成，感谢其持续贡献。\n\n**Full Changelog**: https://github.com/OlivOS-Team/OlivaDiceCore/compare/3.5.0...3.5.38"
+    },
+    {
+      "channel": "stable",
+      "version": "3.5.0",
+      "svn": 1200,
+      "tag": "3.5.0",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceCore.opk",
+        "size": 257554,
+        "sha256": "4e726e5ad9af81b11697dbc72aab5f9897f82dcbbac08650b5cb70c7f7d41540",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceCore/releases/download/3.5.0/OlivaDiceCore.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-10-08T07:48:53Z",
+      "compatible_svn": 190,
+      "changelog": "* **新增**\r\n  * 新增 ra 指令的记录功能\r\n  * 新增牌堆市场支持\r\n  * 新增启动时信息获取\r\n  * bot 信息中新增协议显示\r\n  * 人物卡模板支持无条件强制重算\r\n  * 新增 welcome 欢迎词功能\r\n  * 敏感词审查功能实装\r\n  * 开头 @ 指名支持多重\r\n  * 实装 json 牌堆支持 json5\r\n  * 更新平台映射表\r\n\r\n* **优化**\r\n  * 优化掷骰体验\r\n  * 优化代码风格\r\n  * onedice 更新至 1.0.7\r\n  * DND 英雄作成将总计加回来\r\n  * 将 dnd 人物卡作成修改为符合规则书的模式\r\n  * 修正存在重复的预设 str\r\n  * 修改多重掷骰显示逻辑\r\n  * 移除 COC 模板中的闪避与母语自动重算\r\n  * 更新平台对照表\r\n  * 加载 yaml 牌堆的逻辑优化\r\n  * 采用更安全的方法兼容 utf-8 with bom 牌堆\r\n\r\n* **修复**\r\n  * 修复 `.draw` 牌堆名与数量间带空格时抽不出牌堆\r\n  * 修正戳一戳存在的变量问题\r\n  * 修正回复指名解析的问题\r\n  * 解决奖励惩罚骰的显示问题\r\n  * 修复 OlivaDiceWebUI 的 README 链接名称\r\n\r\n+ **相关依赖**\r\n[OlivOS](https://github.com/OlivOS-Team/OlivOS)\r\n[OlivaDiceJoy](https://github.com/OlivOS-Team/OlivaDiceJoy)\r\n[OlivaDiceLogger](https://github.com/OlivOS-Team/OlivaDiceLogger)\r\n[OlivaDiceMaster](https://github.com/OlivOS-Team/OlivaDiceMaster)\r\n[OlivaDiceOdyssey](https://github.com/OlivOS-Team/OlivaDiceOdyssey)\r\n[OlivaStoryCore](https://github.com/OlivOS-Team/OlivaStoryCore)\r\n[OlivaDiceNativeGUI](https://github.com/OlivOS-Team/OlivaDiceNativeGUI)\r\n[OlivaDiceWebUI](https://github.com/OlivOS-Team/OlivaDiceWebUI)\r\n[ChanceCustom](https://github.com/OlivOS-Team/ChanceCustom)"
+    },
+    {
+      "channel": "stable",
+      "version": "3.4.53",
+      "svn": 1133,
+      "tag": "3.4.53",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceCore.opk",
+        "size": 232227,
+        "sha256": "f980d5cc3e3c50b787d577902b2b9c2003e068d95a6547a7d0ec8350e71629a4",
+        "origin_url": "https://github.com/OlivOS-Team/OlivaDiceCore/releases/download/3.4.53/OlivaDiceCore.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2025-12-31T04:22:21Z",
+      "compatible_svn": 190,
+      "changelog": "* **新增**\r\n  * .set命令支持设置主骰的左值\r\n\r\n* **修复**\r\n  * 修复人物卡没有模板时无法正确应用主骰\r\n\r\n+ **相关依赖**\r\n[OlivOS](https://github.com/OlivOS-Team/OlivOS)\r\n[OlivaDiceJoy](https://github.com/OlivOS-Team/OlivaDiceJoy)\r\n[OlivaDiceLogger](https://github.com/OlivOS-Team/OlivaDiceLogger)\r\n[OlivaDiceMaster](https://github.com/OlivOS-Team/OlivaDiceMaster)\r\n[OlivaDiceOdyssey](https://github.com/OlivOS-Team/OlivaDiceOdyssey)\r\n[OlivaStoryCore](https://github.com/OlivOS-Team/OlivaStoryCore)\r\n[OlivaDiceNativeGUI](https://github.com/OlivOS-Team/OlivaDiceNativeGUI)\r\n[ChanceCustom](https://github.com/OlivOS-Team/ChanceCustom)"
+    }
+  ]
+}
