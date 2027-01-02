@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "namespace": "OlivaDiceLogExporter",
+  "name": "青果日志导出器",
+  "author": "Desom-fu",
+  "summary": "面向骰主的纯 WebUI 青果日志检索、合并、原生 Markdown/TXT/TRPGLOG 导出、多站上传与历史 DOC 转换工具",
+  "description": "面向骰主的纯 WebUI 青果日志管理工具：支持 SQLite 秒开多维检索、工作台队列与双模式合并、原生 Markdown/TXT/TRPGLOG 导出、多站上传与历史 DOC 转换。详情请查看论坛发布链接：https://forum.olivos.run/d/961-olivadicelogexporter",
+  "category": "utility",
+  "tags": [
+    "olivadice",
+    "跑团日志",
+    "日志导出",
+    "webui",
+    "实用工具"
+  ],
+  "license": "AGPL-3.0-only",
+  "trust_tier": "verified",
+  "status": "active",
+  "status_reason": "",
+  "icon_url": "",
+  "links": {
+    "homepage": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "repository": "https://github.com/0Desom0/Desom-OlivaDice-Plugin",
+    "docs": "https://forum.olivos.run/d/961-olivadicelogexporter",
+    "issues": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/issues",
+    "forum": "https://forum.olivos.run/d/961-olivadicelogexporter"
+  },
+  "maintainers": [
+    {
+      "name": "Desom-fu",
+      "github": "Desom-fu"
+    }
+  ],
+  "screenshots": [],
+  "generated_at": "2027-01-02T01:10:31Z",
+  "latest": {
+    "channel": "stable",
+    "version": "1.0.3",
+    "svn": 4,
+    "tag": "OlivaDiceLogExporter-v1.0.3-svn4",
+    "min_olivos_svn": 190,
+    "asset": {
+      "filename": "OlivaDiceLogExporter.opk",
+      "size": 115704,
+      "sha256": "e721794cfc09f723e91c6fbf9e56d89588105b57b35a1772bc33abeb91dc7b06",
+      "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/OlivaDiceLogExporter-v1.0.3-svn4/OlivaDiceLogExporter.opk",
+      "direct_urls": [],
+      "allow_proxy_rewrite": true
+    },
+    "dependencies": {
+      "plugins": [],
+      "optional_plugins": [],
+      "conflicts": [],
+      "python": [
+        {
+          "package": "requests",
+          "import_name": "requests",
+          "specifier": "",
+          "optional": true,
+          "builtin_expected": true,
+          "reason": ""
+        }
+      ]
+    },
+    "audit": {
+      "has_binaries": false,
+      "binary_files": [],
+      "checked_at": "2027-01-02T01:10:50Z",
+      "ci_passed": true
+    },
+    "min_olivos_version": "",
+    "max_olivos_svn": null,
+    "priority": 30000,
+    "message_mode": "olivos_string",
+    "support": [
+      {
+        "sdk": "all",
+        "platform": "all",
+        "model": "all"
+      }
+    ],
+    "features": {
+      "has_webui": true,
+      "has_menu": false,
+      "has_schedule": false
+    },
+    "published_at": "2026-12-30T15:49:43Z",
+    "compatible_svn": 190
+  },
+  "versions": [
+    {
+      "channel": "stable",
+      "version": "1.0.3",
+      "svn": 4,
+      "tag": "OlivaDiceLogExporter-v1.0.3-svn4",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceLogExporter.opk",
+        "size": 115704,
+        "sha256": "e721794cfc09f723e91c6fbf9e56d89588105b57b35a1772bc33abeb91dc7b06",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/OlivaDiceLogExporter-v1.0.3-svn4/OlivaDiceLogExporter.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-30T15:49:43Z",
+      "compatible_svn": 190,
+      "changelog": "## 青果日志导出器 v1.0.3（svn 4）\n\n面向骰主的纯 WebUI 青果日志检索、合并、原生 Markdown/TXT/TRPGLOG 导出、多站上传与历史 DOC 转换工具\n\n- 详细介绍：面向骰主的纯 WebUI 青果日志管理工具：支持 SQLite 秒开多维检索、工作台队列与双模式合并、原生 Markdown/TXT/TRPGLOG 导出、多站上传与历史 DOC 转换。详情请查看论坛发布链接：https://forum.olivos.run/d/961-olivadicelogexporter\n- 标签：olivadice、跑团日志、日志导出、webui、实用工具\n- Namespace：`OlivaDiceLogExporter`\n- 插件目录：`实用/OlivaDiceLogExporter/OlivaDiceLogExporter`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/961-olivadicelogexporter\n"
+    },
+    {
+      "channel": "stable",
+      "version": "1.0.2",
+      "svn": 3,
+      "tag": "OlivaDiceLogExporter-v1.0.2-svn3",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceLogExporter.opk",
+        "size": 114600,
+        "sha256": "f4f5ec08e1235d62cf45d3511f2da91b959c530e40db66f3b66c8efa8d418c32",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/OlivaDiceLogExporter-v1.0.2-svn3/OlivaDiceLogExporter.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-30T07:23:36Z",
+      "compatible_svn": 190,
+      "changelog": "## 青果日志导出器 v1.0.2（svn 3）\n\n面向骰主的纯 WebUI 青果日志检索、合并、原生 Markdown/TXT/TRPGLOG 导出、多站上传与历史 DOC 转换工具\n\n- 详细介绍：面向骰主的纯 WebUI 青果日志管理工具：支持 SQLite 秒开多维检索、工作台队列与双模式合并、原生 Markdown/TXT/TRPGLOG 导出、多站上传与历史 DOC 转换。详情请查看论坛发布链接：https://forum.olivos.run/d/961-olivadicelogexporter\n- 标签：olivadice、跑团日志、日志导出、webui、实用工具\n- Namespace：`OlivaDiceLogExporter`\n- 插件目录：`实用/OlivaDiceLogExporter/OlivaDiceLogExporter`\n- 兼容 SVN：`190`\n- 论坛发布帖：https://forum.olivos.run/d/961-olivadicelogexporter\n"
+    },
+    {
+      "channel": "stable",
+      "version": "1.0.1",
+      "svn": 2,
+      "tag": "OlivaDiceLogExporter-v1.0.1-svn2",
+      "min_olivos_svn": 190,
+      "asset": {
+        "filename": "OlivaDiceLogExporter.opk",
+        "size": 113463,
+        "sha256": "a45ce04577724169b78681150a075ab9fc5e1b52ede386032fea2fa2d25e1c3f",
+        "origin_url": "https://github.com/0Desom0/Desom-OlivaDice-Plugin/releases/download/OlivaDiceLogExporter-v1.0.1-svn2/OlivaDiceLogExporter.opk",
+        "direct_urls": [],
+        "allow_proxy_rewrite": true
+      },
+      "published_at": "2026-12-30T06:38:10Z",
+      "compatible_svn": 190,
+      "changelog": "## 青果日志导出器 v1.0.1（svn 2）\n\n面向骰主的纯 WebUI 青果日志检索、合并、原生 Markdown/TXT/TRPGLOG 导出、多站上传与历史 DOC 转换工具\n\n- 详细介绍：面向骰主的纯 WebUI 青果日志管理工具：支持 SQLite 秒开多维检索、工作台队列与双模式合并、原生 Markdown/TXT/TRPGLOG 导出、多站上传与历史 DOC 转换。\n- 标签：olivadice、跑团日志、日志导出、webui、实用工具\n- Namespace：`OlivaDiceLogExporter`\n- 插件目录：`实用/OlivaDiceLogExporter/OlivaDiceLogExporter`\n- 兼容 SVN：`190`\n"
+    }
+  ]
+}
